@@ -14,7 +14,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}button,select,input{f
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="산림 기출회독">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 
 <style id="pwaStyles">
 #pwaUpdateBar{position:sticky;top:0;z-index:9999;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#103f2c;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
@@ -22,11 +22,19 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}button,select,input{f
 #pwaUpdateBar button{background:#fff;color:#103f2c}#pwaInstallBtn{background:#e7f4ec;color:#145c3a;margin-left:8px;display:none}#pwaInstallBtn.show{display:inline-block}
 #pwaOfflineBadge{display:none;font-size:11px;font-weight:800;padding:5px 8px;border-radius:999px;background:#fff2cc;color:#7a5600;margin-left:8px}#pwaOfflineBadge.show{display:inline-block}
 </style>
+<style>
+.judgment-line{display:flex;align-items:flex-start;gap:8px}
+.judgment-line>.option,.judgment-text{flex:1;min-width:0}
+.judgment-buttons{display:inline-flex;gap:4px;flex-shrink:0}
+.judgment-buttons .btn{min-width:34px;padding:6px}
+.judgment-buttons [aria-pressed="true"]{background:#1f6b45;color:#fff;border-color:#1f6b45}
+@media(max-width:540px){.judgment-line{flex-wrap:wrap}.judgment-line>.option,.judgment-text{flex-basis:100%}.judgment-buttons{margin-left:auto}}
+</style>
 </head><body>
 <div id="pwaUpdateBar" role="status" aria-live="polite"><span><b>새 버전이 있어요.</b> 학습기록은 유지됩니다.</span><button id="pwaUpdateBtn" type="button">업데이트</button></div>
 <div class="app">
-<header><div><h1>2027 산림자원 기출회독</h1><div class="muted small">국가직·지방직 원문 텍스트 문제은행</div></div><div class="row"><span id="jsStatus" class="badge">초기화 중</span><button id="pwaInstallBtn" type="button">홈화면에 설치</button><span id="pwaOfflineBadge">오프라인</span><span class="badge">v1.9.0 PWA</span></div></header>
-<nav><button class="on" data-page="home">홈</button><button data-page="review">기출 회독</button><button data-page="wrong">오답</button><button data-page="concept">개념별</button><button data-page="visualtrain">시각자료</button><button data-page="mock">모의고사</button><button data-page="status">데이터 현황</button></nav>
+<header><div><h1>2027 산림자원 기출회독</h1><div class="muted small">국가직·지방직 원문 텍스트 문제은행</div></div><div class="row"><span id="jsStatus" class="badge">초기화 중</span><button id="pwaInstallBtn" type="button">홈화면에 설치</button><span id="pwaOfflineBadge">오프라인</span><span class="badge">v1.10.0 PWA</span></div></header>
+<nav><button class="on" data-page="home">홈</button><button data-page="review">기출 회독</button><button data-page="wrong">오답</button><button data-page="judgment">판단 복습</button><button data-page="concept">개념별</button><button data-page="visualtrain">시각자료</button><button data-page="mock">모의고사</button><button data-page="status">데이터 현황</button></nav>
 
 <section id="home" class="page">
 <div class="panel"><h2>과목</h2><div class="subjects"><button class="subject" onclick="goReview('조림학')"><strong>조림학</strong><span id="homeAff" class="muted small"></span></button><button class="subject" onclick="goReview('임업경영학')"><strong>임업경영학</strong><span id="homeMgmt" class="muted small"></span></button><button class="subject off"><strong>국어</strong><span class="muted small">추후 추가</span></button><button class="subject off"><strong>영어</strong><span class="muted small">추후 기출변형 추가</span></button></div></div>
@@ -36,6 +44,10 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}button,select,input{f
 <div class="panel"><div class="row between"><div><h3 id="rvTitle"></h3><div id="rvCount" class="muted small"></div></div><button class="btn" id="bookmark">☆ 북마크</button></div><div id="rvNav" class="qnav"></div><div id="rvVisual" class="hidden"></div><div id="rvQuestion" class="question"></div><div id="rvOptions" class="options"></div><div id="rvFeedback"></div><div id="explainArea" class="hidden"></div><div class="actions"><button class="btn" id="prevQ">← 이전</button><div class="row"><button class="btn" id="checkOne">정답 확인</button><button class="btn primary" id="nextQ">다음 →</button></div></div></div><div class="panel"><div class="row between"><span class="muted small">회차 전체 채점</span><button class="btn primary" id="scoreSet">회차 채점</button></div><div id="setResult"></div></div></section>
 
 <section id="wrong" class="page hidden"><div class="panel"><div class="row between"><div><h2>오답 회독</h2><div class="muted small">채점에서 틀린 문제 누적</div></div><button class="btn" id="clearWrong">오답 목록 비우기</button></div><div id="wrongList" class="refs"></div></div></section>
+<section id="judgment" class="page hidden">
+  <div class="panel"><h2>판단 복습</h2><p class="muted small">질문과 선지의 △ 표시는 모두 모읍니다. O/X 오판은 정답표로 참·거짓을 판단할 수 있는 선지에서 확인합니다.</p><div id="judgmentList" class="refs"></div></div>
+  <div class="panel"><h2>정답이지만 선지 판단이 불안했던 문제</h2><div id="uncertainList" class="refs"></div></div>
+</section>
 <section id="concept" class="page hidden"><div class="panel"><h2>개념별 회독</h2><div id="conceptButtons" class="concept-list"></div><div id="conceptRefs" class="refs"></div></div></section>
 
 
@@ -62,7 +74,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}button,select,input{f
 </section>
 
 <section id="mock" class="page hidden"><div id="mockSetup" class="panel"><h2>모의고사 설정</h2><div class="grid2"><div class="control"><label>과목</label><select id="mkSubject"><option>조림학</option><option>임업경영학</option></select></div><div class="control"><label>시험</label><select id="mkExam"><option>국가직</option><option>지방직</option><option value="혼합">국가직·지방직 혼합</option></select></div><div class="control"><label>출제 연도</label><select id="mkYears"></select></div><div class="control"><label>문제 수</label><input id="mkCount" type="number" min="1" max="100" value="25"></div><div class="control"><label>제한시간</label><div class="row"><input id="mkMin" type="number" min="0" value="27" style="width:85px"><span>분</span><input id="mkSec" type="number" min="0" max="59" value="30" style="width:85px"><span>초</span></div></div><div class="control"><label>출제 방식</label><select id="mkMode"><option value="weighted">선택 범위 개념비율 반영</option><option value="random">완전 랜덤</option><option value="wrong">내 오답 우선</option></select></div></div><p class="notice warn small">시각자료가 복원된 문항도 모의고사 풀에 포함됩니다. 법령·지침 문제는 기출 당시 정답을 유지하고, 2027 현행성 재검토 태그를 별도로 표시합니다.</p><button class="btn primary" id="startMock">시작</button></div>
-<div id="mockRun" class="hidden"><div class="panel"><div class="row between"><div><h2 id="mkTitle"></h2><div id="mkMeta" class="muted small"></div></div><div id="timer" class="timer"></div></div><div class="progress"><i id="mkProg"></i></div></div><div class="panel"><div id="mkNav" class="qnav"></div><div id="mkQuestion" class="question"></div><div id="mkVisual" class="hidden"></div><div id="mkOptions" class="options"></div><div class="actions"><button class="btn" id="mkPrev">← 이전</button><button class="btn primary" id="mkNext">다음 →</button></div><div id="mkResult"></div><div class="exam-finish-zone"><span class="finish-hint">모든 문항을 다 푼 뒤에만 눌러줘. 종료 전 확인창이 한 번 더 뜸.</span><button class="btn danger-outline" id="mkFinish">시험 종료</button></div></div></div></section>
+<div id="mockRun" class="hidden"><div class="panel"><div class="row between"><div><h2 id="mkTitle"></h2><div id="mkMeta" class="muted small"></div></div><div id="timer" class="timer"></div></div><div class="progress"><i id="mkProg"></i></div></div><div class="panel"><div id="mkNav" class="qnav"></div><div id="mkQuestion" class="question"></div><div id="mkVisual" class="hidden"></div><div id="mkOptions" class="options"></div><div class="actions"><button class="btn" id="mkPrev">← 이전</button><button class="btn primary" id="mkNext">다음 →</button></div><div id="mkResult" aria-live="polite"></div><button class="btn hidden" id="mkRestart" type="button">새 모의고사 설정</button><div class="exam-finish-zone"><span class="finish-hint">모든 문항을 다 푼 뒤에만 눌러줘. 종료 전 확인창이 한 번 더 뜸.</span><button class="btn danger-outline" id="mkFinish">시험 종료</button></div></div></div></section>
 
 <section id="status" class="page hidden"><div class="panel"><h2>문제은행 구축 현황</h2><p class="notice"><b>2017년부터 2026년까지 국가직·지방직 × 조림학·임업경영학 40회차 800문항의 문제은행 틀이 모두 내장되었습니다.</b> 시각자료 110문항은 모두 이미지 연결 또는 원문 텍스트 복원으로 정리했습니다. 공식 최종정답·현행 법령 검증은 별도 상태값으로 계속 관리합니다.</p><div class="grid4"><div class="stat"><span class="muted small">목표 회차</span><b>40</b></div><div class="stat"><span class="muted small">텍스트 내장</span><b id="stSets"></b></div><div class="stat"><span class="muted small">목표 문항</span><b>800</b></div><div class="stat"><span class="muted small">현재 내장</span><b id="stQs"></b></div></div></div><div class="panel"><h2>현재 내장 회차</h2><div id="statusTable" class="tablewrap"></div></div><div class="panel"><h2>현행성 재검토 표시</h2><div id="lawCount" class="notice warn"></div></div></section>
 <footer>학습기록과 즉시채점 설정은 브라우저 localStorage에 저장됩니다. 상단 상태가 “앱 작동 중”이면 JavaScript 초기화가 완료된 것입니다.</footer>
@@ -74,7 +86,134 @@ const years=[...new Set(DB.sets.map(s=>s.year))].sort((a,b)=>b-a);
 document.getElementById('statSets').textContent=DB.status.embedded_sets;document.getElementById('statQs').textContent=DB.status.embedded_questions;document.getElementById('statUsable').textContent=DB.status.fully_usable_questions;document.getElementById('statVisual').textContent=DB.status.visual_pending_questions;document.getElementById('stSets').textContent=DB.status.embedded_sets;document.getElementById('stQs').textContent=DB.status.embedded_questions;
 document.getElementById('homeAff').textContent=`${all.filter(q=>q.subject==='조림학').length}문항 내장`;document.getElementById('homeMgmt').textContent=`${all.filter(q=>q.subject==='임업경영학').length}문항 내장`;document.getElementById('mkYears').innerHTML='<option value="all">전체 내장 연도</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('');
 function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===id))}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.dataset.page==='wrong')renderWrong();if(b.dataset.page==='concept')renderConcepts();if(b.dataset.page==='visualtrain'&&!vtItems.length)loadVisualTraining()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.dataset.page==='wrong')renderWrong();if(b.dataset.page==='judgment')renderJudgmentReview();if(b.dataset.page==='concept')renderConcepts();if(b.dataset.page==='visualtrain'&&!vtItems.length)loadVisualTraining()});
+
+const judgmentKey = 'forest_judgments';
+const judgmentLabels = {O:'참', '△':'애매함', X:'거짓'};
+const choiceLabels = ['①','②','③','④'];
+let judgmentState = {marks:{}, correct:{}};
+try {
+  const stored = JSON.parse(localStorage.getItem(judgmentKey));
+  if (stored) judgmentState = {marks:stored.marks || {}, correct:stored.correct || {}};
+} catch {}
+
+function saveJudgments(){
+  try { localStorage.setItem(judgmentKey, JSON.stringify(judgmentState)); } catch {}
+}
+
+function judgmentLabel(part){
+  return part === 'stem' ? '질문' : `${Number(part)+1}번 선지`;
+}
+
+function judgmentButtons(q, part){
+  const selected = judgmentState.marks[q.id]?.[part];
+  return `<span class="judgment-buttons" role="group" aria-label="${judgmentLabel(part)} 판단">${Object.entries(judgmentLabels).map(([mark, label]) =>
+    `<button type="button" class="btn" data-mark="${mark}" data-part="${part}" aria-label="${label} (${mark})" aria-pressed="${selected===mark}">${mark}</button>`
+  ).join('')}</span>`;
+}
+
+function renderJudgmentQuestion(prefix, q, number){
+  const target = document.getElementById(prefix+'Question');
+  target.innerHTML = `<div class="judgment-line"><span class="judgment-text"></span>${judgmentButtons(q, 'stem')}</div>`;
+  target.querySelector('.judgment-text').textContent = `${number}. ${q.stem}`;
+}
+
+function judgmentOption(q, option, index, classes, disabled=false){
+  return `<div class="judgment-line"><button class="option ${classes}" data-a="${index+1}" ${disabled?'disabled':''}><span class="circle">${choiceLabels[index]}</span>${option}</button>${judgmentButtons(q, index)}</div>`;
+}
+
+function bindJudgments(prefix, q, onChange){
+  for (const suffix of ['Question', 'Options']){
+    document.getElementById(prefix+suffix).querySelectorAll('[data-mark]').forEach(button => {
+      button.onclick = () => {
+        const {part, mark} = button.dataset;
+        const marks = judgmentState.marks[q.id] ??= {};
+        if (marks[part] === mark) delete marks[part];
+        else marks[part] = mark;
+        if (!Object.keys(marks).length) delete judgmentState.marks[q.id];
+        saveJudgments();
+        button.parentElement.querySelectorAll('[data-mark]').forEach(choice => {
+          choice.setAttribute('aria-pressed', String(choice.dataset.mark === marks[part]));
+        });
+        onChange?.();
+      };
+    });
+  }
+}
+
+function expectedJudgment(q, part){
+  // An answer key only establishes truth values for direct true/false prompts.
+  if (part === 'stem' || q.answer == null || !q.options[part]) return null;
+  const prompt = q.stem.trim();
+  const positive = /(?:옳은|맞는|올바른) 것은\s*[?？]$/.test(prompt);
+  const negative = /(?:옳지 않은|맞지 않는|올바르지 않은|틀린) 것은\s*[?？]$/.test(prompt);
+  if (!positive && !negative) return null;
+  return (Number(part)+1 === q.answer) === positive ? 'O' : 'X';
+}
+
+function judgmentsToReview(q){
+  return Object.entries(judgmentState.marks[q.id] || {}).flatMap(([part, mark]) => {
+    const expected = expectedJudgment(q, part);
+    return mark === '△' || (expected && mark !== expected) ? [{part, mark, expected}] : [];
+  });
+}
+
+function hasUncertainOptions(q){
+  return judgmentsToReview(q).some(({part}) => part !== 'stem');
+}
+
+function openReviewQuestion(q){
+  document.getElementById('rvExam').value = q.exam;
+  document.getElementById('rvSubject').value = q.subject;
+  fillYears();
+  document.getElementById('rvYear').value = q.year;
+  page('review');
+  loadSet();
+  rvIdx = rvSet.questions.findIndex(item => item.id === q.id);
+  renderReview();
+  document.getElementById('rvQuestion').scrollIntoView({block:'center'});
+}
+
+function renderJudgmentReview(){
+  const review = document.getElementById('judgmentList');
+  const uncertain = document.getElementById('uncertainList');
+  review.replaceChildren();
+  uncertain.replaceChildren();
+  for (const q of all){
+    const entries = judgmentsToReview(q);
+    if (!entries.length) continue;
+    const title = `${q.year} ${q.exam} · ${q.subject} ${q.no}번`;
+    const link = document.createElement('button');
+    link.className = 'btn';
+    link.textContent = title;
+    link.onclick = () => openReviewQuestion(q);
+    const card = document.createElement('div');
+    card.className = 'ref';
+    card.append(link);
+    for (const {part, mark, expected} of entries){
+      const text = document.createElement('div');
+      const reason = mark === '△' ? '애매함' : `내 판단 ${mark} · 기준 ${expected}`;
+      text.textContent = `${judgmentLabel(part)} · ${reason} · ${part==='stem'?q.stem:q.options[part]}`;
+      card.append(text);
+    }
+    review.append(card);
+    if (judgmentState.correct[q.id] && entries.some(({part}) => part !== 'stem')){
+      const question = link.cloneNode(true);
+      question.onclick = link.onclick;
+      const item = document.createElement('div');
+      item.className = 'ref';
+      item.append(question);
+      uncertain.append(item);
+    }
+  }
+  if (!review.children.length) review.textContent = '복습할 판단 기록이 없습니다.';
+  if (!uncertain.children.length) uncertain.textContent = '해당하는 문항이 없습니다.';
+}
+
+function recordCorrectJudgmentAttempt(q){
+  judgmentState.correct[q.id] = true;
+  saveJudgments();
+}
 
 function visualHTML(q){
   const note = q.note || '';
@@ -128,7 +267,7 @@ function renderReview(){
   document.getElementById('rvCount').textContent = `${rvIdx+1} / ${rvSet.questions.length}`;
   document.getElementById('rvNav').innerHTML = rvSet.questions.map((x,i)=>`<button class="${i===rvIdx?'current':''} ${state.answers[x.id]?'done':''}" data-i="${i}">${i+1}</button>`).join('');
   document.querySelectorAll('#rvNav button').forEach(b=>b.onclick=()=>{rvIdx=Number(b.dataset.i);renderReview()});
-  document.getElementById('rvQuestion').textContent = `${q.no}. ${q.stem}`;
+  renderJudgmentQuestion('rv', q, q.no);
   const vhtml = visualHTML(q);
   document.getElementById('rvVisual').innerHTML = vhtml;
   document.getElementById('rvVisual').classList.toggle('hidden', !vhtml);
@@ -137,14 +276,16 @@ function renderReview(){
     let cls = ans===i+1?'sel':'';
     if(isChecked && i+1===q.answer) cls += ' good';
     if(isChecked && ans===i+1 && ans!==q.answer) cls += ' bad';
-    return `<button class="option ${cls}" data-a="${i+1}"><span class="circle">${['①','②','③','④'][i]}</span>${o}</button>`;
+    return judgmentOption(q, o, i, cls);
   }).join('');
+  bindJudgments('rv', q);
   document.querySelectorAll('#rvOptions .option').forEach(b=>b.onclick=()=>{
     if(checked.has(q.id)) return;
     state.answers[q.id] = Number(b.dataset.a);
     if(state.settings && state.settings.autoGrade && q.answer!=null){
       checked.add(q.id);
-      if(Number(state.answers[q.id])!==q.answer && !state.wrong.includes(q.id)) state.wrong.push(q.id);
+      if (state.answers[q.id] === q.answer) recordCorrectJudgmentAttempt(q);
+      else if (!state.wrong.includes(q.id)) state.wrong.push(q.id);
     }
     save();
     renderReview();
@@ -164,7 +305,7 @@ function renderReview(){
   }
   bindExplanation(q);
 }
-document.getElementById('bookmark').onclick=()=>{const q=rvSet.questions[rvIdx];const i=state.bookmarks.indexOf(q.id);if(i>=0)state.bookmarks.splice(i,1);else state.bookmarks.push(q.id);save();renderReview()};document.getElementById('checkOne').onclick=()=>{const q=rvSet.questions[rvIdx];if(!state.answers[q.id])return alert('답을 먼저 선택해 주세요.');if(q.answer==null)return alert('이 문항은 원문 시각자료 정답 검증이 아직 끝나지 않아 자동채점을 보류했습니다.');checked.add(q.id);if(Number(state.answers[q.id])!==q.answer&&!state.wrong.includes(q.id))state.wrong.push(q.id);save();renderReview()};document.getElementById('prevQ').onclick=()=>{if(rvIdx>0){rvIdx--;renderReview()}};document.getElementById('nextQ').onclick=()=>{if(rvIdx<rvSet.questions.length-1){rvIdx++;renderReview()}};document.getElementById('scoreSet').onclick=()=>{let c=0,a=0,g=0;rvSet.questions.forEach(q=>{const x=Number(state.answers[q.id]||0);if(x)a++;if(q.answer==null)return;g++;if(x===q.answer)c++;else if(x&&!state.wrong.includes(q.id))state.wrong.push(q.id)});save();document.getElementById('setResult').innerHTML=`<div class="result">${c} / ${g} 자동채점 · 답변 ${a}문항</div>`};
+document.getElementById('bookmark').onclick=()=>{const q=rvSet.questions[rvIdx];const i=state.bookmarks.indexOf(q.id);if(i>=0)state.bookmarks.splice(i,1);else state.bookmarks.push(q.id);save();renderReview()};document.getElementById('checkOne').onclick=()=>{const q=rvSet.questions[rvIdx];if(!state.answers[q.id])return alert('답을 먼저 선택해 주세요.');if(q.answer==null)return alert('이 문항은 원문 시각자료 정답 검증이 아직 끝나지 않아 자동채점을 보류했습니다.');checked.add(q.id);if(Number(state.answers[q.id])===q.answer)recordCorrectJudgmentAttempt(q);else if(!state.wrong.includes(q.id))state.wrong.push(q.id);save();renderReview()};document.getElementById('prevQ').onclick=()=>{if(rvIdx>0){rvIdx--;renderReview()}};document.getElementById('nextQ').onclick=()=>{if(rvIdx<rvSet.questions.length-1){rvIdx++;renderReview()}};document.getElementById('scoreSet').onclick=()=>{let c=0,a=0,g=0;rvSet.questions.forEach(q=>{const x=Number(state.answers[q.id]||0);if(x)a++;if(q.answer==null)return;g++;if(x===q.answer){c++;judgmentState.correct[q.id]=true;}else if(x&&!state.wrong.includes(q.id))state.wrong.push(q.id)});save();saveJudgments();document.getElementById('setResult').innerHTML=`<div class="result">${c} / ${g} 자동채점 · 답변 ${a}문항</div>`};
 function renderWrong(){const qs=all.filter(q=>state.wrong.includes(q.id));document.getElementById('wrongList').innerHTML=qs.length?qs.map(q=>`<div class="ref"><b>${q.year} ${q.exam} ${q.subject} ${q.no}번</b><div class="muted small">${q.concept} · ${q.category}</div><div>${q.stem.split('\n')[0]}</div></div>`).join(''):'<div class="muted">저장된 오답이 없습니다.</div>'}document.getElementById('clearWrong').onclick=()=>{state.wrong=[];save();renderWrong()};
 function renderConcepts(){const cs=[...new Set(all.map(q=>q.concept))].sort();document.getElementById('conceptButtons').innerHTML=cs.map(c=>`<button>${c}</button>`).join('');document.getElementById('conceptRefs').innerHTML='';document.querySelectorAll('#conceptButtons button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#conceptButtons button').forEach(x=>x.classList.toggle('on',x===b));const qs=all.filter(q=>q.concept===b.textContent);document.getElementById('conceptRefs').innerHTML=qs.map(q=>`<div class="ref"><b>${q.year} ${q.exam} ${q.subject} ${q.no}번</b><div>${q.stem.split('\n')[0]}</div></div>`).join('')})}
 
@@ -187,11 +328,12 @@ function renderVisualTraining(){
   document.getElementById('vtKind').textContent=q.visual_format==='image'?'원문 이미지':'원문 텍스트 복원';
   document.getElementById('vtNav').innerHTML=vtItems.map((x,i)=>`<button class="${i===vtIdx?'current':''} ${state.answers[x.id]?'done':''}" data-i="${i}">${i+1}</button>`).join('');
   document.querySelectorAll('#vtNav button').forEach(b=>b.onclick=()=>{vtIdx=Number(b.dataset.i);renderVisualTraining()});
-  document.getElementById('vtQuestion').textContent=`${q.no}. ${q.stem}`;
+  renderJudgmentQuestion('vt', q, q.no);
   const vhtml=visualHTML(q);document.getElementById('vtVisual').innerHTML=vhtml;document.getElementById('vtVisual').classList.toggle('hidden',!vhtml);
   const ans=Number(state.answers[q.id]||0),done=vtChecked.has(q.id);
-  document.getElementById('vtOptions').innerHTML=q.options.map((o,i)=>{let cls=ans===i+1?'sel':'';if(done&&i+1===q.answer)cls+=' good';if(done&&ans===i+1&&ans!==q.answer)cls+=' bad';return `<button class="option ${cls}" data-a="${i+1}"><span class="circle">${['①','②','③','④'][i]}</span>${o}</button>`}).join('');
-  document.querySelectorAll('#vtOptions .option').forEach(b=>b.onclick=()=>{if(done)return;state.answers[q.id]=Number(b.dataset.a);if(q.answer!=null){vtChecked.add(q.id);if(Number(state.answers[q.id])!==q.answer&&!state.wrong.includes(q.id))state.wrong.push(q.id);}save();renderVisualTraining()});
+  document.getElementById('vtOptions').innerHTML=q.options.map((o,i)=>{let cls=ans===i+1?'sel':'';if(done&&i+1===q.answer)cls+=' good';if(done&&ans===i+1&&ans!==q.answer)cls+=' bad';return judgmentOption(q, o, i, cls)}).join('');
+  bindJudgments('vt', q);
+  document.querySelectorAll('#vtOptions .option').forEach(b=>b.onclick=()=>{if(done)return;state.answers[q.id]=Number(b.dataset.a);if(q.answer!=null){vtChecked.add(q.id);if(state.answers[q.id]===q.answer)recordCorrectJudgmentAttempt(q);else if(!state.wrong.includes(q.id))state.wrong.push(q.id);}save();renderVisualTraining()});
   const fb=document.getElementById('vtFeedback');
   if(done&&q.answer!=null){const ok=ans===q.answer;fb.innerHTML=`<div class="grade-banner ${ok?'ok':'no'}">${ok?'✓ 정답':'✕ 오답'}<span class="grade-sub">내 선택 ${['①','②','③','④'][ans-1]} · 정답 ${['①','②','③','④'][q.answer-1]}${ok?'':' · 초록색 선지가 정답'}</span></div>`}else if(q.answer==null){fb.innerHTML='<div class="notice warn small">정답 검증 대기 문항이라 선택만 저장됩니다.</div>'}else fb.innerHTML='';
 }
@@ -199,8 +341,8 @@ document.getElementById('vtLoad').onclick=loadVisualTraining;
 document.getElementById('vtPrev').onclick=()=>{if(vtIdx>0){vtIdx--;renderVisualTraining()}};
 document.getElementById('vtNext').onclick=()=>{if(vtIdx<vtItems.length-1){vtIdx++;renderVisualTraining()}};
 
-let mock={items:[],idx:0,answers:{},remain:0,timer:null};function shuffle(a){return [...a].sort(()=>Math.random()-.5)}function weighted(pool,n){const groups={};pool.forEach(q=>(groups[q.category]??=[]).push(q));let out=[];const total=pool.length;for(const arr of Object.values(groups)){const take=Math.floor(n*arr.length/total);out.push(...shuffle(arr).slice(0,take))}const used=new Set(out.map(q=>q.id));out.push(...shuffle(pool.filter(q=>!used.has(q.id))).slice(0,n-out.length));return shuffle(out).slice(0,n)}
-document.getElementById('startMock').onclick=()=>{const subj=document.getElementById('mkSubject').value,ex=document.getElementById('mkExam').value,yr=document.getElementById('mkYears').value,mode=document.getElementById('mkMode').value;let pool=all.filter(q=>q.subject===subj&&q.answer!=null&&!q.visual_pending&&(ex==='혼합'||q.exam===ex)&&(yr==='all'||q.year==Number(yr)));let n=Math.min(Number(document.getElementById('mkCount').value)||25,pool.length);if(!pool.length)return alert('선택 범위에 출제 가능한 문제가 없습니다.');if(mode==='wrong'){const w=pool.filter(q=>state.wrong.includes(q.id)),r=pool.filter(q=>!state.wrong.includes(q.id));mock.items=[...shuffle(w),...shuffle(r)].slice(0,n)}else mock.items=mode==='weighted'?weighted(pool,n):shuffle(pool).slice(0,n);mock.idx=0;mock.answers={};mock.remain=(Number(document.getElementById('mkMin').value)||0)*60+(Number(document.getElementById('mkSec').value)||0);document.getElementById('mockSetup').classList.add('hidden');document.getElementById('mockRun').classList.remove('hidden');clearInterval(mock.timer);document.getElementById('timer').textContent=fmt(mock.remain);mock.timer=setInterval(()=>{mock.remain--;document.getElementById('timer').textContent=fmt(mock.remain);if(mock.remain<=0){clearInterval(mock.timer);finishMock()}},1000);renderMock()};
+let mock={items:[],idx:0,answers:{},remain:0,timer:null,finished:false};function shuffle(a){return [...a].sort(()=>Math.random()-.5)}function weighted(pool,n){const groups={};pool.forEach(q=>(groups[q.category]??=[]).push(q));let out=[];const total=pool.length;for(const arr of Object.values(groups)){const take=Math.floor(n*arr.length/total);out.push(...shuffle(arr).slice(0,take))}const used=new Set(out.map(q=>q.id));out.push(...shuffle(pool.filter(q=>!used.has(q.id))).slice(0,n-out.length));return shuffle(out).slice(0,n)}
+document.getElementById('startMock').onclick=()=>{const subj=document.getElementById('mkSubject').value,ex=document.getElementById('mkExam').value,yr=document.getElementById('mkYears').value,mode=document.getElementById('mkMode').value;let pool=all.filter(q=>q.subject===subj&&q.answer!=null&&!q.visual_pending&&(ex==='혼합'||q.exam===ex)&&(yr==='all'||q.year==Number(yr)));let n=Math.min(Number(document.getElementById('mkCount').value)||25,pool.length);if(!pool.length)return alert('선택 범위에 출제 가능한 문제가 없습니다.');if(mode==='wrong'){const w=pool.filter(q=>state.wrong.includes(q.id)),r=pool.filter(q=>!state.wrong.includes(q.id));mock.items=[...shuffle(w),...shuffle(r)].slice(0,n)}else mock.items=mode==='weighted'?weighted(pool,n):shuffle(pool).slice(0,n);mock.idx=0;mock.answers={};mock.finished=false;mock.remain=(Number(document.getElementById('mkMin').value)||0)*60+(Number(document.getElementById('mkSec').value)||0);document.getElementById('mockSetup').classList.add('hidden');document.getElementById('mockRun').classList.remove('hidden');clearInterval(mock.timer);document.getElementById('timer').textContent=fmt(mock.remain);mock.timer=setInterval(()=>{mock.remain--;document.getElementById('timer').textContent=fmt(mock.remain);if(mock.remain<=0){clearInterval(mock.timer);finishMock()}},1000);renderMock()};
 function fmt(s){
   s=Math.max(0,s);
   return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
@@ -212,15 +354,85 @@ function renderMock(){
   document.getElementById('mkProg').style.width = `${(mock.idx+1)/mock.items.length*100}%`;
   document.getElementById('mkNav').innerHTML = mock.items.map((x,i)=>`<button class="${i===mock.idx?'current':''} ${mock.answers[x.id]?'done':''}" data-i="${i}">${i+1}</button>`).join('');
   document.querySelectorAll('#mkNav button').forEach(b=>b.onclick=()=>{mock.idx=Number(b.dataset.i);renderMock()});
-  document.getElementById('mkQuestion').textContent = `${mock.idx+1}. ${q.stem}`;
+  renderJudgmentQuestion('mk', q, mock.idx+1);
   const mvhtml = visualHTML(q);
   document.getElementById('mkVisual').innerHTML = mvhtml;
   document.getElementById('mkVisual').classList.toggle('hidden', !mvhtml);
-  document.getElementById('mkOptions').innerHTML = q.options.map((o,i)=>`<button class="option ${Number(mock.answers[q.id])===i+1?'sel':''}" data-a="${i+1}"><span class="circle">${['①','②','③','④'][i]}</span>${o}</button>`).join('');
-  document.querySelectorAll('#mkOptions .option').forEach(b=>b.onclick=()=>{mock.answers[q.id]=Number(b.dataset.a);renderMock()});
-  document.getElementById('mkResult').innerHTML='';
+  const answer = mock.answers[q.id];
+  document.getElementById('mkOptions').innerHTML = q.options.map((option,i) => {
+    const choice = i+1;
+    let classes = answer===choice ? 'sel' : '';
+    if (mock.finished && choice===q.answer) classes += ' good';
+    if (mock.finished && answer===choice && choice!==q.answer) classes += ' bad';
+    return judgmentOption(q, option, i, classes, mock.finished);
+  }).join('');
+  document.querySelectorAll('#mkOptions .option').forEach(button => {
+    button.onclick = () => {
+      if (mock.finished) return;
+      mock.answers[q.id] = Number(button.dataset.a);
+      renderMock();
+    };
+  });
+  bindJudgments('mk', q, renderMockResult);
+  document.querySelector('.exam-finish-zone').classList.toggle('hidden', mock.finished);
+  document.getElementById('mkRestart').classList.toggle('hidden', !mock.finished);
+  renderMockResult();
 }
-document.getElementById('mkPrev').onclick=()=>{if(mock.idx>0){mock.idx--;renderMock()}};document.getElementById('mkNext').onclick=()=>{if(mock.idx<mock.items.length-1){mock.idx++;renderMock()}};function finishMock(){clearInterval(mock.timer);let c=0;const wrong=[];mock.items.forEach(q=>{if(Number(mock.answers[q.id])===q.answer)c++;else wrong.push(q.id)});wrong.forEach(id=>{if(!state.wrong.includes(id))state.wrong.push(id)});save();document.getElementById('mkResult').innerHTML=`<div class="result">${c} / ${mock.items.length} · ${Math.round(c/mock.items.length*100)}점</div><div class="muted small">오답 ${wrong.length}문항 저장</div>`}document.getElementById('mkFinish').onclick=()=>{if(confirm('정말 시험을 종료하고 채점할까?\n아직 풀지 않은 문항은 미응답으로 처리돼.'))finishMock()};
+
+function renderMockResult(){
+  const result = document.getElementById('mkResult');
+  if (!mock.finished){
+    result.innerHTML = '';
+    return;
+  }
+  const wrong = [], unanswered = [], uncertain = [];
+  let correct = 0;
+  mock.items.forEach((q,i) => {
+    const answer = mock.answers[q.id];
+    if (answer === q.answer){
+      correct++;
+      if (hasUncertainOptions(q)) uncertain.push(i);
+    } else {
+      (answer ? wrong : unanswered).push(i);
+    }
+  });
+  const numbers = (label, indices) => `<div><b>${label}</b><div class="qnav">${indices.length
+    ? indices.map(i => `<button type="button" data-jump="${i}">${i+1}</button>`).join('')
+    : '<span class="muted small">없음</span>'}</div></div>`;
+  result.innerHTML = `<div class="result">${correct} / ${mock.items.length} · ${Math.round(correct/mock.items.length*100)}점</div>
+    ${numbers('틀린 번호', wrong)}${numbers('미응답 번호', unanswered)}${numbers('정답이지만 선지 판단이 불안했던 번호', uncertain)}`;
+  result.querySelectorAll('[data-jump]').forEach(button => {
+    button.onclick = () => {
+      mock.idx = Number(button.dataset.jump);
+      renderMock();
+      document.getElementById('mkQuestion').scrollIntoView({block:'center'});
+    };
+  });
+}
+
+function finishMock(){
+  if (mock.finished || !mock.items.length) return;
+  clearInterval(mock.timer);
+  mock.finished = true;
+  for (const q of mock.items){
+    if (mock.answers[q.id] === q.answer) judgmentState.correct[q.id] = true;
+    else if (!state.wrong.includes(q.id)) state.wrong.push(q.id);
+  }
+  save();
+  saveJudgments();
+  renderMock();
+  document.getElementById('mkResult').scrollIntoView({block:'nearest'});
+}
+
+document.getElementById('mkPrev').onclick=()=>{if(mock.idx>0){mock.idx--;renderMock()}};
+document.getElementById('mkNext').onclick=()=>{if(mock.idx<mock.items.length-1){mock.idx++;renderMock()}};
+document.getElementById('mkFinish').onclick=()=>{
+  if(confirm('정말 시험을 종료하고 채점할까?\n아직 풀지 않은 문항은 미응답으로 처리돼.')) finishMock();
+};
+document.getElementById('mkRestart').onclick=()=>{
+  document.getElementById('mockRun').classList.add('hidden');
+  document.getElementById('mockSetup').classList.remove('hidden');
+};
 document.getElementById('statusTable').innerHTML='<table><thead><tr><th>연도</th><th>시험</th><th>과목</th><th>책형</th><th>바로 풀이</th></tr></thead><tbody>'+DB.sets.map(s=>`<tr><td>${s.year}</td><td>${s.exam}</td><td>${s.subject}</td><td>${s.booklet}</td><td>${s.questions.filter(q=>(!q.visual_pending||q.visual_url)).length}/${s.questions.length}</td></tr>`).join('')+'</tbody></table>';document.getElementById('lawCount').textContent=`현행성 재검토 태그: ${all.filter(q=>q.law_review).length}문항 · 시각자료 집중훈련 ${visualPool.length}문항 · 시각자료 미해결 ${DB.status.visual_pending_questions}문항`;loadSet();const jsStatus=document.getElementById('jsStatus');if(jsStatus){jsStatus.textContent='앱 작동 중';jsStatus.title='JavaScript 초기화 완료';}
 </script>\n<script id="pwaRuntime">
 (() => {
