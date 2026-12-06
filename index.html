@@ -33,22 +33,22 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}button,select,input{f
 </head><body>
 <div id="pwaUpdateBar" role="status" aria-live="polite"><span><b>새 버전이 있어요.</b> 학습기록은 유지됩니다.</span><button id="pwaUpdateBtn" type="button">업데이트</button></div>
 <div class="app">
-<header><div><h1>2027 산림자원 기출회독</h1><div class="muted small">국가직·지방직 원문 텍스트 문제은행</div></div><div class="row"><span id="jsStatus" class="badge">초기화 중</span><button id="pwaInstallBtn" type="button">홈화면에 설치</button><span id="pwaOfflineBadge">오프라인</span><span class="badge">v1.10.0 PWA</span></div></header>
-<nav><button class="on" data-page="home">홈</button><button data-page="review">기출 회독</button><button data-page="wrong">오답</button><button data-page="judgment">판단 복습</button><button data-page="concept">개념별</button><button data-page="visualtrain">시각자료</button><button data-page="mock">모의고사</button><button data-page="status">데이터 현황</button></nav>
+<header><div><h1>2027 산림자원 기출회독</h1><div class="muted small">국가직·지방직 원문 텍스트 문제은행</div></div><div class="row"><span id="jsStatus" class="badge">초기화 중</span><button id="pwaInstallBtn" type="button">홈화면에 설치</button><span id="pwaOfflineBadge">오프라인</span><span class="badge">v1.11.0 개념학습 시험판</span></div></header>
+<nav><button class="on" data-page="home">홈</button><button data-page="review">기출 회독</button><button data-page="wrong">오답</button><button data-page="judgment">판단 복습</button><button data-page="concept">개념별</button><button data-page="study">개념학습</button><button data-page="visualtrain">시각자료</button><button data-page="mock">모의고사</button><button data-page="status">데이터 현황</button></nav>
 
 <section id="home" class="page">
 <div class="panel"><h2>과목</h2><div class="subjects"><button class="subject" onclick="goReview('조림학')"><strong>조림학</strong><span id="homeAff" class="muted small"></span></button><button class="subject" onclick="goReview('임업경영학')"><strong>임업경영학</strong><span id="homeMgmt" class="muted small"></span></button><button class="subject off"><strong>국어</strong><span class="muted small">추후 추가</span></button><button class="subject off"><strong>영어</strong><span class="muted small">추후 기출변형 추가</span></button></div></div>
 <div class="panel"><h2>현재 문제은행</h2><div class="grid4"><div class="stat"><span class="muted small">내장 회차</span><b id="statSets"></b></div><div class="stat"><span class="muted small">내장 문제</span><b id="statQs"></b></div><div class="stat"><span class="muted small">바로 풀이 가능</span><b id="statUsable"></b></div><div class="stat"><span class="muted small">시각자료 미해결</span><b id="statVisual"></b></div></div><p class="notice"><b>2017 국가직·지방직 두 과목까지 추가해 10개년 40회차를 모두 채웠습니다.</b> 시각자료 110문항을 모두 복원했고, 전용 집중훈련 탭도 추가했습니다.</p><p class="notice"><b>문항 해설 기능 1단계:</b> 채점 후 ‘해설 보기’를 누르면 정답 근거·선지별 판단·복습 포인트를 확인할 수 있습니다. 현재 2025·2026 국가직 조림 40문항의 분석 DB가 연동되어 있습니다.</p></div></section>
 
 <section id="review" class="page hidden"><div class="panel"><div class="row between"><div><h2>기출 회독</h2><div class="muted small">시험·연도·과목 선택 후 바로 풀이</div></div><span id="setBadge" class="badge"></span></div><div class="row" style="margin-top:10px"><div class="control"><label>시험</label><select id="rvExam"><option>국가직</option><option>지방직</option></select></div><div class="control"><label>연도</label><select id="rvYear"></select></div><div class="control"><label>과목</label><select id="rvSubject"><option>조림학</option><option>임업경영학</option></select></div><button class="btn primary" id="loadSet">회차 불러오기</button><label class="autograde" title="선지를 누르는 즉시 정답 여부를 표시합니다."><input type="checkbox" id="autoGrade"><span>선택 즉시 채점<br><small>선지를 고르면 바로 정답 확인</small></span></label></div></div>
-<div class="panel"><div class="row between"><div><h3 id="rvTitle"></h3><div id="rvCount" class="muted small"></div></div><button class="btn" id="bookmark">☆ 북마크</button></div><div id="rvNav" class="qnav"></div><div id="rvVisual" class="hidden"></div><div id="rvQuestion" class="question"></div><div id="rvOptions" class="options"></div><div id="rvFeedback"></div><div id="explainArea" class="hidden"></div><div class="actions"><button class="btn" id="prevQ">← 이전</button><div class="row"><button class="btn" id="checkOne">정답 확인</button><button class="btn primary" id="nextQ">다음 →</button></div></div></div><div class="panel"><div class="row between"><span class="muted small">회차 전체 채점</span><button class="btn primary" id="scoreSet">회차 채점</button></div><div id="setResult"></div></div></section>
+<div class="panel"><div class="row between"><div><h3 id="rvTitle"></h3><div id="rvCount" class="muted small"></div></div><button class="btn" id="bookmark">☆ 북마크</button></div><div id="rvNav" class="qnav"></div><div id="rvVisual" class="hidden"></div><div id="rvQuestion" class="question"></div><div id="rvOptions" class="options"></div><div id="rvFeedback"></div><div id="csBack" class="row"></div><div id="explainArea" class="hidden"></div><div class="actions"><button class="btn" id="prevQ">← 이전</button><div class="row"><button class="btn" id="checkOne">정답 확인</button><button class="btn primary" id="nextQ">다음 →</button></div></div></div><div class="panel"><div class="row between"><span class="muted small">회차 전체 채점</span><button class="btn primary" id="scoreSet">회차 채점</button></div><div id="setResult"></div></div></section>
 
 <section id="wrong" class="page hidden"><div class="panel"><div class="row between"><div><h2>오답 회독</h2><div class="muted small">채점에서 틀린 문제 누적</div></div><button class="btn" id="clearWrong">오답 목록 비우기</button></div><div id="wrongList" class="refs"></div></div></section>
 <section id="judgment" class="page hidden">
   <div class="panel"><h2>판단 복습</h2><p class="muted small">질문과 선지의 △ 표시는 모두 모읍니다. O/X 오판은 정답표로 참·거짓을 판단할 수 있는 선지에서 확인합니다.</p><div id="judgmentList" class="refs"></div></div>
   <div class="panel"><h2>정답이지만 선지 판단이 불안했던 문제</h2><div id="uncertainList" class="refs"></div></div>
 </section>
-<section id="concept" class="page hidden"><div class="panel"><h2>개념별 회독</h2><div id="conceptButtons" class="concept-list"></div><div id="conceptRefs" class="refs"></div></div></section>
+<section id="study" class="page hidden"><div class="panel"><h2>개념학습</h2><p class="muted small" id="csProgress"></p><input id="csSearch" placeholder="개념명·핵심용어 검색" aria-label="개념 검색"><div id="csList" class="row" style="margin-top:12px"></div></div><div id="csBody" class="panel"></div></section><section id="concept" class="page hidden"><div class="panel"><h2>개념별 회독</h2><div id="conceptButtons" class="concept-list"></div><div id="conceptRefs" class="refs"></div></div></section>
 
 
 <section id="visualtrain" class="page hidden">
@@ -434,7 +434,38 @@ document.getElementById('mkRestart').onclick=()=>{
   document.getElementById('mockSetup').classList.remove('hidden');
 };
 document.getElementById('statusTable').innerHTML='<table><thead><tr><th>연도</th><th>시험</th><th>과목</th><th>책형</th><th>바로 풀이</th></tr></thead><tbody>'+DB.sets.map(s=>`<tr><td>${s.year}</td><td>${s.exam}</td><td>${s.subject}</td><td>${s.booklet}</td><td>${s.questions.filter(q=>(!q.visual_pending||q.visual_url)).length}/${s.questions.length}</td></tr>`).join('')+'</tbody></table>';document.getElementById('lawCount').textContent=`현행성 재검토 태그: ${all.filter(q=>q.law_review).length}문항 · 시각자료 집중훈련 ${visualPool.length}문항 · 시각자료 미해결 ${DB.status.visual_pending_questions}문항`;loadSet();const jsStatus=document.getElementById('jsStatus');if(jsStatus){jsStatus.textContent='앱 작동 중';jsStatus.title='JavaScript 초기화 완료';}
-</script>\n<script id="pwaRuntime">
+</script>\n<script id="conceptStudyRuntime">
+const conceptStudyData=[{"id":"aff-01-01","title":"임분의 종류","tags":["전령림","순림","숲의 종류","임분의 종류","산림 유형"],"rows":[["교림","종자에서 발생한 치수가 기원인 숲"],["왜림","맹아가 기원인 숲"],["중림","교림과 왜림의 결합"],["순림","한 수종이 우점하는 숲. 일부 다른 수종의 혼입 가능"],["혼효림","여러 수종으로 구성. 일반적으로 공간 이용과 위해 인자 저항에 유리"],["동령림","임령이 비슷한 숲. 기출에서는 평균 임령의 20% 이내 기준"],["이령림","서로 다른 임령의 임목으로 구성"],["전령림","제Ⅰ영급부터 벌기령까지 모든 영급을 포함"]],"notes":["중림은 침·활엽수 혼효림이나 다층림의 중층을 뜻하지 않는다.","동령림은 전형적으로 종형, 균형 잡힌 이령림은 역J자형 경급별 본수 분포를 보인다."],"recall":[["맹아 기원의 숲은?","왜림"],["모든 영급을 포함하는 임분은?","전령림"],["균형 잡힌 이령림의 경급별 본수 분포는?","역J자형"]],"subject":"조림학","chapter":1,"status":"draft","questionIds":["2026-국가직-조림학-01","2026-지방직-조림학-01","2025-국가직-조림학-02","2025-지방직-조림학-01","2021-국가직-조림학-02","2020-국가직-조림학-18","2018-국가직-조림학-03"]},{"id":"aff-01-02","title":"임분밀도와 구조","tags":["고밀도 임분","임분밀도","이단림","복층림"],"rows":[["직경생장·연륜폭","고밀도에서 감소하는 경향"],["지하고","고밀도에서 높아지는 경향"],["수간형","고밀도: 완만형 / 저밀도: 초살형"],["단목재적","고밀도에서 작아지는 경향"],["이단림","상층과 하층으로 구성. 임지 노출 방지와 천연하종갱신에 유리할 수 있음"],["복층림","여러 수관층으로 구성. 풍치와 수원함양에 유리할 수 있음"]],"notes":["임분밀도는 일반적으로 수고생장보다 직경생장에 큰 영향을 준다.","과도한 밀도는 단목 생활력과 임분 안정성을 저하시킬 수 있다.","이단림의 상층목 벌채는 높은 작업기술을 요구하며 하층목의 내음성이 중요하다."],"recall":[["고밀도 임분의 지하고는?","높아지는 경향"],["고밀도 임분의 수간형은?","완만형"],["밀도에 더 민감한 생장은?","직경생장"]],"subject":"조림학","chapter":1,"status":"draft","questionIds":["2026-국가직-조림학-14","2024-지방직-조림학-08","2022-지방직-조림학-10","2021-지방직-조림학-01"]},{"id":"aff-01-03","title":"우리나라 산림의 특성","tags":["우리나라 숲","산림자원 현황"],"rows":[["천연활엽수림","복잡한 계층구조와 미세지형에 따른 종다양성 차이"],["소나무·활엽수 혼효림","생물다양성 보존에 기여할 수 있음"],["소나무림","산불에 비교적 취약"],["산림통계","산림면적·축적·임상·영급별 면적은 기준연도 확인 필요"]],"notes":["2026 국가직 기출에서는 소나무 낙엽의 유기산이 활엽수 침입을 용이하게 한다는 설명을 오답으로 제시했다.","2025 지방직 산림자원 통계는 현행 공식 통계 대조 전 암기 수치를 확정하지 않는다."],"recall":[["산림 통계 암기 전 확인할 것은?","기준연도와 공식 출처"]],"subject":"조림학","chapter":1,"status":"draft","questionIds":["2026-국가직-조림학-02","2025-지방직-조림학-19"]}];
+const csByQuestion=new Map(conceptStudyData.flatMap(t=>t.questionIds.map(id=>[id,t])));
+let csDone={};try{csDone=JSON.parse(localStorage.getItem('forest_concept_study_v1')||'{}')||{}}catch(e){}
+let csCurrent=conceptStudyData[0].id,csReviewTopic=null;
+const csEl=id=>document.getElementById(id);
+function csNode(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
+function csButton(label,action,cls='btn'){const b=csNode('button',label,cls);b.type='button';b.onclick=action;return b}
+function csOpen(id){if(conceptStudyData.some(t=>t.id===id))csCurrent=id;page('study');csRender();window.scrollTo(0,0)}
+function csRender(){
+ const list=csEl('csList'), body=csEl('csBody'), query=csEl('csSearch').value.trim().toLowerCase();list.replaceChildren();body.replaceChildren();
+ const filtered=conceptStudyData.filter(t=>[t.title,...t.tags,...t.rows.flat()].join(' ').toLowerCase().includes(query));
+ csEl('csProgress').textContent=conceptStudyData.filter(t=>csDone[t.id]).length+' / '+conceptStudyData.length+' 공개 주제 학습 완료 · 전체 19단원 중 1단원 초안';
+ for(const t of filtered)list.append(csButton((csDone[t.id]?'✓ ':'')+t.title+' ('+t.questionIds.length+')',()=>{csCurrent=t.id;csRender()},'btn '+(t.id===csCurrent?'primary':'')));
+ if(!filtered.length){body.append(csNode('p','검색 결과가 없습니다.'));return}
+ const t=filtered.find(t=>t.id===csCurrent)||filtered[0];csCurrent=t.id;
+ body.append(csNode('h2',t.title),csNode('p','검증 상태: 기출 기반 초안 · 기본서 및 공식 정답 독립 대조 전','notice warn small'));
+ const table=csNode('table');for(const [a,b] of [['개념','핵심 특징'],...t.rows]){const tr=table.insertRow();tr.insertCell().textContent=a;tr.insertCell().textContent=b}body.append(table,csNode('h3','핵심 판단 포인트'));
+ const ul=csNode('ul');for(const n of t.notes)ul.append(csNode('li',n));body.append(ul,csNode('h3','인출 연습'));
+ for(const [q,a] of t.recall){const d=csNode('details');d.append(csNode('summary',q),csNode('p',a));body.append(d)}
+ body.append(csButton(csDone[t.id]?'학습 완료 취소':'학습 완료',()=>{csDone[t.id]=!csDone[t.id];try{localStorage.setItem('forest_concept_study_v1',JSON.stringify(csDone))}catch(e){alert('학습기록을 저장하지 못했습니다.')}csRender()}),csButton('관련 기출 '+t.questionIds.length+'문항 풀기',()=>csStart(t),'btn primary'),csNode('h3','연결 기출'));
+ for(const id of t.questionIds){const q=all.find(x=>x.id===id);const div=csNode('div',undefined,'ref');div.append(csNode('b',q.year+' '+q.exam+' '+q.no+'번'),csNode('p',q.stem),csNode('div',q.answer_verified===true?'기존 DB 검증 완료 표시':'정답 독립 검증 필요','muted small'),csButton('이 문항 풀기',()=>csStart(t,id)));body.append(div)}
+}
+function csStart(t,id){const items=t.questionIds.map(id=>all.find(q=>q.id===id)).filter(Boolean);if(!items.length)return;csReviewTopic=t.id;rvSet={year:'개념학습',exam:t.title,subject:t.subject,booklet:'연결 기출',questions:items};rvIdx=id?Math.max(0,items.findIndex(q=>q.id===id)):0;checked=new Set();csEl('setResult').replaceChildren();page('review');renderReview();window.scrollTo(0,0)}
+const csOriginalRender=renderReview;
+renderReview=function(){csOriginalRender();if(!rvSet)return;const q=rvSet.questions[rvIdx],t=q&&csByQuestion.get(q.id);csEl('csBack').replaceChildren();if(t)csEl('csBack').append(csButton('관련 개념 학습: '+t.title,()=>csOpen(t.id)));if(q&&q.answer_verified!==true)csEl('csBack').append(csNode('p','이 문항의 공식 정답 독립 검증 상태가 확인되지 않았습니다.','muted small'))};
+const csOriginalWrong=renderWrong;
+renderWrong=function(){csOriginalWrong();const wrong=all.filter(q=>state.wrong.includes(q.id));csEl('wrongList').querySelectorAll('.ref').forEach((el,i)=>{const t=wrong[i]&&csByQuestion.get(wrong[i].id);if(t)el.append(csButton('관련 개념 복습',()=>csOpen(t.id)))})};
+csEl('csSearch').oninput=csRender;
+document.querySelector('[data-page="study"]').addEventListener('click',csRender);
+</script>
+<script id="pwaRuntime">
 (() => {
   const updateBar = document.getElementById('pwaUpdateBar');
   const updateBtn = document.getElementById('pwaUpdateBtn');
