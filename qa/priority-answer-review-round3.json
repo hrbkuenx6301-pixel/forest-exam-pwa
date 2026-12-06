@@ -1,0 +1,38 @@
+{
+  "source_sha": "54d6b12469662dda2c59fc4b48d99a8bb5ba9d26",
+  "status": "secondary-source candidates only",
+  "items": [
+    {
+      "id": "2020-지방직-조림학-04",
+      "candidate": 2,
+      "source": "https://www.comcbt.com/xe/webhaesul/10021848?page=691",
+      "note": "Stem and all four option sequences match; graph not independently inspected."
+    },
+    {
+      "id": "2018-지방직-조림학-10",
+      "candidate": 4,
+      "sources": [
+        "https://www.comcbt.com/cbt/exam/12463/",
+        "https://cbtnow.kr/시험/9급-지방직-조림/2018년/"
+      ],
+      "note": "Stem and options match; both secondary answer keys agree; original image not inspected."
+    },
+    {
+      "id": "2018-지방직-임업경영학-19",
+      "candidate": 2,
+      "source": "https://www.comcbt.com/xe/webhaesul/10209276?page=51",
+      "formula": "2000000*(1.06**50-1)/(1.06**50*(1.06**5-1))",
+      "note": "Stem and numerical assumptions match; option images not independently inspected."
+    }
+  ],
+  "unresolved": [
+    "2020-국가직-임업경영학-15",
+    "2020-국가직-임업경영학-16",
+    "2020-국가직-조림학-11",
+    "2020-지방직-임업경영학-12",
+    "2020-지방직-조림학-18",
+    "2017-지방직-임업경영학-06",
+    "2017-지방직-임업경영학-20"
+  ],
+  "mutation": false
+}
