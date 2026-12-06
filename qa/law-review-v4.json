@@ -1,0 +1,113 @@
+{
+  "source_sha": "0c693731c7f6863eb9e12a2af1060a24611360a1",
+  "sources": {
+    "protection": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031904725",
+    "resources": "https://law.go.kr/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=900637812",
+    "recreation": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029482103"
+  },
+  "changes": [
+    {
+      "id": "mgmt-07-05",
+      "label": "산림보호구역",
+      "before": "생활환경·경관·수원함양·재해방지·산림유전자원 보호 등의 법정 유형을 구별한다. 생물종다양성보호구역이라는 과거 선지는 제외 항목이다.",
+      "after": "산림보호법 제7조(2026.2.1. 시행): 생활환경보호, 경관보호, 수원함양보호, 재해방지보호, 산림유전자원보호의 5개 구역. 산림청장 또는 시·도지사가 지정할 수 있으며 국립공원 내 유전자원보호구역 지정 시 공원관리청과 협의. 6대 산림기능 분류와 구별.",
+      "source": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031904725"
+    },
+    {
+      "id": "mgmt-07-05",
+      "label": "산림과 산림자원",
+      "before": "과거 산림자원법 기출에서 임도는 산림의 정의에 포함되는 반면 산림자원의 정의 항목으로는 제외된다. 두 정의의 조문을 구분한다.",
+      "after": "산림자원법 제2조(2026.3.31. 시행): 집단 생육 입목·대나무와 토지, 일시적으로 없어진 토지, 집단 재배에 사용하는 토지, 임도, 앞 세 유형 토지 내 암석지·소택지가 산림에 포함된다. 농지·초지·주택지·도로 등 법정 제외 대상은 별도 적용. 임도는 산림자원의 독립 열거 항목이 아니다.",
+      "source": "https://law.go.kr/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=900637812"
+    },
+    {
+      "id": "mgmt-07-05",
+      "label": "산림자원 유형",
+      "before": "수목·초본·버섯 등 생물자원, 토석·물 등 무생물자원, 휴양·경관 자원이 기출에 등장한다.",
+      "after": "산림자원법 제2조 제2호(2026.3.31. 시행): 수목·초본·이끼·버섯·곤충 등 생물자원, 토석·물 등 무생물자원, 휴양·경관 자원 중 국가경제와 국민생활에 유용한 것.",
+      "source": "https://law.go.kr/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=900637812"
+    },
+    {
+      "id": "mgmt-08-02",
+      "label": "산림욕장",
+      "before": "건강증진을 위해 맑은 공기를 호흡하고 산책·체력단련 등을 할 수 있도록 조성한 산림이라는 과거 법률 기출 정의.",
+      "after": "산림휴양법 제2조 제3호(2025.6.21. 시행본 확인): 건강증진을 위한 공기 접촉·호흡, 산책, 체력단련 공간이며 시설과 토지도 포함한다.",
+      "source": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029482103"
+    },
+    {
+      "id": "mgmt-08-02",
+      "label": "자연휴양림",
+      "before": "산림휴양을 위한 공간 및 시설을 제공하는 법정 시설 유형. 지정·조성 요건과 산림욕장 정의를 구별한다.",
+      "after": "산림휴양법 제2조 제2호(2025.6.21. 시행본 확인): 정서함양·보건휴양·산림교육을 목적으로 조성하며 휴양시설과 토지를 포함한다.",
+      "source": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029482103"
+    },
+    {
+      "id": "mgmt-08-02",
+      "label": "치유의 숲",
+      "before": "산림치유 활동을 위한 산림과 시설의 조성·운영 개념. 산림욕장 및 자연휴양림과 법정 정의를 구분한다.",
+      "after": "산림휴양법 제2조 제5호(2025.6.21. 시행본 확인): 산림치유 활동을 할 수 있도록 조성한 산림이며 시설과 토지를 포함한다.",
+      "source": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029482103"
+    },
+    {
+      "id": "mgmt-08-02",
+      "label": "숲속야영장",
+      "before": "산림 내 야영 이용을 위한 시설 유형. 산책·체력단련 중심의 산림욕장과 구별한다.",
+      "after": "산림휴양법 제2조 제8호(2025.6.21. 시행본 확인): 텐트·자동차 등을 이용한 야영에 적합하도록 조성한 공간. 시설과 토지를 포함한다.",
+      "source": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029482103"
+    },
+    {
+      "id": "mgmt-08-02",
+      "label": "숲경영체험림",
+      "before": null,
+      "after": "산림휴양법 제2조 제10호(2025.6.21. 시행본 확인): 영림업 또는 임산물생산업의 경영 체험을 위한 산림으로 문화·휴양 시설과 토지를 포함한다.",
+      "source": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029482103"
+    },
+    {
+      "id": "mgmt-08-03",
+      "label": "산림치유의 개념",
+      "before": "향기·경관 등 산림환경 요소를 활용해 건강 유지와 증진을 돕는 활동. 의료행위 또는 질환 치료 효과 보장을 뜻하지 않는다.",
+      "after": "산림휴양법 제2조 제4호(2025.6.21. 시행본 확인): 향기·경관 등 자연 요소를 활용한 면역력 및 건강 증진 활동이라는 법적 정의. 의료행위 또는 임상적 치료 효과 보장과 구별한다.",
+      "source": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029482103"
+    }
+  ],
+  "related": [
+    {
+      "id": "2023-지방직-임업경영학-03",
+      "concept": "산림자원의 정의",
+      "status": "partial provision review"
+    },
+    {
+      "id": "2023-지방직-임업경영학-09",
+      "concept": "산림치유 법령",
+      "status": "partial provision review"
+    },
+    {
+      "id": "2023-지방직-임업경영학-14",
+      "concept": "산림욕장",
+      "status": "partial provision review"
+    },
+    {
+      "id": "2021-지방직-임업경영학-11",
+      "concept": "산림의 정의",
+      "status": "partial provision review"
+    },
+    {
+      "id": "2018-지방직-임업경영학-13",
+      "concept": "산림욕장",
+      "status": "partial provision review"
+    },
+    {
+      "id": "2017-지방직-임업경영학-03",
+      "concept": "산림보호구역",
+      "status": "partial provision review"
+    }
+  ],
+  "pending": [
+    "2026.11.13 산림복지법 전문가 정의 전문 접근 실패",
+    "산림치유지도사 등급별 업무 별표",
+    "생태적 산지이용 기준",
+    "산림자원법 시행령 제외 토지 전문",
+    "산림휴양법 2025.6.21 이후 개정 여부 추가 확인"
+  ],
+  "historicalAnswersChanged": 0
+}
