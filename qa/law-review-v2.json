@@ -1,0 +1,74 @@
+{
+  "source_sha": "9b08bc48ad9b3443f39e0d64182210be96daff1c",
+  "sources": [
+    {
+      "url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000220714&chrClsCd=010201",
+      "effective": "2023-02-01",
+      "articles": [
+        3,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000263252",
+      "effective": "2025-08-22",
+      "scope": "private owner exception"
+    }
+  ],
+  "changes": [
+    {
+      "topic": "mgmt-03-01",
+      "label": "국유림경영계획서 구성(제10조)",
+      "body": "2023.2.1. 예규 제706호: 심의 결과 → 일반 현황 → 구획 → 산림 현황 → 이전 계획 성과 → 목표 → 방침 → 사업 → 재정 → 노동력·기계화 → 실행 유의사항 → 작업설명 → 첨부자료 순. 원문 법정 명칭은 출처 참고."
+    },
+    {
+      "topic": "mgmt-03-01",
+      "label": "계획 운영(제9조)",
+      "body": "계획기간 안에서 연차별 사업량 조정이 가능하나 기간 종료 시 목표를 달성해야 한다. 현저한 상황변동으로 불가피하면 계획 변경 가능."
+    },
+    {
+      "topic": "mgmt-03-01",
+      "label": "적용범위(제3조)",
+      "body": "산림청 소관 국유림이 원칙. 대학 학술림, 제주 위임관리 국유림, 임목생산 조림대부림, 타 관리청 국유림은 공·사유림 요령 적용 및 필요시 국유림 요령 준용."
+    },
+    {
+      "topic": "mgmt-03-01",
+      "label": "실행기록(제11조)",
+      "body": "경영정보시스템에 사업실적을 유지하여 차기 계획, 성과평가, 임·소반 관리이력 및 정책에 활용."
+    },
+    {
+      "topic": "mgmt-03-04",
+      "label": "사유림 소유자 직접 작성 특례(2025.8.22.)",
+      "body": "한국임업진흥원 임황정보 또는 산림기술자가 설계·감리한 사업정보 활용 가능. 임목생산 목적 벌채가 아닌 숲가꾸기 단계에서는 축적 조사·기재 생략 가능. 모든 계획에 일률 적용하는 규정이 아님."
+    }
+  ],
+  "related": [
+    {
+      "id": "2024-지방직-임업경영학-06",
+      "concept": "경영계획 작성요령",
+      "status": "partial topic cross-reference, not full option verification"
+    },
+    {
+      "id": "2021-국가직-임업경영학-13",
+      "concept": "공·사유림 경영계획 기재요령",
+      "status": "partial topic cross-reference, not full option verification"
+    },
+    {
+      "id": "2020-국가직-임업경영학-05",
+      "concept": "국유림경영계획서",
+      "status": "partial topic cross-reference, not full option verification"
+    },
+    {
+      "id": "2020-지방직-임업경영학-08",
+      "concept": "공·사유림 경영계획",
+      "status": "partial topic cross-reference, not full option verification"
+    }
+  ],
+  "pending": [
+    "national forest guideline annex: subdivision, site and stand survey, yield regulation, maps",
+    "public/private plan subsidy priority and detailed survey standards"
+  ],
+  "historicalAnswersChanged": 0
+}
