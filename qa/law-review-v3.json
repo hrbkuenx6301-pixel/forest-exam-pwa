@@ -1,0 +1,152 @@
+{
+  "source_sha": "842c7ea933a7a0accf3cbd00fae60492b72da4ce",
+  "sources": {
+    "owners": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=118273",
+    "leaders": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1027372575",
+    "carbon": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=121160",
+    "basic": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1024654449",
+    "village": "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260201&lsiSeq=283129&urlMode=lsInfoP",
+    "payment": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031854431"
+  },
+  "changes": [
+    {
+      "id": "mgmt-07-06",
+      "label": "모범독림가 기출",
+      "before": "300ha 이상 산림 경영 또는 조림 실적 100ha 이상과 모범경영의 조합이 기존 DB 정답이다.",
+      "after": "2026.3.24. 시행 임업진흥법 시행령 제3조: 300ha 이상 산림경영 또는 조림 실적 100ha 이상이며 산림경영계획에 따른 모범경영.",
+      "source": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1027372575"
+    },
+    {
+      "id": "mgmt-07-06",
+      "label": "우수독림가 기출",
+      "before": "100ha 이상 모범경영이 과거 선지에 등장한다. 자영독림가 3ha 선지는 기존 DB 오답. 정확한 현행 수치 대조 필요.",
+      "after": "2026.3.24. 시행 제3조: 100ha 이상 산림경영 또는 조림 실적 50ha 이상(유실수 20ha 이상), 산림경영계획에 따른 모범경영.",
+      "source": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1027372575"
+    },
+    {
+      "id": "mgmt-07-06",
+      "label": "자영독림가",
+      "before": null,
+      "after": "2026.3.24. 시행 제3조: 산림 5ha 이상 경영 또는 유실수 3ha 이상 조림, 산림경영계획에 따른 모범경영. 개인독림가 기준이며 법인 등 다른 요건은 별도 확인.",
+      "source": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1027372575"
+    },
+    {
+      "id": "mgmt-07-06",
+      "label": "임업인 기출",
+      "before": "3ha 이상 경영, 90일 이상 임업 종사 등이 과거 선지에 등장한다. 연간 판매액 100만원 이상 선지는 해당 임업진흥법 기출 오답. 정확한 기준 확인 필요.",
+      "after": "2026.3.24. 시행 임업진흥법 시행령 제2조: 3ha 이상 산림경영, 연간 90일 이상 임업 종사, 임산물 연간 판매액 120만원 이상, 산림조합법 제18조 조합원으로 임업 경영 중 어느 하나. 산림조합법 시행령의 자체 임업인 기준은 별도 확인.",
+      "source": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=118273"
+    },
+    {
+      "id": "mgmt-07-06",
+      "label": "지급대상 산지",
+      "before": "농업경영체 정보 등록, 이용 실적 등 법정 요건을 충족해야 한다. 등록 대상 기간의 날짜는 시험 기준일 원문으로 확인한다.",
+      "after": "2026.3.10. 시행 임업직불제법 제13조 제1항 육림업: 산림경영계획 인가를 받아 육림업에 이용하는 산지 중 2019.4.1.부터 2022.9.30.까지 농업경영정보 등록, 2022.10.1. 기준 등록 유효 조건. 제외 사유 및 예외는 별도 확인.",
+      "source": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031854431"
+    },
+    {
+      "id": "mgmt-07-03",
+      "label": "탄소흡수원법상 산림",
+      "before": null,
+      "after": "2026.1.2. 시행 시행령 제2조: 면적 5,000m² 이상, 수관울폐도 10% 이상, 평균 나무높이 5m 이상 모두 충족. 제13조 제1항 제1호의 바이오매스 에너지 공급용 산림은 높이 요건 제외. NFI 산림 정의와 구분.",
+      "source": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=121160"
+    },
+    {
+      "id": "mgmt-07-03",
+      "label": "재조림 법정 기준시점",
+      "before": null,
+      "after": "2026.1.2. 시행 시행령 제2조 제2항: 법 제2조 제3호에서 위임된 시점은 1989.12.31. 신규조림 정의 및 재조림의 나머지 법률 요건은 별도 확인.",
+      "source": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=121160"
+    },
+    {
+      "id": "mgmt-07-04",
+      "label": "기본계획 내용",
+      "before": "산림 공익기능, 산림복지, 국제협력, 재해 대응·복구, 임산물 생산·유통 등이 과거 기출에 등장한다.",
+      "after": "2026.2.1. 시행 산림기본법 제11조: 정책목표·방향, 자원 조성·육성, 보전·보호, 공익기능, 산림재난 대응·복구, 임산물 생산·가공·유통·수출, 이용구분·계획, 복지, 탄소흡수원, 국제협력, 대통령령 위임사항.",
+      "source": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1024654449"
+    },
+    {
+      "id": "mgmt-07-04",
+      "label": "평가와 통보",
+      "before": "추진실적 평가와 차등 지원, 관계기관 통보, 국회 제출 등이 기출에 등장한다. 주체와 요건은 조문 확인 필요.",
+      "after": "2026.2.1. 시행 제11조: 기본계획 수립·변경 및 추진실적 평가 시 산림정책협의회 의견 청취. 지자체 추진실적에 따른 예산 차등 지원 가능. 기본계획 수립·변경 시 관계 중앙행정기관장과 시·도지사 통보, 국회 소관 상임위 제출 및 공표.",
+      "source": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1024654449"
+    },
+    {
+      "id": "mgmt-08-04",
+      "label": "산촌 요건 기출",
+      "before": "2021 지방직 17번 DB 검증 표시 정답은 2ha 미만 산림소유자 비율 60% 이상(제외 항목). 산림면적 비율 70% 이상, 인구밀도와 경지면적 비율이 해당 읍·면 평균 이하라는 선지가 함께 제시된다. 평균의 비교 대상과 현행 기준은 시행령 원문 확인 필요.",
+      "after": "2026.2.1. 시행 산림기본법 시행령 제2조: 읍·면의 행정구역 대비 산림면적 70% 이상, 인구밀도 및 경지면적 비율 전국 읍·면 평균 이하. 2021 지방직 DB의 2ha 미만 산림소유자 비율 60% 이상은 제외 항목. 해당 읍·면 자체 평균과 혼동하지 않는다.",
+      "source": "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260201&lsiSeq=283129&urlMode=lsInfoP"
+    }
+  ],
+  "related": [
+    {
+      "id": "2024-국가직-임업경영학-20",
+      "concept": "산림기본법",
+      "status": "partial provision cross-reference only"
+    },
+    {
+      "id": "2024-지방직-임업경영학-20",
+      "concept": "임업직불제",
+      "status": "partial provision cross-reference only"
+    },
+    {
+      "id": "2023-국가직-임업경영학-03",
+      "concept": "신규조림 정의",
+      "status": "partial provision cross-reference only"
+    },
+    {
+      "id": "2022-국가직-임업경영학-08",
+      "concept": "독림가 요건",
+      "status": "partial provision cross-reference only"
+    },
+    {
+      "id": "2022-국가직-임업경영학-11",
+      "concept": "산림기본계획",
+      "status": "partial provision cross-reference only"
+    },
+    {
+      "id": "2021-지방직-임업경영학-17",
+      "concept": "산촌 요건",
+      "status": "partial provision cross-reference only"
+    },
+    {
+      "id": "2020-지방직-임업경영학-06",
+      "concept": "탄소흡수원 용어",
+      "status": "partial provision cross-reference only"
+    },
+    {
+      "id": "2019-국가직-임업경영학-02",
+      "concept": "제6차 산림기본계획",
+      "status": "partial provision cross-reference only"
+    },
+    {
+      "id": "2019-국가직-임업경영학-18",
+      "concept": "임업인 기준",
+      "status": "partial provision cross-reference only"
+    },
+    {
+      "id": "2018-지방직-임업경영학-08",
+      "concept": "산촌 요건",
+      "status": "partial provision cross-reference only"
+    },
+    {
+      "id": "2017-국가직-임업경영학-04",
+      "concept": "탄소흡수원 정의",
+      "status": "partial provision cross-reference only"
+    },
+    {
+      "id": "2017-지방직-임업경영학-11",
+      "concept": "산림기본계획",
+      "status": "partial provision cross-reference only"
+    }
+  ],
+  "pending": [
+    "산림조합법 시행령 임업인 범위 전문",
+    "직불금 지급제외 및 하위규정 전체",
+    "탄소흡수원법 정의 및 종합계획 전문",
+    "임업진흥권역 지정권자"
+  ],
+  "historicalAnswersChanged": 0
+}
