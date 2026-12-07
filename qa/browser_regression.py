@@ -10,6 +10,17 @@ with sync_playwright() as p:
     errors=[]
     page.on("pageerror",lambda e:(errors.append(str(e)),print("JS ERROR:",str(e),flush=True)))
     page.goto("http://127.0.0.1:8765/index.html")
+    # Simulate an existing production user on the same origin before upgrade.
+    old_id=page.evaluate("all.find(q=>q.answer!=null).id")
+    old_state={"answers":{old_id:2},"wrong":[old_id],"bookmarks":[old_id],"settings":{"autoGrade":True}}
+    page.evaluate("(v)=>localStorage.setItem(KEY,JSON.stringify(v))",old_state)
+    page.reload()
+    assert page.evaluate("state") == old_state, "Existing study records not preserved"
+    page.evaluate("save()")
+    assert page.evaluate("JSON.parse(localStorage.getItem(KEY))") == old_state
+    # Restore empty fixture for independent navigation/scoring regression.
+    page.evaluate("localStorage.removeItem(KEY)")
+    page.reload()
     page.locator('[data-page="study"]').click()
     try:
         page.locator("#csBody h2").wait_for(state="visible",timeout=5000)
