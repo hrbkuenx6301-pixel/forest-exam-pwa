@@ -504,6 +504,12 @@ function csTrainingValues(spec,rng=Math.random){
  }
  return {values:spec.fields.map(f=>f[1]),ans:spec.expected};
 }
+function csTrainingOptions(ans,places,rng=Math.random){
+ const step=10**(-places),round=n=>Number(n.toFixed(places)),opts=new Set([round(ans)]);
+ for(const m of [0.5,2,0.8,1.2,10,0.1]){if(opts.size>=4)break;opts.add(round(ans*m))}
+ for(let i=1;opts.size<4;i++)opts.add(round(ans+step*i));
+ const a=[...opts];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a
+}
 function csTrainingGrade(raw,ans,places){
  if(!/^[+-]?(?:\\d+|\\d{1,3}(?:,\\d{3})+)(?:\\.\\d+)?$/.test(raw.trim()))return false;
  const n=Number(raw.replace(/,/g,''));
@@ -511,7 +517,7 @@ function csTrainingGrade(raw,ans,places){
 }
 function csRenderTraining(t){
  const panel=csNode('section');panel.append(csNode('h3','직접 계산 훈련'),csNode('p','공식과 정답을 숨긴 변형 연습입니다. 실제 기출이 아니며 공식 검증은 별도 진행 중입니다.','notice warn small'));
- const mode=csNode('select');for(const [v,l] of [['topic','현재 개념'],['mixed','전 범위 혼합'],['weak','미숙달 유형'],['formula','공식 선택 훈련']]){const o=csNode('option',l);o.value=v;mode.append(o)}panel.append(mode);
+ const mode=csNode('select');for(const [v,l] of [['topic','현재 개념'],['mixed','전 범위 혼합'],['weak','미숙달 유형'],['formula','공식 선택 훈련'],['exam','4지선다 계산 훈련']]){const o=csNode('option',l);o.value=v;mode.append(o)}panel.append(mode);
  const area=csNode('div');panel.append(area);let item,problem,helped,finished,tries,previous='';
  const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:8});
  function next(){
@@ -530,11 +536,11 @@ function csRenderTraining(t){
   area.append(csNode('p','단위: '+spec.unit+' · 소수 '+places+'자리까지 반올림','muted small'));
   if(mode.value==='formula'){const options=csNode('div');const pool=csTrainingSpecs.filter(x=>x.id!==item.id);const related=pool.filter(x=>x.topic===item.topic);const shuffled=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);const distractors=shuffled(related).concat(shuffled(pool.filter(x=>x.topic!==item.topic))).slice(0,3);const msg=csNode('p');for(const opt of shuffled([item,...distractors]))options.append(csButton(opt.spec.formula,()=>{msg.textContent=opt.id===item.id?'정답: '+spec.title:'오답. 적용 조건을 다시 확인하세요.';if(opt.id===item.id)for(const b of options.children)b.disabled=true}));area.append(csNode('h3','적용할 공식 선택'),options,msg,csButton('다음 문제',next));return}
   const form=csNode('form');const input=csNode('input');input.placeholder='직접 계산한 답';input.inputMode='decimal';input.required=true;input.setAttribute('aria-label','계산 답안');const submit=csNode('button','채점','btn primary');submit.type='submit';const feedback=csNode('div');feedback.setAttribute('aria-live','polite');
-  function finish(correct){if(finished)return;finished=true;const old=csTrainingState[item.id]||{};const clean=correct&&!helped&&tries===1;csTrainingState[item.id]={attempts:(old.attempts||0)+1,correct:(old.correct||0)+(correct?1:0),streak:clean?(old.streak||0)+1:0};try{localStorage.setItem(csTrainingKey,JSON.stringify(csTrainingState))}catch(e){feedback.append(csNode('p','기록 저장 실패'))}input.disabled=true;submit.disabled=true;hint.disabled=true;reveal.disabled=true;feedback.append(csNode('p',correct?'정답입니다.':'정답 확인'),csNode('p',spec.formula),csNode('p',spec.fields.map((f,i)=>f[0]+' = '+fmt(problem.values[i])).join(' · ')),csNode('strong',fmt(rounded)+' '+spec.unit));}
+  function finish(correct){if(finished)return;finished=true;const old=csTrainingState[item.id]||{};const clean=correct&&!helped&&tries===1;csTrainingState[item.id]={attempts:(old.attempts||0)+1,correct:(old.correct||0)+(correct?1:0),streak:clean&&mode.value!=='exam'?(old.streak||0)+1:clean?(old.streak||0):0};try{localStorage.setItem(csTrainingKey,JSON.stringify(csTrainingState))}catch(e){feedback.append(csNode('p','기록 저장 실패'))}input.disabled=true;submit.disabled=true;hint.disabled=true;reveal.disabled=true;for(const b of form.querySelectorAll('[data-calc-option]'))b.disabled=true;feedback.append(csNode('p',correct?'정답입니다.':'정답 확인'),csNode('p',spec.formula),csNode('p',spec.fields.map((f,i)=>f[0]+' = '+fmt(problem.values[i])).join(' · ')),csNode('strong',fmt(rounded)+' '+spec.unit));}
   const hint=csButton('공식 힌트',()=>{if(!finished){helped=true;feedback.replaceChildren(csNode('p',spec.formula))}});hint.type='button';
   const reveal=csButton('정답 및 검산',()=>{if(!finished){helped=true;feedback.replaceChildren();finish(false)}});reveal.type='button';
   form.onsubmit=e=>{e.preventDefault();if(finished||!input.value.trim())return;tries++;feedback.replaceChildren();if(csTrainingGrade(input.value,rounded,places))finish(true);else{helped=true;feedback.append(csNode('p','오답입니다. 공식과 단위를 확인하고 다시 계산하세요.','notice warn small'))}};
-  form.append(input,submit,hint,reveal,feedback);area.append(form,csButton('다음 문제',next));
+  if(mode.value==='exam'){for(const value of csTrainingOptions(rounded,places)){const b=csButton(fmt(value)+' '+spec.unit,()=>{if(finished)return;tries++;feedback.replaceChildren();finish(value===rounded)});b.type='button';b.dataset.calcOption='1';form.append(b)}}else form.append(input,submit);form.append(hint,reveal,feedback);const reasons=csNode('select');for(const label of ['오답 원인 선택 (자가 진단)','공식 기억','유형 판단','단위 변환','계산 실수','기타']){const o=csNode('option',label);o.value=label;reasons.append(o)}reasons.onchange=()=>{if(!finished||reasons.selectedIndex===0)return;const rec=csTrainingState[item.id];if(!rec)return;rec.lastReason=reasons.value;try{localStorage.setItem(csTrainingKey,JSON.stringify(csTrainingState))}catch(e){}};area.append(form,reasons,csButton('다음 문제',next));
  }
  mode.onchange=next;next();return panel;
 }
