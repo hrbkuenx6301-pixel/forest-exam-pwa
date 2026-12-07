@@ -1,0 +1,31 @@
+{
+  "sourceBlob": "c1034cb3fda941e703e8c4336c3fcde5bcd5cf2c",
+  "fixCommit": "55f37f92fb6bb799ca17a0a1f23a9278ebb33460",
+  "staticChecks": {
+    "questions": 800,
+    "topics": 95,
+    "rows": 1457,
+    "recall": 456,
+    "diagrams": 17,
+    "duplicateQuestions": 0,
+    "duplicateLinks": 0,
+    "missingLinks": 0,
+    "unknownLinks": 0,
+    "wrongSubject": 0,
+    "missingConceptDomIds": 0,
+    "duplicateDomIds": 0,
+    "invalidAnswerRange": 0,
+    "missingAnswers": 19
+  },
+  "fixes": [
+    "weak recall includes hard and again",
+    "due queue label includes unseen",
+    "search opens picker"
+  ],
+  "limitations": [
+    "static data and source inspection only",
+    "browser and actual calculator execution pending",
+    "answer accuracy not established"
+  ],
+  "next": "browser regression and scoring review"
+}

@@ -1,0 +1,64 @@
+{
+  "source_sha": "54d6b12469662dda2c59fc4b48d99a8bb5ba9d26",
+  "scope": "2021 national answer table mirror; original official hosting and PDF visual inspection not confirmed; no production DB mutation",
+  "checks": 34,
+  "mismatches": [
+    {
+      "id": "2021-국가직-조림학-07",
+      "match": false
+    }
+  ],
+  "candidates": [
+    {
+      "id": "2021-국가직-임업경영학-04",
+      "proposed": 4,
+      "booklet": "나",
+      "status": "mirror-key-only",
+      "source": "https://saving-finance.com/wp-content/uploads/2023/05/20230507_122745.pdf"
+    },
+    {
+      "id": "2021-국가직-임업경영학-06",
+      "proposed": 3,
+      "booklet": "나",
+      "status": "mirror-key-only",
+      "source": "https://saving-finance.com/wp-content/uploads/2023/05/20230507_122745.pdf"
+    },
+    {
+      "id": "2021-국가직-임업경영학-12",
+      "proposed": 3,
+      "booklet": "나",
+      "status": "mirror-key-only",
+      "source": "https://saving-finance.com/wp-content/uploads/2023/05/20230507_122745.pdf"
+    },
+    {
+      "id": "2021-국가직-조림학-12",
+      "proposed": 1,
+      "booklet": "나",
+      "status": "mirror-key-only",
+      "source": "https://saving-finance.com/wp-content/uploads/2023/05/20230507_122745.pdf"
+    },
+    {
+      "id": "2021-국가직-조림학-14",
+      "proposed": 1,
+      "booklet": "나",
+      "status": "mirror-key-only",
+      "source": "https://saving-finance.com/wp-content/uploads/2023/05/20230507_122745.pdf"
+    },
+    {
+      "id": "2021-국가직-조림학-17",
+      "proposed": 3,
+      "booklet": "나",
+      "status": "mirror-key-only",
+      "source": "https://saving-finance.com/wp-content/uploads/2023/05/20230507_122745.pdf"
+    }
+  ],
+  "corroboration": [
+    "https://www.scribd.com/document/563722095/",
+    "CBTNow 2021 national forestry and forest management pages identify booklet 나"
+  ],
+  "limitations": [
+    "PDF screenshot inaccessible",
+    "Booklet inferred by comparison of existing answers; original question images not individually checked",
+    "2018 other answer tables found but not yet matched to source booklet"
+  ]
+}

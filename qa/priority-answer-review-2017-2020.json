@@ -1,0 +1,54 @@
+{
+  "source_sha": "54d6b12469662dda2c59fc4b48d99a8bb5ba9d26",
+  "status": "partial corroboration; not official final answer verification",
+  "items": [
+    {
+      "id": "2020-국가직-임업경영학-10",
+      "candidate": 2,
+      "booklet": "가",
+      "sources": [
+        "https://cbtnow.kr/시험/9급-국가직-임업경영/2020년/",
+        "https://www.comcbt.com/xe/webhaesul/10007721?page=743"
+      ],
+      "formula": "2V/u+FZ/2",
+      "note": "Two secondary sources agree; formula image still requires original check"
+    },
+    {
+      "id": "2017-국가직-조림학-09",
+      "candidate": 2,
+      "booklet": "나",
+      "sources": [
+        "https://cbtnow.kr/시험/9급-국가직-조림/2017년/"
+      ],
+      "note": "Stem and option sequence match; original official key not checked"
+    },
+    {
+      "id": "2019-지방직-임업경영학-14",
+      "candidate": 3,
+      "sources": [
+        "https://www.comcbt.com/cbt/exam/12352/"
+      ],
+      "note": "Stem and option sequence match; original figure not checked"
+    },
+    {
+      "id": "2019-지방직-임업경영학-20",
+      "candidate": 3,
+      "sources": [
+        "https://www.comcbt.com/cbt/exam/12352/"
+      ],
+      "calculation": "100*2+(1000*0.05+10)/0.05*(2-1)=1400"
+    },
+    {
+      "id": "2017-지방직-임업경영학-10",
+      "candidate": 4,
+      "calculation": "5*100/4=125"
+    },
+    {
+      "id": "2018-국가직-임업경영학-09",
+      "candidate": 4,
+      "calculation": "10*2000000*(12/20)**2=7200000",
+      "note": "Conditional on squared age ratio model; textbook verification pending"
+    }
+  ],
+  "mutation": false
+}

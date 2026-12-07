@@ -1,0 +1,624 @@
+{
+  "source_sha": "f3b288c093a08d3030a5625eefee4f5629ae6e0f",
+  "scope": "Partial law review; retrieved text only; PDF screenshots failed; no historical answer changes",
+  "sources": [
+    {
+      "url": "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=169859687",
+      "version": "2026-10-01"
+    },
+    {
+      "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=126063599&gubun=",
+      "version": "2023-03-14"
+    },
+    {
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsId=009999"
+    },
+    {
+      "url": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1024654449"
+    },
+    {
+      "url": "https://www.law.go.kr/lsInfoP.do?efYd=20260818&lsiSeq=288789"
+    }
+  ],
+  "changes": [
+    {
+      "label": "일반기준벌기령 기출",
+      "before": "공·사유림 삼나무 30년, 국유림 편백 60년 등이 과거 선지에 등장한다. 현행 별표 검증 전 잠정 기록.",
+      "after": "2026.10.1. 개정 별표 3의 국유림/공·사유림/기업경영림 순: 소나무 60/40/30, 잣나무 60/50/40, 리기다소나무 30/25/20, 낙엽송 50/30/20, 삼나무 50/30/30, 편백·기타 침엽수 60/40/30, 참나무류 60/25/20, 포플러류 3/3/3, 기타 활엽수 60/40/20년. 춘양목보호림단지 100년."
+    },
+    {
+      "label": "특수용도기준벌기령 기출",
+      "before": "편백·삼나무·잣나무·리기다소나무 비교에서 잣나무가 가장 긴 수종으로 기존 DB에 기록됨.",
+      "after": "2026.10.1. 개정 별표 3 기준 특수용도는 기업경영림의 기준벌기령을 적용하되 소나무 제외. 해당 용도 직접 사용 증빙 필요. 잣나무 40년은 편백·삼나무·리기다소나무보다 길다."
+    },
+    {
+      "label": "모두베기 기출 수치",
+      "before": "1개 벌채구역 최대 50만m², 수림대 폭 20m 이상이 과거 기출 선지에 등장한다. 현행 적용 기준으로 확정하지 않는다.",
+      "after": "2023.3.14. 개정본은 최대 50ha, 해당 군상·수림대 10% 이상. 2026.10.1. 개정본은 최대 30ha, 해당 군상·수림대 20% 이상(임업후계자·독림가 10ha 이상, 그 외 5ha 이상; 인정된 단목 존치 예외). 과거 정답은 유지."
+    },
+    {
+      "label": "모수작업 기출 수치",
+      "before": "과거 기출에는 1구역 5만m² 이내, ha당 모수 15–20본 존치라는 선지가 있다. 10만m² 선지는 기존 DB 오답이다.",
+      "after": "2026.10.1. 개정 별표 3: 최대 5ha, 15–20본/ha 존치. 우량 형질과 풍부한 결실로 천연하종갱신이 확실한 곳에 적용. 별도의 20m 수림대 문구는 모수작업 항목에서 삭제되어 연접 공통기준을 구분해야 한다."
+    },
+    {
+      "label": "골라베기 기출 수치",
+      "before": "재적 기준 30% 이내, 표고재배용 나무 50% 이내라는 과거 기출. 본수 기준 30%로 바꾼 선지에 주의한다.",
+      "after": "2026.10.1. 개정 별표 3: 재적 기준 30% 이내, 표고재배용은 50% 이내. 본수 비율과 구별."
+    },
+    {
+      "label": "연접 벌채구역",
+      "before": "이격거리·조림 후 경과기간 등 요건이 존재한다. 30m와 준공 후 4년이라는 과거 선지의 현행성은 미확인.",
+      "after": "2026.10.1. 개정 별표 3: 새 벌채구역 5ha 이상이면 기존 벌채구역의 잔존부분을 제외한 지역으로부터 30m 이상, 5ha 미만이면 20m 이상 이격. 조림사업 준공 후 4년 경과 또는 골라베기는 예외."
+    },
+    {
+      "label": "수종갱신 벌채",
+      "before": "갱신 목적과 면적 제한을 고려한다. 과거 30만m² 선지 등은 별표 원문 대조 필요.",
+      "after": "2026.10.1. 개정 별표 3: 최대 30ha, 모두베기 시 해당 군상·수림대 존치 기준 준용. 불량림 갱신에서 갱신 곤란 암석지·석력지·황폐우려지 및 생산능력 Ⅴ급지는 제외. 2023 개정본의 Ⅳ·Ⅴ급지와 구별."
+    },
+    {
+      "label": "왜림작업",
+      "before": "과거 벌채기준 기출에서 생장휴지기에 벌채하며 생장이 왕성한 시기에 한다는 선지는 오답이다.",
+      "after": "2026.10.1. 개정 별표 3: 참나무 맹아갱신 가능 임지에서 생장휴지기에 벌채하고 절단면은 남향으로 약간 기울인다. 수림대 존치 등은 모두베기 기준 준용."
+    }
+  ],
+  "related": [
+    {
+      "id": "2026-국가직-임업경영학-10",
+      "concept": "기준벌기령",
+      "status": "current provision reviewed; historical answer and options not fully verified"
+    },
+    {
+      "id": "2025-국가직-임업경영학-07",
+      "concept": "국유림 계획 수립주기",
+      "status": "current provision reviewed; historical answer and options not fully verified"
+    },
+    {
+      "id": "2024-국가직-임업경영학-04",
+      "concept": "산림교육전문가",
+      "status": "current provision reviewed; historical answer and options not fully verified"
+    },
+    {
+      "id": "2024-지방직-임업경영학-11",
+      "concept": "벌채기준",
+      "status": "current provision reviewed; historical answer and options not fully verified"
+    },
+    {
+      "id": "2022-국가직-임업경영학-14",
+      "concept": "벌채기준",
+      "status": "current provision reviewed; historical answer and options not fully verified"
+    },
+    {
+      "id": "2022-지방직-임업경영학-19",
+      "concept": "벌채기준 수치",
+      "status": "current provision reviewed; historical answer and options not fully verified"
+    },
+    {
+      "id": "2021-국가직-임업경영학-04",
+      "concept": "일반기준벌기령",
+      "status": "current provision reviewed; historical answer and options not fully verified"
+    },
+    {
+      "id": "2020-지방직-임업경영학-12",
+      "concept": "일반기준벌기령",
+      "status": "current provision reviewed; historical answer and options not fully verified"
+    },
+    {
+      "id": "2019-지방직-임업경영학-02",
+      "concept": "벌채기준",
+      "status": "current provision reviewed; historical answer and options not fully verified"
+    },
+    {
+      "id": "2018-국가직-임업경영학-03",
+      "concept": "특수용도기준벌기령",
+      "status": "current provision reviewed; historical answer and options not fully verified"
+    },
+    {
+      "id": "2018-국가직-임업경영학-15",
+      "concept": "수확 벌채기준",
+      "status": "current provision reviewed; historical answer and options not fully verified"
+    },
+    {
+      "id": "2017-국가직-임업경영학-19",
+      "concept": "일반기준벌기령",
+      "status": "current provision reviewed; historical answer and options not fully verified"
+    }
+  ],
+  "remaining": [
+    {
+      "id": "2026-국가직-임업경영학-09",
+      "concept": "국외산림탄소축적증진",
+      "status": "pending"
+    },
+    {
+      "id": "2026-국가직-임업경영학-11",
+      "concept": "경영계획작성비 우선순위",
+      "status": "pending"
+    },
+    {
+      "id": "2026-국가직-임업경영학-13",
+      "concept": "보조소반",
+      "status": "pending"
+    },
+    {
+      "id": "2026-국가직-임업경영학-14",
+      "concept": "국유림 산림조사 대상",
+      "status": "pending"
+    },
+    {
+      "id": "2026-국가직-임업경영학-18",
+      "concept": "합법벌채 증명",
+      "status": "pending"
+    },
+    {
+      "id": "2025-국가직-임업경영학-04",
+      "concept": "국유림 산림조사",
+      "status": "pending"
+    },
+    {
+      "id": "2025-국가직-임업경영학-05",
+      "concept": "산림구획",
+      "status": "pending"
+    },
+    {
+      "id": "2025-국가직-임업경영학-06",
+      "concept": "국유림 보호기능",
+      "status": "pending"
+    },
+    {
+      "id": "2025-국가직-임업경영학-16",
+      "concept": "시범림",
+      "status": "pending"
+    },
+    {
+      "id": "2025-국가직-임업경영학-17",
+      "concept": "탄소흡수원 종합계획",
+      "status": "pending"
+    },
+    {
+      "id": "2025-국가직-임업경영학-18",
+      "concept": "임업진흥권역",
+      "status": "pending"
+    },
+    {
+      "id": "2024-국가직-임업경영학-09",
+      "concept": "지황조사",
+      "status": "pending"
+    },
+    {
+      "id": "2024-국가직-임업경영학-15",
+      "concept": "산림탄소상쇄 용어",
+      "status": "pending"
+    },
+    {
+      "id": "2024-국가직-임업경영학-16",
+      "concept": "산림기본계획·지역산림계획",
+      "status": "pending"
+    },
+    {
+      "id": "2024-국가직-임업경영학-17",
+      "concept": "임황조사",
+      "status": "pending"
+    },
+    {
+      "id": "2024-국가직-임업경영학-19",
+      "concept": "산촌진흥기본계획",
+      "status": "pending"
+    },
+    {
+      "id": "2024-국가직-임업경영학-20",
+      "concept": "산림기본법",
+      "status": "pending"
+    },
+    {
+      "id": "2024-지방직-임업경영학-04",
+      "concept": "입목도 산정",
+      "status": "pending"
+    },
+    {
+      "id": "2024-지방직-임업경영학-05",
+      "concept": "국유림경영 목표",
+      "status": "pending"
+    },
+    {
+      "id": "2024-지방직-임업경영학-06",
+      "concept": "경영계획 작성요령",
+      "status": "pending"
+    },
+    {
+      "id": "2024-지방직-임업경영학-12",
+      "concept": "국유림 사업 우선순위",
+      "status": "pending"
+    },
+    {
+      "id": "2024-지방직-임업경영학-15",
+      "concept": "원목 치수 측정",
+      "status": "pending"
+    },
+    {
+      "id": "2024-지방직-임업경영학-19",
+      "concept": "미이용 산림바이오매스",
+      "status": "pending"
+    },
+    {
+      "id": "2024-지방직-임업경영학-20",
+      "concept": "임업직불제",
+      "status": "pending"
+    },
+    {
+      "id": "2023-국가직-임업경영학-03",
+      "concept": "신규조림 정의",
+      "status": "pending"
+    },
+    {
+      "id": "2023-국가직-임업경영학-04",
+      "concept": "국유림경영계획 도면",
+      "status": "pending"
+    },
+    {
+      "id": "2023-국가직-임업경영학-08",
+      "concept": "자연환경보전림",
+      "status": "pending"
+    },
+    {
+      "id": "2023-국가직-임업경영학-10",
+      "concept": "임업인 기준",
+      "status": "pending"
+    },
+    {
+      "id": "2023-국가직-임업경영학-15",
+      "concept": "국유림종합계획",
+      "status": "pending"
+    },
+    {
+      "id": "2023-국가직-임업경영학-16",
+      "concept": "국유림 수확조절",
+      "status": "pending"
+    },
+    {
+      "id": "2023-국가직-임업경영학-17",
+      "concept": "사업별 총괄계획",
+      "status": "pending"
+    },
+    {
+      "id": "2023-지방직-임업경영학-02",
+      "concept": "임황조사",
+      "status": "pending"
+    },
+    {
+      "id": "2023-지방직-임업경영학-03",
+      "concept": "산림자원의 정의",
+      "status": "pending"
+    },
+    {
+      "id": "2023-지방직-임업경영학-09",
+      "concept": "산림치유 법령",
+      "status": "pending"
+    },
+    {
+      "id": "2023-지방직-임업경영학-14",
+      "concept": "산림욕장",
+      "status": "pending"
+    },
+    {
+      "id": "2023-지방직-임업경영학-18",
+      "concept": "산림 기능별 구분",
+      "status": "pending"
+    },
+    {
+      "id": "2023-지방직-임업경영학-19",
+      "concept": "지황조사",
+      "status": "pending"
+    },
+    {
+      "id": "2022-국가직-임업경영학-06",
+      "concept": "국유림경영 목표",
+      "status": "pending"
+    },
+    {
+      "id": "2022-국가직-임업경영학-07",
+      "concept": "국유림경영관리 기본원칙",
+      "status": "pending"
+    },
+    {
+      "id": "2022-국가직-임업경영학-08",
+      "concept": "독림가 요건",
+      "status": "pending"
+    },
+    {
+      "id": "2022-국가직-임업경영학-11",
+      "concept": "산림기본계획",
+      "status": "pending"
+    },
+    {
+      "id": "2022-국가직-임업경영학-15",
+      "concept": "국유림 수확조절",
+      "status": "pending"
+    },
+    {
+      "id": "2022-지방직-임업경영학-05",
+      "concept": "산림 기능별 구분",
+      "status": "pending"
+    },
+    {
+      "id": "2022-지방직-임업경영학-06",
+      "concept": "국유림 임목생산",
+      "status": "pending"
+    },
+    {
+      "id": "2022-지방직-임업경영학-09",
+      "concept": "지황조사",
+      "status": "pending"
+    },
+    {
+      "id": "2022-지방직-임업경영학-14",
+      "concept": "산림 기본계획 수립기간",
+      "status": "pending"
+    },
+    {
+      "id": "2022-지방직-임업경영학-16",
+      "concept": "국유림경영계획 업무분장",
+      "status": "pending"
+    },
+    {
+      "id": "2022-지방직-조림학-06",
+      "concept": "생활환경보전림",
+      "status": "pending"
+    },
+    {
+      "id": "2021-국가직-임업경영학-01",
+      "concept": "사업별 총괄계획",
+      "status": "pending"
+    },
+    {
+      "id": "2021-국가직-임업경영학-10",
+      "concept": "산림분야 전문가",
+      "status": "pending"
+    },
+    {
+      "id": "2021-국가직-임업경영학-12",
+      "concept": "지황·임황 조사",
+      "status": "pending"
+    },
+    {
+      "id": "2021-국가직-임업경영학-13",
+      "concept": "공·사유림 경영계획 기재요령",
+      "status": "pending"
+    },
+    {
+      "id": "2021-국가직-임업경영학-14",
+      "concept": "산림치유지도사 업무",
+      "status": "pending"
+    },
+    {
+      "id": "2021-국가직-임업경영학-16",
+      "concept": "생태적 산지이용 기준",
+      "status": "pending"
+    },
+    {
+      "id": "2021-지방직-임업경영학-02",
+      "concept": "산림 기능별 구분",
+      "status": "pending"
+    },
+    {
+      "id": "2021-지방직-임업경영학-05",
+      "concept": "지황조사",
+      "status": "pending"
+    },
+    {
+      "id": "2021-지방직-임업경영학-06",
+      "concept": "국유림 경영목표",
+      "status": "pending"
+    },
+    {
+      "id": "2021-지방직-임업경영학-07",
+      "concept": "일반현황조사",
+      "status": "pending"
+    },
+    {
+      "id": "2021-지방직-임업경영학-11",
+      "concept": "산림의 정의",
+      "status": "pending"
+    },
+    {
+      "id": "2021-지방직-임업경영학-17",
+      "concept": "산촌 요건",
+      "status": "pending"
+    },
+    {
+      "id": "2021-지방직-임업경영학-20",
+      "concept": "임업기능인 양성",
+      "status": "pending"
+    },
+    {
+      "id": "2020-국가직-임업경영학-04",
+      "concept": "국가산림자원조사",
+      "status": "pending"
+    },
+    {
+      "id": "2020-국가직-임업경영학-05",
+      "concept": "국유림경영계획서",
+      "status": "pending"
+    },
+    {
+      "id": "2020-국가직-임업경영학-06",
+      "concept": "산림 기능구분도",
+      "status": "pending"
+    },
+    {
+      "id": "2020-국가직-임업경영학-07",
+      "concept": "지위지수",
+      "status": "pending"
+    },
+    {
+      "id": "2020-국가직-임업경영학-08",
+      "concept": "국유림경영계획 도면",
+      "status": "pending"
+    },
+    {
+      "id": "2020-국가직-임업경영학-09",
+      "concept": "국유림법",
+      "status": "pending"
+    },
+    {
+      "id": "2020-지방직-임업경영학-04",
+      "concept": "도시림 기능",
+      "status": "pending"
+    },
+    {
+      "id": "2020-지방직-임업경영학-06",
+      "concept": "탄소흡수원 용어",
+      "status": "pending"
+    },
+    {
+      "id": "2020-지방직-임업경영학-08",
+      "concept": "공·사유림 경영계획",
+      "status": "pending"
+    },
+    {
+      "id": "2020-지방직-임업경영학-13",
+      "concept": "임황조사",
+      "status": "pending"
+    },
+    {
+      "id": "2019-국가직-임업경영학-01",
+      "concept": "국유림 보호기능",
+      "status": "pending"
+    },
+    {
+      "id": "2019-국가직-임업경영학-02",
+      "concept": "제6차 산림기본계획",
+      "status": "pending"
+    },
+    {
+      "id": "2019-국가직-임업경영학-08",
+      "concept": "사유림 산림조사",
+      "status": "pending"
+    },
+    {
+      "id": "2019-국가직-임업경영학-12",
+      "concept": "소반 구획",
+      "status": "pending"
+    },
+    {
+      "id": "2019-국가직-임업경영학-15",
+      "concept": "산림의 정의",
+      "status": "pending"
+    },
+    {
+      "id": "2019-국가직-임업경영학-18",
+      "concept": "임업인 기준",
+      "status": "pending"
+    },
+    {
+      "id": "2019-지방직-임업경영학-05",
+      "concept": "임황조사",
+      "status": "pending"
+    },
+    {
+      "id": "2019-지방직-임업경영학-16",
+      "concept": "지황조사",
+      "status": "pending"
+    },
+    {
+      "id": "2019-지방직-조림학-10",
+      "concept": "특산식물",
+      "status": "pending"
+    },
+    {
+      "id": "2018-국가직-임업경영학-04",
+      "concept": "산림 기능구분",
+      "status": "pending"
+    },
+    {
+      "id": "2018-국가직-임업경영학-10",
+      "concept": "국유림경영계획 도면",
+      "status": "pending"
+    },
+    {
+      "id": "2018-국가직-임업경영학-18",
+      "concept": "산림계획 수립주기",
+      "status": "pending"
+    },
+    {
+      "id": "2018-국가직-임업경영학-19",
+      "concept": "국유림 시범림",
+      "status": "pending"
+    },
+    {
+      "id": "2018-국가직-조림학-14",
+      "concept": "특산·희귀식물",
+      "status": "pending"
+    },
+    {
+      "id": "2018-지방직-임업경영학-08",
+      "concept": "산촌 요건",
+      "status": "pending"
+    },
+    {
+      "id": "2018-지방직-임업경영학-09",
+      "concept": "산림구획",
+      "status": "pending"
+    },
+    {
+      "id": "2018-지방직-임업경영학-13",
+      "concept": "산림욕장",
+      "status": "pending"
+    },
+    {
+      "id": "2018-지방직-임업경영학-14",
+      "concept": "임황조사",
+      "status": "pending"
+    },
+    {
+      "id": "2018-지방직-임업경영학-16",
+      "concept": "산림 기능별 구분",
+      "status": "pending"
+    },
+    {
+      "id": "2017-국가직-임업경영학-03",
+      "concept": "국유림 경영목표",
+      "status": "pending"
+    },
+    {
+      "id": "2017-국가직-임업경영학-04",
+      "concept": "탄소흡수원 정의",
+      "status": "pending"
+    },
+    {
+      "id": "2017-국가직-임업경영학-05",
+      "concept": "지황·임황조사",
+      "status": "pending"
+    },
+    {
+      "id": "2017-국가직-임업경영학-12",
+      "concept": "산림 관련 법률",
+      "status": "pending"
+    },
+    {
+      "id": "2017-지방직-임업경영학-03",
+      "concept": "산림보호구역",
+      "status": "pending"
+    },
+    {
+      "id": "2017-지방직-임업경영학-11",
+      "concept": "산림기본계획",
+      "status": "pending"
+    },
+    {
+      "id": "2017-지방직-임업경영학-13",
+      "concept": "국유림 산림조사",
+      "status": "pending"
+    },
+    {
+      "id": "2017-지방직-임업경영학-14",
+      "concept": "탄소 국제협의기구",
+      "status": "pending"
+    },
+    {
+      "id": "2017-지방직-임업경영학-18",
+      "concept": "지위지수곡선 대체수종",
+      "status": "pending"
+    }
+  ]
+}

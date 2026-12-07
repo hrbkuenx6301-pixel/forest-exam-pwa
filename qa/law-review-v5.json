@@ -1,0 +1,99 @@
+{
+  "source_sha": "873291cad1fa2204354d856429398a28964cfbd2",
+  "sources": [
+    {
+      "url": "https://member.nfcf.or.kr/nfric/images/제7차_국가산림자원조사_및_산림의_건강활력도_현지조사_지침서.pdf",
+      "scope": "NFI7 sections 1.2,2.1–2.3.1.5, printed pp 2,5–9; text only; screenshots failed"
+    },
+    {
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=272429",
+      "effective": "2025-06-21",
+      "scope": "annex designation references only"
+    },
+    {
+      "url": "https://opinion.lawmaking.go.kr/lmSts/govLm/2000000326658/detailRP",
+      "scope": "proposed amendment, not enacted verification"
+    }
+  ],
+  "changes": [
+    {
+      "id": "mgmt-05-04",
+      "label": "집락 구성",
+      "before": "제7차 기출의 집락표본점은 4개 부표본점, 중심에서 다른 3개 부표본점까지 수평거리 50m라는 설명.",
+      "after": "제7차 지침서 2.2: 중앙 S1 및 정북 0° S2, 120° S3, 240° S4의 네 부표본점으로 구성. 중앙부터 세 주변 부표본점까지 수평거리 50m."
+    },
+    {
+      "id": "mgmt-05-04",
+      "label": "표본망",
+      "before": "제7차 기출은 4×4km 계통추출 격자에서 산림에 위치한 표본점을 지정하는 기준을 제시한다.",
+      "after": "제7차 지침서 2.1: 4×4km 계통추출 격자의 산림 지점을 고정표본점으로 지정. 표본이 적은 도서지역·광역시는 2km 또는 1km 보조표본점 추가 가능."
+    },
+    {
+      "id": "mgmt-05-04",
+      "label": "기본조사원",
+      "before": "제7차 기출 기준 반경 11.3m, 면적 0.04ha.",
+      "after": "제7차 지침서 2.3.1.1: 반경 11.3m, 면적 0.04ha, 흉고직경 6cm 이상 30cm 미만 임목 조사. FHM 표본에서는 위치·수관활력도·결함 추가 조사."
+    },
+    {
+      "id": "mgmt-05-04",
+      "label": "치수조사원",
+      "before": "제5·6·7차 기출 기준 반경 3.1m, 약 0.003ha.",
+      "after": "제7차 지침서 2.3: 반경 3.1m, 면적 0.003ha. 흉고직경 6cm 미만의 교목치수·관목·덩굴류 등의 근원 경급 조사. 다른 차수는 별도 확인."
+    },
+    {
+      "id": "mgmt-05-04",
+      "label": "토양조사구",
+      "before": "2020 국가직 제7차 조사 문제의 동쪽 16m·0.3×0.3m 설명은 DB 오답이다. 실제 위치와 크기는 원문 확인 전 확정하지 않는다.",
+      "after": "제7차 지침서 2.3.1.5: FHM 중앙 S1에서 0°,120°,240° 방향 17m 지점 중 두 곳 선정, 0.3×0.3m 규격. 2020 국가직 4번의 동쪽 16m 설명은 지침과 불일치."
+    },
+    {
+      "id": "mgmt-05-04",
+      "label": "산림 정의",
+      "before": "제7차 기출 DB는 최소면적 0.5ha, 수관밀도 10%, 최소폭 30m를 정답으로 기록한다. 제8차의 구체 조건과 현행 기준은 지침서 대조 필요.",
+      "after": "제7차 지침서 1.2: 최소면적 0.5ha, 최소 5m까지 자랄 수 있는 임목의 수관밀도 10% 이상, 최소폭 30m. 회복 예상 미립목지 및 죽림 포함. 영구적 비산림 용도 토지는 별도 구분. 탄소흡수원법의 평균높이 요건과 혼동하지 않는다."
+    },
+    {
+      "id": "mgmt-05-04",
+      "label": "대경목조사원",
+      "before": null,
+      "after": "제7차 지침서 2.3.1.2: 반경 16m, 면적 0.08ha. 살아 있는 흉고직경 30cm 이상 대경목 조사."
+    },
+    {
+      "id": "mgmt-05-04",
+      "label": "산림식생조사구",
+      "before": null,
+      "after": "제7차 지침서 2.3.1.4: FHM 중앙 S1에서 0°,120°,240° 방향 10m 지점에 2×2m 조사구 세 곳. 흉고직경 6cm 미만 교목·관목·덩굴류·초본류 조사."
+    },
+    {
+      "id": "aff-11-05",
+      "label": "특산식물과 희귀식물",
+      "before": "특산성은 특정 지역에 한정된 자연분포에 관한 개념이고 희귀성은 개체수·분포·위협 상태 등에 관한 개념이다. 법령상 지정 목록과 일반 생물학적 분류를 구분한다.",
+      "after": "수목원정원법 제2조의 법적 구분: 국내에만 자연분포하는 자생식물 중 부령 지정 대상은 특산식물, 개체수·자생지 감소로 특별 보호관리가 필요한 자생식물 중 부령 지정 대상은 희귀식물. 2025.6.21 시행규칙 제2조 제3항 별표 1의3(희귀), 제4항 별표 1의4(특산). 개별 종 목록은 별도 확인."
+    },
+    {
+      "id": "aff-11-05",
+      "label": "2026년 목록 개정 입법예고",
+      "before": null,
+      "after": "2026년 8월 10일 의견제출 기한의 시행규칙 개정안은 희귀·특산식물 목록 갱신을 제안한다. 입법예고는 시행 법령과 다르며 최종 공포 및 시행 여부를 확인하기 전 기존 지정 목록을 바꾸지 않는다."
+    }
+  ],
+  "related": [
+    {
+      "id": "2020-국가직-임업경영학-04",
+      "answer": 1,
+      "status": "historical manual text supports existing answer; official key independently unverified"
+    },
+    {
+      "id": "2019-국가직-임업경영학-15",
+      "answer": 1,
+      "status": "historical manual text supports existing answer; official key independently unverified"
+    }
+  ],
+  "pending": [
+    "2019-지방직-조림학-10 individual species list",
+    "2018-국가직-조림학-14 individual species list",
+    "NFI8 and later field manuals",
+    "remaining administrative rules"
+  ],
+  "historicalAnswersChanged": 0
+}

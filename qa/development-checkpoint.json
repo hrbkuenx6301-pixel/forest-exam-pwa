@@ -1,0 +1,33 @@
+{
+  "stage": "5 visual aids",
+  "topics": 95,
+  "questions": 800,
+  "conceptRows": 1457,
+  "recall": 456,
+  "diagrams": [
+    "aff-04-01",
+    "aff-08-03",
+    "mgmt-05-02",
+    "mgmt-05-04",
+    "mgmt-05-05",
+    "mgmt-06-01",
+    "aff-03-02",
+    "aff-03-04",
+    "aff-09-06",
+    "mgmt-04-02",
+    "mgmt-05-01",
+    "mgmt-07-03"
+  ],
+  "limitations": [
+    "No browser tests yet",
+    "No production deployment",
+    "Content and law verification partial",
+    "Diagrams schematic, not original exam figures"
+  ],
+  "next": [
+    "interactive calculators and recall practice",
+    "mobile layout",
+    "browser QA",
+    "deployment review"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "source_sha": "54d6b12469662dda2c59fc4b48d99a8bb5ba9d26",
+  "records": [
+    {
+      "id": "2021-국가직-조림학-07",
+      "original": 3,
+      "candidate": null,
+      "status": "unresolved",
+      "source": "https://cbtnow.kr/시험/9급-국가직-조림/2021년/",
+      "note": "Official final key and/or image answer option not confirmed."
+    },
+    {
+      "id": "2020-국가직-임업경영학-10",
+      "original": null,
+      "candidate": null,
+      "status": "unresolved",
+      "source": "https://cbtbank.kr/exam/wx20200711",
+      "note": "Official final key and/or image answer option not confirmed."
+    },
+    {
+      "id": "2020-국가직-임업경영학-15",
+      "original": null,
+      "candidate": null,
+      "status": "unresolved",
+      "source": "https://cbtbank.kr/exam/wx20200711",
+      "note": "Official final key and/or image answer option not confirmed."
+    },
+    {
+      "id": "2020-국가직-임업경영학-16",
+      "original": null,
+      "candidate": null,
+      "status": "unresolved",
+      "source": "https://cbtbank.kr/exam/wx20200711",
+      "note": "Official final key and/or image answer option not confirmed."
+    },
+    {
+      "id": "2020-국가직-조림학-11",
+      "original": null,
+      "candidate": null,
+      "status": "unresolved",
+      "source": "https://cbtbank.kr/exam/ct20200711",
+      "note": "Official final key and/or image answer option not confirmed."
+    },
+    {
+      "id": "2020-지방직-임업경영학-12",
+      "original": null,
+      "candidate": null,
+      "status": "unresolved",
+      "source": "https://cbtnow.kr/시험/9급-지방직-임업경영/2020년/",
+      "note": "Official final key and/or image answer option not confirmed."
+    },
+    {
+      "id": "2020-지방직-조림학-04",
+      "original": null,
+      "candidate": null,
+      "status": "unresolved",
+      "source": "https://cbtbank.kr/exam.php?exam_id=r820200613",
+      "note": "Official final key and/or image answer option not confirmed."
+    },
+    {
+      "id": "2020-지방직-조림학-18",
+      "original": null,
+      "candidate": null,
+      "status": "unresolved",
+      "source": "https://cbtbank.kr/exam.php?exam_id=r820200613",
+      "note": "Official final key and/or image answer option not confirmed."
+    },
+    {
+      "id": "2019-지방직-임업경영학-14",
+      "original": null,
+      "candidate": 3,
+      "status": "secondary-key-option-order-match",
+      "source": "https://www.comcbt.com/cbt/exam/12352/",
+      "note": "Options match; source gives 3; image and official final key not verified."
+    },
+    {
+      "id": "2019-지방직-임업경영학-20",
+      "original": 3,
+      "candidate": 3,
+      "status": "calculation-and-secondary-key-match",
+      "source": "https://www.comcbt.com/cbt/exam/12352/",
+      "calculation": "100*2+(1000*0.05+10)*(2-1)/0.05=1400"
+    },
+    {
+      "id": "2018-국가직-임업경영학-09",
+      "original": 4,
+      "candidate": 4,
+      "status": "calculation-match-conditional",
+      "source": "https://cbtbank.kr/exam/wx20180407",
+      "calculation": "10*2000000*(12/20)^2=7200000",
+      "note": "Conditional on square-proportion valuation with zero establishment cost; verify textbook and official answer."
+    },
+    {
+      "id": "2018-지방직-임업경영학-19",
+      "original": null,
+      "candidate": null,
+      "status": "unresolved",
+      "source": "https://cbtnow.kr/시험/9급-지방직-임업경영/2018년/",
+      "note": "Official final key and/or image answer option not confirmed."
+    },
+    {
+      "id": "2018-지방직-조림학-10",
+      "original": null,
+      "candidate": null,
+      "status": "unresolved",
+      "source": "https://www.comcbt.com/cbt/exam/12463/",
+      "note": "Official final key and/or image answer option not confirmed."
+    },
+    {
+      "id": "2017-국가직-조림학-09",
+      "original": null,
+      "candidate": 2,
+      "status": "secondary-key-option-order-match",
+      "source": "https://www.comcbt.com/xe/webhaesul/9955388",
+      "note": "Options match; source gives 2; image and official final key not verified."
+    },
+    {
+      "id": "2017-지방직-임업경영학-06",
+      "original": null,
+      "candidate": null,
+      "status": "unresolved",
+      "source": "https://cbtbank.kr/exam/qx20170617",
+      "note": "Official final key and/or image answer option not confirmed."
+    },
+    {
+      "id": "2017-지방직-임업경영학-10",
+      "original": 4,
+      "candidate": 4,
+      "status": "calculation-match",
+      "source": "https://cbtnote.com/exam/view/1376",
+      "calculation": "5*100/4=125",
+      "note": "Alternative online explanation conflicts; no official final key confirmed."
+    },
+    {
+      "id": "2017-지방직-임업경영학-20",
+      "original": null,
+      "candidate": null,
+      "status": "unresolved",
+      "source": "https://cbtbank.kr/exam/qx20170617",
+      "note": "Official final key and/or image answer option not confirmed."
+    }
+  ],
+  "officialFinalVerified": 0,
+  "dbChanges": 0,
+  "officialNoticeMirror": "https://mac.inup.co.kr/board/read.jsp?code=notice&id=1039110",
+  "limitations": [
+    "2020 local final key ZIP not inspected",
+    "No official original answer sheet verified",
+    "Secondary key candidates not applied to grading",
+    "All three arithmetic matches retain existing answer pending final verification"
+  ]
+}
