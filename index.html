@@ -479,6 +479,60 @@ const csCalcSpecs={
 };
 const csCalcExpansion={"mgmt-03-07":[{title:"폰 만텔법",fields:[["현실축적 (m³)",10000,0],["윤벌기 (년)",40,1]],formula:"2 × 현실축적 ÷ 윤벌기",unit:"m³/년",run:([g,u])=>2*g/u,expected:500},{title:"훈데스하겐법",fields:[["현실축적 (m³)",250000,0],["법정연벌량 (m³/년)",15000,0],["법정축적 (m³)",300000,0.000001]],formula:"현실축적 × 법정연벌량 ÷ 법정축적",unit:"m³/년",run:([g,e,n])=>g*e/n,expected:12500},{title:"하이어법",fields:[["연생장량 (m³/년)",800,0],["현실축적 (m³)",16000,0],["법정축적 (m³)",15000,0],["갱정기 (년)",20,1]],formula:"연생장량 + (현실축적 − 법정축적) ÷ 갱정기",unit:"m³/년",run:([z,g,n,a])=>z+(g-n)/a,expected:850},{title:"한즈릭법",fields:[["노령·과숙임분 재적 (m³)",30000,0],["윤벌기 (년)",60,1],["미성숙림 평균연년생장량 (m³/년)",2500,0]],formula:"노령·과숙임분 재적 ÷ 윤벌기 + 미성숙림 평균연년생장량",unit:"m³/년",run:([v,u,z])=>v/u+z,expected:3000},{title:"마이어법",fields:[["현실축적 (m³)",10000,0],["목표 미래축적 (m³)",8000,0],["연생장률 (%)",0,0],["기간 (년)",10,1]],formula:"[Ga × (1+i)^n − 목표축적] × i ÷ [(1+i)^n − 1]; i=0이면 (Ga−목표축적)/n",unit:"m³/년",run:([g,b,p,n])=>{const i=p/100;if(i===0)return(g-b)/n;const k=Math.expm1(n*Math.log1p(i));return ((g-b)+g*k)*i/k},expected:200}],"mgmt-06-01":[{title:"유한연년 후가합계",fields:[["연말 수입 (원)",100,0],["연이율 (%)",10,0],["지급 횟수",2,1]],formula:"r × [(1+i)^n − 1] ÷ i; i=0이면 r × n",unit:"원",run:([r,p,n])=>Number.isInteger(n)?(p===0?r*n:r*Math.expm1(n*Math.log1p(p/100))/(p/100)):NaN,expected:210},{title:"유한연년 전가합계",fields:[["연말 수입 (원)",121,0],["연이율 (%)",10,0],["지급 횟수",2,1]],formula:"r × [1−(1+i)^(-n)] ÷ i; i=0이면 r × n",unit:"원",run:([r,p,n])=>Number.isInteger(n)?(p===0?r*n:-r*Math.expm1(-n*Math.log1p(p/100))/(p/100)):NaN,expected:210},{title:"유한정기 후가합계",fields:[["정기수입 (원)",100,0],["연이율 (%)",10,0],["지급 간격 (년)",2,1],["지급 횟수",2,1]],formula:"R × [(1+i)^(mn)−1] ÷ [(1+i)^m−1]; i=0이면 R × n",unit:"원",run:([r,p,m,n])=>Number.isInteger(n)&&Number.isInteger(m)?(p===0?r*n:r*Math.expm1(m*n*Math.log1p(p/100))/Math.expm1(m*Math.log1p(p/100))):NaN,expected:221},{title:"유한정기 전가합계",fields:[["정기수입 (원)",14641,0],["연이율 (%)",10,0],["지급 간격 (년)",2,1],["지급 횟수",2,1]],formula:"R × [1−(1+i)^(-mn)] ÷ [(1+i)^m−1]; i=0이면 R × n",unit:"원",run:([r,p,m,n])=>Number.isInteger(n)&&Number.isInteger(m)?(p===0?r*n:-r*Math.expm1(-m*n*Math.log1p(p/100))/Math.expm1(m*Math.log1p(p/100))):NaN,expected:22100},{title:"무한연년 전가합계",fields:[["연말 수입 (원)",100000,0],["연이율 (%)",5,0.000001]],formula:"r ÷ i",unit:"원",run:([r,p])=>r/(p/100),expected:2000000},{title:"무한정기 전가합계",fields:[["정기수입 (원)",210,0],["연이율 (%)",10,0.000001],["지급 간격 (년)",2,1]],formula:"R ÷ [(1+i)^m−1]",unit:"원",run:([r,p,m])=>Number.isInteger(m)?r/Math.expm1(m*Math.log1p(p/100)):NaN,expected:1000}],"mgmt-06-03":[{title:"임지비용가 (취득·즉시 개량)",fields:[["취득가 (원)",50000000,0],["즉시 개량비 (원)",2000000,0],["연이율 (%)",5,0],["기간 (년)",0,0]],formula:"(취득가 + 개량비) × (1+i)^n",unit:"원",run:([a,m,p,n])=>(a+m)*(1+p/100)**n,expected:52000000},{title:"임지기망가 (간벌수입 없음)",fields:[["주벌수입 (원/ha)",2100,0],["초년도 조림비 (원/ha)",1000,0],["연말 관리비 (원/ha)",10,0],["연이율 (%)",10,0.000001],["윤벌기 (년)",1,1]],formula:"[주벌수입 − 조림비 × q^u] ÷ (q^u−1) − 관리비/i",unit:"원/ha",run:([a,c,v,p,u])=>{const i=p/100,k=Math.expm1(u*Math.log1p(i));return (a-c-c*k)/k-v/i},expected:9900}],"mgmt-06-04":[{title:"임목비용가 (간벌수입 없음)",fields:[["초년도 조림비 (원/ha)",100,0],["임지가 (원/ha)",1000,0],["연말 관리비 (원/ha)",10,0],["연이율 (%)",10,0],["현재 임령 (년)",1,0]],formula:"c × q^m + (b × i + v) × (q^m−1)/i; i=0이면 c+v×m",unit:"원/ha",run:([c,b,v,p,m])=>{const i=p/100,k=Math.expm1(m*Math.log1p(i));return i===0?c+v*m:c*(1+k)+(b*i+v)*k/i},expected:220},{title:"임목기망가 (간벌수입 없음)",fields:[["주벌수입 (원/ha)",1210,0],["임지가 (원/ha)",1000,0],["연말 관리비 (원/ha)",10,0],["연이율 (%)",10,0],["현재 임령 (년)",8,0],["벌기령 (년)",10,1]],formula:"A/q^(u−m) − (bi+v) × [1−q^(-(u−m))]/i; i=0이면 A−v(u−m)",unit:"원/ha",run:([a,b,v,p,m,u])=>{if(u<m)return NaN;const i=p/100,n=u-m,k=-Math.expm1(-n*Math.log1p(i));return i===0?a-v*n:a*(1-k)-(b*i+v)*k/i},expected:809.0909090909091}]};
 for(const [id,specs] of Object.entries(csCalcExpansion))csCalcSpecs[id]=(csCalcSpecs[id]||[]).concat(specs);
+
+const csTrainingKey='forest_calculation_training_v1';
+let csTrainingState={};try{csTrainingState=JSON.parse(localStorage.getItem(csTrainingKey)||'{}')||{}}catch(e){}
+const csTrainingSpecs=Object.entries(csCalcSpecs).flatMap(([topic,items])=>items.map((spec,i)=>({topic,id:topic+':'+i,spec})));
+function csTrainingValues(spec,rng=Math.random){
+ const pick=a=>a[Math.min(a.length-1,Math.floor(rng()*a.length))];
+ for(let attempt=0;attempt<60;attempt++){
+  const values=spec.fields.map(([label,v,min,max])=>{
+   let n;
+   if(/이율|생장률/.test(label))n=pick([2,3,4,5,10]);
+   else if(/기간|횟수|간격 \(년\)|윤벌기|임령|벌기령|갱정기/.test(label))n=Math.max(1,Math.round(v*pick([0.5,1,1.5,2])));
+   else if(max===100)n=pick([60,70,75,80,85,90,95]);
+   else n=Number((v*pick([0.5,0.75,1,1.25,1.5,2])).toPrecision(5));
+   return Math.max(min,Math.min(max??Infinity,n));
+  });
+  const ans=spec.run(values);
+  if(Number.isFinite(ans)&&ans>0&&values.some((v,i)=>v!==spec.fields[i][1]))return {values,ans};
+ }
+ return {values:spec.fields.map(f=>f[1]),ans:spec.expected};
+}
+function csTrainingGrade(raw,ans,places){
+ if(!raw.trim())return false;
+ const n=Number(raw.replace(/,/g,''));
+ return Number.isFinite(n)&&Math.abs(n-ans)<=0.5*10**(-places)+1e-9;
+}
+function csRenderTraining(t){
+ const panel=csNode('section');panel.append(csNode('h3','직접 계산 훈련'),csNode('p','공식과 정답을 숨긴 변형 연습입니다. 실제 기출이 아니며 공식 검증은 별도 진행 중입니다.','notice warn small'));
+ const mode=csNode('select');for(const [v,l] of [['topic','현재 개념'],['mixed','전 범위 혼합'],['weak','미숙달 유형']]){const o=csNode('option',l);o.value=v;mode.append(o)}panel.append(mode);
+ const area=csNode('div');panel.append(area);let item,problem,helped,finished,tries,previous='';
+ const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:8});
+ function next(){
+  let pool=csTrainingSpecs.filter(x=>mode.value==='topic'?x.topic===t.id:mode.value==='weak'?(csTrainingState[x.id]?.streak||0)<3:true);
+  area.replaceChildren();if(!pool.length){area.append(csNode('p','모든 유형을 숙달했습니다. 혼합 연습으로 계속할 수 있습니다.'));return}
+  if(pool.length>1)pool=pool.filter(x=>x.id!==previous);
+  item=pool[Math.floor(Math.random()*pool.length)];previous=item.id;problem=csTrainingValues(item.spec);helped=false;finished=false;tries=0;
+  const {spec}=item;const places=/^원/.test(spec.unit)?0:/본|단위/.test(spec.unit)?2:4;
+  const rounded=Number(problem.ans.toFixed(places));
+  const record=csTrainingState[item.id]||{};
+  area.append(csNode('p','도움 없이 연속 정답 '+(record.streak||0)+' / 3 · 전체 숙달 '+csTrainingSpecs.filter(x=>(csTrainingState[x.id]?.streak||0)>=3).length+' / '+csTrainingSpecs.length,'muted small'));
+  area.append(csNode('h3',mode.value==='mixed'?'계산 결과 구하기':spec.title));
+  const ask=/식$|법$/.test(spec.title)?(/식$/.test(spec.title)?'주어진 단면적과 재장으로 재적을 구하시오.':spec.title+'으로 연간 벌채량을 구하시오.'):spec.title+'을(를) 구하시오.';
+  area.append(csNode('p',ask));
+  for(const [i,f] of spec.fields.entries())area.append(csNode('p',f[0]+': '+fmt(problem.values[i])));
+  area.append(csNode('p','단위: '+spec.unit+' · 소수 '+places+'자리까지 반올림','muted small'));
+  const form=csNode('form');const input=csNode('input');input.placeholder='직접 계산한 답';input.inputMode='decimal';input.required=true;input.setAttribute('aria-label','계산 답안');const submit=csNode('button','채점','btn primary');submit.type='submit';const feedback=csNode('div');feedback.setAttribute('aria-live','polite');
+  function finish(correct){if(finished)return;finished=true;const old=csTrainingState[item.id]||{};const clean=correct&&!helped&&tries===1;csTrainingState[item.id]={attempts:(old.attempts||0)+1,correct:(old.correct||0)+(correct?1:0),streak:clean?(old.streak||0)+1:0};try{localStorage.setItem(csTrainingKey,JSON.stringify(csTrainingState))}catch(e){feedback.append(csNode('p','기록 저장 실패'))}input.disabled=true;submit.disabled=true;hint.disabled=true;reveal.disabled=true;feedback.append(csNode('p',correct?'정답입니다.':'정답 확인'),csNode('p',spec.formula),csNode('p',spec.fields.map((f,i)=>f[0]+' = '+fmt(problem.values[i])).join(' · ')),csNode('strong',fmt(rounded)+' '+spec.unit));}
+  const hint=csButton('공식 힌트',()=>{if(!finished){helped=true;feedback.replaceChildren(csNode('p',spec.formula))}});hint.type='button';
+  const reveal=csButton('정답 및 검산',()=>{if(!finished){helped=true;feedback.replaceChildren();finish(false)}});reveal.type='button';
+  form.onsubmit=e=>{e.preventDefault();if(finished||!input.value.trim())return;tries++;feedback.replaceChildren();if(csTrainingGrade(input.value,rounded,places))finish(true);else{helped=true;feedback.append(csNode('p','오답입니다. 공식과 단위를 확인하고 다시 계산하세요.','notice warn small'))}};
+  form.append(input,submit,hint,reveal,feedback);area.append(form,csButton('다음 문제',next));
+ }
+ mode.onchange=next;next();return panel;
+}
+
 function csRenderCalc(t){
  const specs=csCalcSpecs[t.id];if(!specs)return null;
  const panel=csNode('section');panel.style.cssText='margin:16px 0;padding:12px;border:1px solid #8885;border-radius:10px';
@@ -539,7 +593,7 @@ function csRender(){
  body.append(csNode('p',t.subject+' · CHAPTER '+String(t.chapter).padStart(2,'0'),'muted small'),csNode('h2',t.title),csNode('p','검증 상태: 기출 기반 초안 · 기본서 및 공식 정답 독립 대조 전','notice warn small'));
  const tabs=csNode('div',undefined,'cs-study-tabs');const views={};const activeStats=csTopicStats(t);const tabLabels=[['concept','개념 정리'],['recall','인출 연습 ('+t.recall.length+')'],['practice','관련 기출 ('+t.questionIds.length+')']];if(csCalcSpecs[t.id])tabLabels.splice(1,0,['calc','계산 연습']);if(!tabLabels.some(([id])=>id===csStudyTab))csStudyTab='concept';
  for(const [id,label] of tabLabels){const b=csButton(label,()=>{csStudyTab=id;for(const [key,v] of Object.entries(views))v.hidden=key!==id;for(const button of tabs.children){const selected=button.dataset.view===id;button.classList.toggle('primary',selected);button.setAttribute('aria-pressed',String(selected))}});b.dataset.view=id;b.classList.toggle('primary',id===csStudyTab);b.setAttribute('aria-pressed',String(id===csStudyTab));tabs.append(b)}body.append(tabs);for(const [id] of tabLabels){const v=csNode('section');v.hidden=id!==csStudyTab;views[id]=v;body.append(v)}
- const concept=views.concept,practice=views.practice;const diagram=csRenderDiagram(t);if(diagram)concept.append(diagram);const calculator=csRenderCalc(t);if(calculator&&views.calc)views.calc.append(calculator);
+ const concept=views.concept,practice=views.practice;const diagram=csRenderDiagram(t);if(diagram)concept.append(diagram);const calculator=csRenderCalc(t);if(calculator&&views.calc){views.calc.append(csRenderTraining(t));const verification=csNode('details');verification.append(csNode('summary','보조 계산기 (검산용)'),calculator);views.calc.append(verification);}
  const linked=t.questionIds.map(id=>csQuestionMap.get(id)).filter(Boolean);const missing=linked.filter(q=>q.answer==null).length,law=linked.filter(q=>q.law_review).length,partial=linked.filter(q=>q.law_review&&csLawReviewed.has(q.id)).length,visual=linked.filter(q=>csVisual.has(q.id)).length;concept.append(csNode('p',(t.status==='pending'?'내용 보류 · ':'')+'연결 '+linked.length+'문항 · 미입력 '+missing+' · 법령 '+partial+'/'+law+' 부분 대조 · 이미지 확인 '+visual,'notice warn small'));const table=csNode('table');const head=table.createTHead().insertRow();for(const label of ['개념','핵심 특징']){const th=csNode('th',label);th.scope='col';head.append(th)}const tb=table.createTBody();for(const [a,b] of t.rows){const tr=tb.insertRow();tr.insertCell().textContent=a;tr.insertCell().textContent=b}concept.append(table,csNode('h3','핵심 판단 포인트'));
  const ul=csNode('ul');for(const n of t.notes)ul.append(csNode('li',n));concept.append(ul,csButton('인출 연습 시작',()=>tabs.querySelector('[data-view="recall"]').click(),'btn primary'));
  views.recall.append(csRecallPanel(t),csButton('관련 기출로 이동',()=>tabs.querySelector('[data-view="practice"]').click(),'btn primary'));
