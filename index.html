@@ -53,8 +53,10 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}button,select,input{f
 <nav><button class="on" data-page="home">홈</button><button data-page="review">기출 회독</button><button data-page="wrong">오답</button><button data-page="judgment">판단 복습</button><button data-page="concept">개념별</button><button data-page="study">개념학습</button><button data-page="visualtrain">시각자료</button><button data-page="mock">모의고사</button><button data-page="status">데이터 현황</button></nav>
 
 <section id="home" class="page">
+<div class="panel" id="dailyPlan" aria-live="polite"></div>
+<details id="homeExtras"><summary>과목 선택 및 문제은행 현황</summary>
 <div class="panel"><h2>과목</h2><div class="subjects"><button class="subject" onclick="goReview('조림학')"><strong>조림학</strong><span id="homeAff" class="muted small"></span></button><button class="subject" onclick="goReview('임업경영학')"><strong>임업경영학</strong><span id="homeMgmt" class="muted small"></span></button><button class="subject off"><strong>국어</strong><span class="muted small">추후 추가</span></button><button class="subject off"><strong>영어</strong><span class="muted small">추후 기출변형 추가</span></button></div></div>
-<div class="panel"><h2>현재 문제은행</h2><div class="grid4"><div class="stat"><span class="muted small">내장 회차</span><b id="statSets"></b></div><div class="stat"><span class="muted small">내장 문제</span><b id="statQs"></b></div><div class="stat"><span class="muted small">바로 풀이 가능</span><b id="statUsable"></b></div><div class="stat"><span class="muted small">시각자료 미해결</span><b id="statVisual"></b></div></div><p class="notice"><b>2017 국가직·지방직 두 과목까지 추가해 10개년 40회차를 모두 채웠습니다.</b> 시각자료 110문항을 모두 복원했고, 전용 집중훈련 탭도 추가했습니다.</p><p class="notice"><b>문항 해설 기능 1단계:</b> 채점 후 ‘해설 보기’를 누르면 정답 근거·선지별 판단·복습 포인트를 확인할 수 있습니다. 현재 2025·2026 국가직 조림 40문항의 분석 DB가 연동되어 있습니다.</p></div></section>
+<div class="panel"><h2>현재 문제은행</h2><div class="grid4"><div class="stat"><span class="muted small">내장 회차</span><b id="statSets"></b></div><div class="stat"><span class="muted small">내장 문제</span><b id="statQs"></b></div><div class="stat"><span class="muted small">바로 풀이 가능</span><b id="statUsable"></b></div><div class="stat"><span class="muted small">시각자료 미해결</span><b id="statVisual"></b></div></div><p class="notice"><b>2017 국가직·지방직 두 과목까지 추가해 10개년 40회차를 모두 채웠습니다.</b> 시각자료 110문항을 모두 복원했고, 전용 집중훈련 탭도 추가했습니다.</p><p class="notice"><b>문항 해설 기능 1단계:</b> 채점 후 ‘해설 보기’를 누르면 정답 근거·선지별 판단·복습 포인트를 확인할 수 있습니다. 현재 2025·2026 국가직 조림 40문항의 분석 DB가 연동되어 있습니다.</p></div></details></section>
 
 <section id="review" class="page hidden"><div class="panel"><div class="row between"><div><h2>기출 회독</h2><div class="muted small">시험·연도·과목 선택 후 바로 풀이</div></div><span id="setBadge" class="badge"></span></div><div class="row" style="margin-top:10px"><div class="control"><label>시험</label><select id="rvExam"><option>국가직</option><option>지방직</option></select></div><div class="control"><label>연도</label><select id="rvYear"></select></div><div class="control"><label>과목</label><select id="rvSubject"><option>조림학</option><option>임업경영학</option></select></div><button class="btn primary" id="loadSet">회차 불러오기</button><label class="autograde" title="선지를 누르는 즉시 정답 여부를 표시합니다."><input type="checkbox" id="autoGrade"><span>선택 즉시 채점<br><small>선지를 고르면 바로 정답 확인</small></span></label></div></div>
 <div class="panel"><div class="row between"><div><h3 id="rvTitle"></h3><div id="rvCount" class="muted small"></div></div><button class="btn" id="bookmark">☆ 북마크</button></div><div id="rvNav" class="qnav"></div><div id="rvVisual" class="hidden"></div><div id="rvQuestion" class="question"></div><div id="rvOptions" class="options"></div><div id="rvFeedback"></div><div id="csBack" class="row"></div><div id="explainArea" class="hidden"></div><div class="actions"><button class="btn" id="prevQ">← 이전</button><div class="row"><button class="btn" id="checkOne">정답 확인</button><button class="btn primary" id="nextQ">다음 →</button></div></div></div><div class="panel"><div class="row between"><span class="muted small">회차 전체 채점</span><button class="btn primary" id="scoreSet">회차 채점</button></div><div id="setResult"></div></div></section>
@@ -619,6 +621,44 @@ const csOriginalWrong=renderWrong;
 renderWrong=function(){csOriginalWrong();const wrong=all.filter(q=>state.wrong.includes(q.id));csEl('wrongList').querySelectorAll('.ref').forEach((el,i)=>{const t=wrong[i]&&csByQuestion.get(wrong[i].id);if(t)el.append(csButton('관련 개념 복습',()=>csOpen(t.id)))})};
 csEl('csSearch').oninput=()=>{csEl('csPicker').open=true;csRender()};csEl('csFilter').onchange=csRender;csEl('csSort').onchange=csRender;csEl('csSubject').onchange=()=>{csChapterOptions();csEl('csPicker').open=true;csRender()};csEl('csChapter').onchange=()=>{csEl('csPicker').open=true;csRender()};csChapterOptions();
 document.querySelector('[data-page="study"]').addEventListener('click',csRender);
+
+const dpKey='forest_daily_plan_v1';
+let dpState={start:'',done:{}};try{const v=JSON.parse(localStorage.getItem(dpKey)||'null');if(v&&typeof v==='object')dpState={start:typeof v.start==='string'?v.start:'',done:v.done&&typeof v.done==='object'?v.done:{}}}catch(e){}
+const dpDate=(date=new Date())=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')};
+const dpDays=(a,b)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000);
+function dpSave(){try{localStorage.setItem(dpKey,JSON.stringify(dpState));return true}catch(e){return false}}
+const dpSubjects=['조림학','임업경영학'];
+const dpTopics=dpSubjects.map(sub=>conceptStudyData.filter(t=>t.subject===sub).sort((a,b)=>a.id.localeCompare(b.id)));
+const dpQuestions=dpSubjects.map(sub=>all.filter(q=>q.subject===sub&&q.answer!=null).sort((a,b)=>a.id.localeCompare(b.id)));
+const dpActive=Array.from({length:100},(_,i)=>i+1).filter(d=>d%7!==0);
+const dpRange=(a,b)=>dpActive.filter(d=>d>=a&&d<=b);
+function dpChunk(arr,index,count){return arr.slice(Math.floor(index*arr.length/count),Math.floor((index+1)*arr.length/count))}
+function dpPlan(day){
+ if(day<1||day>100||day%7===0)return [];
+ const tasks=[];
+ if(day<=30){const days=dpRange(1,30),i=days.indexOf(day);for(let j=0;j<2;j++){const topics=dpChunk(dpTopics[j],i,days.length);tasks.push({kind:'concept',subject:dpSubjects[j],topics,ids:topics.flatMap(t=>t.questionIds)})}}
+ else if(day<=70){const start=day<=50?31:51,days=dpRange(start,start+19),i=days.indexOf(day);for(let j=0;j<2;j++)tasks.push({kind:'questions',subject:dpSubjects[j],ids:dpChunk(dpQuestions[j],i,days.length).map(q=>q.id)})}
+ else if(day<=80){for(let j=0;j<2;j++){const pool=dpQuestions[j].filter(q=>state.wrong.includes(q.id));const ordered=pool.length?pool:dpQuestions[j];const i=dpRange(71,80).indexOf(day);const n=Math.min(30,ordered.length);tasks.push({kind:'questions',subject:dpSubjects[j],ids:Array.from({length:n},(_,k)=>ordered[(i*n+k)%ordered.length].id)})}}
+ else {for(let j=0;j<2;j++){const sets=DB.sets.filter(x=>x.subject===dpSubjects[j]&&x.questions.length===20&&x.questions.every(q=>q.answer!=null));const i=dpRange(81,100).indexOf(day);const q=sets.length?sets[i%sets.length].questions:dpQuestions[j].slice(0,20);tasks.push({kind:'questions',subject:dpSubjects[j],ids:q.map(x=>x.id)})}}
+ return tasks
+}
+function dpStart(task){const items=task.ids.map(id=>csQuestionMap.get(id)).filter(Boolean);if(!items.length)return;csReviewTopic=null;rvSet={year:'오늘 학습',exam:'일일 계획',subject:task.subject,booklet:'지정 기출',questions:items};rvIdx=0;checked=new Set();csEl('setResult').replaceChildren();page('review');renderReview();window.scrollTo(0,0)}
+function dpRender(){
+ const root=csEl('dailyPlan');root.replaceChildren();const today=dpDate();
+ root.append(csNode('h2','오늘의 학습'));
+ const settings=csNode('details');settings.append(csNode('summary','학습 시작일 설정'));const input=csNode('input');input.type='date';input.value=dpState.start||today;input.setAttribute('aria-label','100일 학습 시작일');settings.append(input,csButton('시작일 저장',()=>{if(!input.value)return;if(dpState.start&&dpState.start!==input.value&&!confirm('시작일을 변경하시겠습니까? 기존 날짜별 완료 기록은 유지됩니다.'))return;dpState.start=input.value;if(!dpSave())alert('저장 실패');dpRender()}));
+ if(!dpState.start){root.append(csNode('p','100일 학습 시작일을 설정하면 매일 지정된 학습량을 표시합니다.'),settings);settings.open=true;return}
+ const day=dpDays(dpState.start,today)+1;if(!Number.isFinite(day)||day<1||day>100){root.append(csNode('p',day<1?'학습 시작 전입니다.':'100일 계획이 종료되었습니다.'),settings);return}
+ root.append(csNode('h3','DAY '+String(day).padStart(2,'0')+' · D-'+(101-day)),csNode('p',today+' · '+(day%7===0?'전공 휴식일':day<=30?'개념 집중 학습':day<=70?'기출 회독':day<=80?'취약 기출':'실전 대비'),'muted small'));
+ const tasks=dpPlan(day);const keys=tasks.map((_,i)=>dpState.start+':'+day+':'+i);
+ tasks.forEach((task,i)=>{const div=csNode('div',undefined,'ref');const label=csNode('label');const c=csNode('input');c.type='checkbox';c.checked=!!dpState.done[keys[i]];c.onchange=()=>{dpState.done[keys[i]]=c.checked;if(!dpSave())alert('저장 실패');dpRender()};label.append(c,document.createTextNode(' '+task.subject+' · '+(task.kind==='concept'?task.topics.length+'개 개념 + ':'')+task.ids.length+'문항'));div.append(label);if(task.kind==='concept'){for(const t of task.topics)div.append(csButton(t.title,()=>csOpen(t.id)))}div.append(csButton(task.kind==='concept'?'연결 기출 풀기':'오늘 기출 풀기',()=>dpStart(task),'btn primary'));root.append(div)});
+ if(tasks.length){root.append(csNode('p','완료 '+keys.filter(k=>dpState.done[k]).length+' / '+tasks.length+' · 완료 표시는 직접 체크','muted small'));const first=tasks.find((_,i)=>!dpState.done[keys[i]]);if(first)root.append(csButton('오늘의 학습 시작',()=>first.kind==='concept'&&first.topics.length?csOpen(first.topics.find(t=>!csDone[t.id])?.id||first.topics[0].id):dpStart(first),'btn primary'))}else root.append(csNode('p','국어·영어 및 휴식에 집중하세요.'));
+ root.append(settings)
+}
+document.querySelector('[data-page="home"]').addEventListener('click',dpRender);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!csEl('home').classList.contains('hidden'))dpRender()});
+dpRender();
+
 </script>
 <script id="pwaRuntime">
 (() => {
