@@ -481,6 +481,22 @@ function csRenderCalc(t){
  return panel;
 }
 
+
+const csRecallKey='forest_concept_recall_v1';
+let csRecallState={};try{const v=JSON.parse(localStorage.getItem(csRecallKey)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))csRecallState=v}catch(e){}
+function csRecallId(t,i){return t.id+':'+i+':'+t.recall[i][0]}
+function csRecallDue(t,i,now=Date.now()){const v=csRecallState[csRecallId(t,i)];return !v||!Number.isFinite(v.due)||v.due<=now}
+function csRecallPanel(t){
+ const panel=csNode('section');const controls=csNode('div');controls.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center';
+ const progress=csNode('p',undefined,'muted small');progress.setAttribute('aria-live','polite');const content=csNode('div');let mode='due',pos=0,queue=[],revealed=false;
+ function refreshQueue(){queue=t.recall.map((_,i)=>i).filter(i=>mode==='all'||(mode==='weak'?csRecallState[csRecallId(t,i)]?.grade==='again':csRecallDue(t,i)));pos=0;revealed=false;draw()}
+ function draw(){content.replaceChildren();const due=t.recall.filter((_,i)=>csRecallDue(t,i)).length;progress.textContent='복습 예정 '+due+' / '+t.recall.length+' · 현재 목록 '+Math.min(pos+1,queue.length)+' / '+queue.length;if(pos>=queue.length){content.append(csNode('p','이 목록의 연습을 마쳤습니다. 다른 모드로 계속할 수 있습니다.'));return}const i=queue[pos],pair=t.recall[i],key=csRecallId(t,i);content.append(csNode('h3',pair[0]));if(!revealed){content.append(csButton('정답 보기',()=>{revealed=true;draw()},'btn primary'),csButton('건너뛰기',()=>{pos++;revealed=false;draw()}));return}content.append(csNode('p',pair[1]));
+ const grade=(g,days)=>{const old=csRecallState[key];csRecallState[key]={grade:g,due:Date.now()+days*86400000,count:(Number(old?.count)||0)+1};try{localStorage.setItem(csRecallKey,JSON.stringify(csRecallState))}catch(e){alert('복습 기록을 저장하지 못했습니다. 현재 화면에서만 유지됩니다.')}pos++;revealed=false;draw()};
+ content.append(csButton('모름 · 오늘 다시',()=>grade('again',0)),csButton('헷갈림 · 1일 후',()=>grade('hard',1)),csButton('기억함 · 3일 후',()=>grade('good',3),'btn primary'))}
+ for(const [value,label] of [['due','복습 예정'],['weak','모름만'],['all','전체 연습']])controls.append(csButton(label,()=>{mode=value;refreshQueue()}));
+ panel.append(controls,progress,content);refreshQueue();return panel
+}
+
 function csRender(){
  const list=csEl('csList'), body=csEl('csBody'), query=csEl('csSearch').value.trim().toLowerCase();list.replaceChildren();body.replaceChildren();
  const filtered=conceptStudyData.filter(t=>csMatches(t,csEl('csFilter').value)&&[t.title,...t.tags,...t.rows.flat()].join(' ').toLowerCase().includes(query));
@@ -493,7 +509,7 @@ function csRender(){
  const calculator=csRenderCalc(t);if(calculator)body.append(calculator);
  const linked=t.questionIds.map(id=>csQuestionMap.get(id)).filter(Boolean);const missing=linked.filter(q=>q.answer==null).length,law=linked.filter(q=>q.law_review).length,partial=linked.filter(q=>q.law_review&&csLawReviewed.has(q.id)).length,visual=linked.filter(q=>csVisual.has(q.id)).length;body.append(csNode('p',(t.status==='pending'?'내용 보류 · ':'')+'연결 '+linked.length+'문항 · 미입력 '+missing+' · 법령 '+partial+'/'+law+' 부분 대조 · 이미지 확인 '+visual,'notice warn small'));const table=csNode('table');for(const [a,b] of [['개념','핵심 특징'],...t.rows]){const tr=table.insertRow();tr.insertCell().textContent=a;tr.insertCell().textContent=b}body.append(table,csNode('h3','핵심 판단 포인트'));
  const ul=csNode('ul');for(const n of t.notes)ul.append(csNode('li',n));body.append(ul,csNode('h3','인출 연습'));
- for(const [q,a] of t.recall){const d=csNode('details');d.append(csNode('summary',q),csNode('p',a));body.append(d)}
+ body.append(csRecallPanel(t));
  body.append(csButton(csDone[t.id]?'학습 완료 취소':'학습 완료',()=>{if(t.status==='pending'){alert('원문 확인 후 학습 완료할 수 있습니다.');return}csDone[t.id]=!csDone[t.id];try{localStorage.setItem('forest_concept_study_v1',JSON.stringify(csDone))}catch(e){alert('학습기록을 저장하지 못했습니다.')}csRender()}),csButton('관련 기출 '+t.questionIds.length+'문항 풀기',()=>csStart(t),'btn primary'),csNode('h3','연결 기출'));
  for(const id of t.questionIds){const q=all.find(x=>x.id===id);const div=csNode('div',undefined,'ref');if(!q)continue;div.append(csNode('b',q.year+' '+q.exam+' '+q.no+'번'),csNode('p',q.stem),csNode('div',[q.answer_verified===true?'기존 DB 검증 완료 표시':'기존 DB 미검증',...csFlags(q)].join(' · '),'muted small'),csButton('이 문항 풀기',()=>csStart(t,id)));body.append(div)}
 }
