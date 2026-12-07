@@ -518,11 +518,11 @@ function csPriorityPanel(){
 function csRecallPanel(t){
  const panel=csNode('section');const controls=csNode('div');controls.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center';
  const progress=csNode('p',undefined,'muted small');progress.setAttribute('aria-live','polite');const content=csNode('div');let mode='due',pos=0,queue=[],revealed=false;
- function refreshQueue(){queue=t.recall.map((_,i)=>i).filter(i=>mode==='all'||(mode==='weak'?csRecallState[csRecallId(t,i)]?.grade==='again':csRecallDue(t,i)));pos=0;revealed=false;draw()}
- function draw(){content.replaceChildren();const due=t.recall.filter((_,i)=>csRecallDue(t,i)).length;progress.textContent='복습 예정 '+due+' / '+t.recall.length+' · 현재 목록 '+Math.min(pos+1,queue.length)+' / '+queue.length;if(pos>=queue.length){content.append(csNode('p','이 목록의 연습을 마쳤습니다. 다른 모드로 계속할 수 있습니다.'));return}const i=queue[pos],pair=t.recall[i],key=csRecallId(t,i);content.append(csNode('h3',pair[0]));if(!revealed){content.append(csButton('정답 보기',()=>{revealed=true;draw()},'btn primary'),csButton('건너뛰기',()=>{pos++;revealed=false;draw()}));return}content.append(csNode('p',pair[1]));
+ function refreshQueue(){queue=t.recall.map((_,i)=>i).filter(i=>mode==='all'||(mode==='weak'?['again','hard'].includes(csRecallState[csRecallId(t,i)]?.grade):csRecallDue(t,i)));pos=0;revealed=false;draw()}
+ function draw(){content.replaceChildren();const due=t.recall.filter((_,i)=>csRecallDue(t,i)).length;progress.textContent='미연습 포함 복습 대상 '+due+' / '+t.recall.length+' · 현재 목록 '+Math.min(pos+1,queue.length)+' / '+queue.length;if(pos>=queue.length){content.append(csNode('p','이 목록의 연습을 마쳤습니다. 다른 모드로 계속할 수 있습니다.'));return}const i=queue[pos],pair=t.recall[i],key=csRecallId(t,i);content.append(csNode('h3',pair[0]));if(!revealed){content.append(csButton('정답 보기',()=>{revealed=true;draw()},'btn primary'),csButton('건너뛰기',()=>{pos++;revealed=false;draw()}));return}content.append(csNode('p',pair[1]));
  const grade=(g,days)=>{const old=csRecallState[key];csRecallState[key]={grade:g,due:Date.now()+days*86400000,count:(Number(old?.count)||0)+1};try{localStorage.setItem(csRecallKey,JSON.stringify(csRecallState))}catch(e){alert('복습 기록을 저장하지 못했습니다. 현재 화면에서만 유지됩니다.')}pos++;revealed=false;draw();csPriorityPanel()};
  content.append(csButton('모름 · 오늘 다시',()=>grade('again',0)),csButton('헷갈림 · 1일 후',()=>grade('hard',1)),csButton('기억함 · 3일 후',()=>grade('good',3),'btn primary'))}
- for(const [value,label] of [['due','복습 예정'],['weak','모름만'],['all','전체 연습']])controls.append(csButton(label,()=>{mode=value;refreshQueue()}));
+ for(const [value,label] of [['due','복습 예정'],['weak','모름·헷갈림'],['all','전체 연습']])controls.append(csButton(label,()=>{mode=value;refreshQueue()}));
  panel.append(controls,progress,content);refreshQueue();return panel
 }
 
@@ -551,7 +551,7 @@ const csOriginalRender=renderReview;
 renderReview=function(){csOriginalRender();if(!rvSet)return;const q=rvSet.questions[rvIdx],t=q&&csByQuestion.get(q.id);csEl('csBack').replaceChildren();if(t)csEl('csBack').append(csButton('관련 개념 학습: '+t.title,()=>csOpen(t.id)));if(q&&csFlags(q).length)csEl('csBack').append(csNode('p',csFlags(q).join(' · '),'notice warn small'))};
 const csOriginalWrong=renderWrong;
 renderWrong=function(){csOriginalWrong();const wrong=all.filter(q=>state.wrong.includes(q.id));csEl('wrongList').querySelectorAll('.ref').forEach((el,i)=>{const t=wrong[i]&&csByQuestion.get(wrong[i].id);if(t)el.append(csButton('관련 개념 복습',()=>csOpen(t.id)))})};
-csEl('csSearch').oninput=csRender;csEl('csFilter').onchange=csRender;csEl('csSort').onchange=csRender;csEl('csSubject').onchange=()=>{csChapterOptions();csEl('csPicker').open=true;csRender()};csEl('csChapter').onchange=()=>{csEl('csPicker').open=true;csRender()};csChapterOptions();
+csEl('csSearch').oninput=()=>{csEl('csPicker').open=true;csRender()};csEl('csFilter').onchange=csRender;csEl('csSort').onchange=csRender;csEl('csSubject').onchange=()=>{csChapterOptions();csEl('csPicker').open=true;csRender()};csEl('csChapter').onchange=()=>{csEl('csPicker').open=true;csRender()};csChapterOptions();
 document.querySelector('[data-page="study"]').addEventListener('click',csRender);
 </script>
 <script id="pwaRuntime">
