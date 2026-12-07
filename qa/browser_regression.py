@@ -8,10 +8,16 @@ with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
     page=browser.new_page(viewport={"width":824,"height":1318})
     errors=[]
-    page.on("pageerror",lambda e:errors.append(str(e)))
+    page.on("pageerror",lambda e:(errors.append(str(e)),print("JS ERROR:",str(e),flush=True)))
     page.goto("http://127.0.0.1:8765/index.html")
     page.locator('[data-page="study"]').click()
-    assert page.locator("#csBody h2").is_visible()
+    try:
+        page.locator("#csBody h2").wait_for(state="visible",timeout=5000)
+    except Exception:
+        print("PAGE ERRORS:", errors, flush=True)
+        print("JS STATUS:",page.locator("#jsStatus").text_content(),flush=True)
+        print("STUDY BODY:",page.locator("#csBody").inner_text(),flush=True)
+        raise
     assert page.evaluate("conceptStudyData.length") == 95
     assert page.evaluate("all.length") == 800
     for spec in page.evaluate("Object.values(csCalcSpecs).flat().map(s=>({title:s.title,actual:s.run(s.fields.map(f=>f[1])),expected:s.expected}))"):
