@@ -9,7 +9,7 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={"width":824,"height":1318})
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
-    page.goto((root/"index.html").as_uri())
+    page.goto("http://127.0.0.1:8765/index.html")
     page.locator('[data-page="study"]').click()
     assert page.locator("#csBody h2").is_visible()
     assert page.evaluate("conceptStudyData.length") == 95
@@ -22,8 +22,8 @@ with sync_playwright() as p:
     page.locator("#csList button").filter(has_text="식재밀도와 계산").click()
     page.locator('[data-view="calc"]').click()
     page.locator("#csBody details summary").filter(has_text="정방형 식재 본수").click()
-    page.locator("#csBody form:visible button[type=submit]").first.click()
-    assert "2,500" in page.locator("#csBody form:visible").first.inner_text()
+    page.locator("#csBody details:visible").filter(has=page.locator("summary",has_text="정방형 식재 본수")).locator("button[type=submit]").click()
+    assert "2,500" in page.locator("#csBody details:visible").filter(has=page.locator("summary",has_text="정방형 식재 본수")).inner_text()
     page.locator('[data-view="recall"]').click()
     page.get_by_role("button",name="정답 보기",exact=True).click()
     page.get_by_role("button",name="모름 · 오늘 다시",exact=True).click()
