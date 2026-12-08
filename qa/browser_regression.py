@@ -38,6 +38,7 @@ with sync_playwright() as p:
     assert page.locator("#csList button").count()==9
     page.locator("#csList button").filter(has_text="식재밀도와 계산").click()
     page.locator('[data-view="calc"]').click()
+    page.locator("#csBody summary").filter(has_text="보조 계산기 (검산용)").click()
     page.locator("#csBody details summary").filter(has_text="정방형 식재 본수").click()
     page.locator("#csBody details:visible").filter(has=page.locator("summary",has_text="정방형 식재 본수")).locator("button[type=submit]").click()
     assert "2,500" in page.locator("#csBody details:visible").filter(has=page.locator("summary",has_text="정방형 식재 본수")).inner_text()
