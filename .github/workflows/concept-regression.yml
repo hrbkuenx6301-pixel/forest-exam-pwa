@@ -1,7 +1,7 @@
 name: Concept study browser regression
 on:
   push:
-    branches: [concept-study-preview]
+    branches: [concept-study-preview, calculation-training]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,3 +21,4 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/forest-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           python qa/browser_regression.py
+          python qa/calculation_training_test.py

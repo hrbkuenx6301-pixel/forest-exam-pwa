@@ -53,8 +53,10 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}button,select,input{f
 <nav><button class="on" data-page="home">홈</button><button data-page="review">기출 회독</button><button data-page="wrong">오답</button><button data-page="judgment">판단 복습</button><button data-page="concept">개념별</button><button data-page="study">개념학습</button><button data-page="visualtrain">시각자료</button><button data-page="mock">모의고사</button><button data-page="status">데이터 현황</button></nav>
 
 <section id="home" class="page">
+<div class="panel" id="dailyPlan" aria-live="polite"></div>
+<details id="homeExtras"><summary>과목 선택 및 문제은행 현황</summary>
 <div class="panel"><h2>과목</h2><div class="subjects"><button class="subject" onclick="goReview('조림학')"><strong>조림학</strong><span id="homeAff" class="muted small"></span></button><button class="subject" onclick="goReview('임업경영학')"><strong>임업경영학</strong><span id="homeMgmt" class="muted small"></span></button><button class="subject off"><strong>국어</strong><span class="muted small">추후 추가</span></button><button class="subject off"><strong>영어</strong><span class="muted small">추후 기출변형 추가</span></button></div></div>
-<div class="panel"><h2>현재 문제은행</h2><div class="grid4"><div class="stat"><span class="muted small">내장 회차</span><b id="statSets"></b></div><div class="stat"><span class="muted small">내장 문제</span><b id="statQs"></b></div><div class="stat"><span class="muted small">바로 풀이 가능</span><b id="statUsable"></b></div><div class="stat"><span class="muted small">시각자료 미해결</span><b id="statVisual"></b></div></div><p class="notice"><b>2017 국가직·지방직 두 과목까지 추가해 10개년 40회차를 모두 채웠습니다.</b> 시각자료 110문항을 모두 복원했고, 전용 집중훈련 탭도 추가했습니다.</p><p class="notice"><b>문항 해설 기능 1단계:</b> 채점 후 ‘해설 보기’를 누르면 정답 근거·선지별 판단·복습 포인트를 확인할 수 있습니다. 현재 2025·2026 국가직 조림 40문항의 분석 DB가 연동되어 있습니다.</p></div></section>
+<div class="panel"><h2>현재 문제은행</h2><div class="grid4"><div class="stat"><span class="muted small">내장 회차</span><b id="statSets"></b></div><div class="stat"><span class="muted small">내장 문제</span><b id="statQs"></b></div><div class="stat"><span class="muted small">바로 풀이 가능</span><b id="statUsable"></b></div><div class="stat"><span class="muted small">시각자료 미해결</span><b id="statVisual"></b></div></div><p class="notice"><b>2017 국가직·지방직 두 과목까지 추가해 10개년 40회차를 모두 채웠습니다.</b> 시각자료 110문항을 모두 복원했고, 전용 집중훈련 탭도 추가했습니다.</p><p class="notice"><b>문항 해설 기능 1단계:</b> 채점 후 ‘해설 보기’를 누르면 정답 근거·선지별 판단·복습 포인트를 확인할 수 있습니다. 현재 2025·2026 국가직 조림 40문항의 분석 DB가 연동되어 있습니다.</p></div></details></section>
 
 <section id="review" class="page hidden"><div class="panel"><div class="row between"><div><h2>기출 회독</h2><div class="muted small">시험·연도·과목 선택 후 바로 풀이</div></div><span id="setBadge" class="badge"></span></div><div class="row" style="margin-top:10px"><div class="control"><label>시험</label><select id="rvExam"><option>국가직</option><option>지방직</option></select></div><div class="control"><label>연도</label><select id="rvYear"></select></div><div class="control"><label>과목</label><select id="rvSubject"><option>조림학</option><option>임업경영학</option></select></div><button class="btn primary" id="loadSet">회차 불러오기</button><label class="autograde" title="선지를 누르는 즉시 정답 여부를 표시합니다."><input type="checkbox" id="autoGrade"><span>선택 즉시 채점<br><small>선지를 고르면 바로 정답 확인</small></span></label></div></div>
 <div class="panel"><div class="row between"><div><h3 id="rvTitle"></h3><div id="rvCount" class="muted small"></div></div><button class="btn" id="bookmark">☆ 북마크</button></div><div id="rvNav" class="qnav"></div><div id="rvVisual" class="hidden"></div><div id="rvQuestion" class="question"></div><div id="rvOptions" class="options"></div><div id="rvFeedback"></div><div id="csBack" class="row"></div><div id="explainArea" class="hidden"></div><div class="actions"><button class="btn" id="prevQ">← 이전</button><div class="row"><button class="btn" id="checkOne">정답 확인</button><button class="btn primary" id="nextQ">다음 →</button></div></div></div><div class="panel"><div class="row between"><span class="muted small">회차 전체 채점</span><button class="btn primary" id="scoreSet">회차 채점</button></div><div id="setResult"></div></div></section>
@@ -479,6 +481,72 @@ const csCalcSpecs={
 };
 const csCalcExpansion={"mgmt-03-07":[{title:"폰 만텔법",fields:[["현실축적 (m³)",10000,0],["윤벌기 (년)",40,1]],formula:"2 × 현실축적 ÷ 윤벌기",unit:"m³/년",run:([g,u])=>2*g/u,expected:500},{title:"훈데스하겐법",fields:[["현실축적 (m³)",250000,0],["법정연벌량 (m³/년)",15000,0],["법정축적 (m³)",300000,0.000001]],formula:"현실축적 × 법정연벌량 ÷ 법정축적",unit:"m³/년",run:([g,e,n])=>g*e/n,expected:12500},{title:"하이어법",fields:[["연생장량 (m³/년)",800,0],["현실축적 (m³)",16000,0],["법정축적 (m³)",15000,0],["갱정기 (년)",20,1]],formula:"연생장량 + (현실축적 − 법정축적) ÷ 갱정기",unit:"m³/년",run:([z,g,n,a])=>z+(g-n)/a,expected:850},{title:"한즈릭법",fields:[["노령·과숙임분 재적 (m³)",30000,0],["윤벌기 (년)",60,1],["미성숙림 평균연년생장량 (m³/년)",2500,0]],formula:"노령·과숙임분 재적 ÷ 윤벌기 + 미성숙림 평균연년생장량",unit:"m³/년",run:([v,u,z])=>v/u+z,expected:3000},{title:"마이어법",fields:[["현실축적 (m³)",10000,0],["목표 미래축적 (m³)",8000,0],["연생장률 (%)",0,0],["기간 (년)",10,1]],formula:"[Ga × (1+i)^n − 목표축적] × i ÷ [(1+i)^n − 1]; i=0이면 (Ga−목표축적)/n",unit:"m³/년",run:([g,b,p,n])=>{const i=p/100;if(i===0)return(g-b)/n;const k=Math.expm1(n*Math.log1p(i));return ((g-b)+g*k)*i/k},expected:200}],"mgmt-06-01":[{title:"유한연년 후가합계",fields:[["연말 수입 (원)",100,0],["연이율 (%)",10,0],["지급 횟수",2,1]],formula:"r × [(1+i)^n − 1] ÷ i; i=0이면 r × n",unit:"원",run:([r,p,n])=>Number.isInteger(n)?(p===0?r*n:r*Math.expm1(n*Math.log1p(p/100))/(p/100)):NaN,expected:210},{title:"유한연년 전가합계",fields:[["연말 수입 (원)",121,0],["연이율 (%)",10,0],["지급 횟수",2,1]],formula:"r × [1−(1+i)^(-n)] ÷ i; i=0이면 r × n",unit:"원",run:([r,p,n])=>Number.isInteger(n)?(p===0?r*n:-r*Math.expm1(-n*Math.log1p(p/100))/(p/100)):NaN,expected:210},{title:"유한정기 후가합계",fields:[["정기수입 (원)",100,0],["연이율 (%)",10,0],["지급 간격 (년)",2,1],["지급 횟수",2,1]],formula:"R × [(1+i)^(mn)−1] ÷ [(1+i)^m−1]; i=0이면 R × n",unit:"원",run:([r,p,m,n])=>Number.isInteger(n)&&Number.isInteger(m)?(p===0?r*n:r*Math.expm1(m*n*Math.log1p(p/100))/Math.expm1(m*Math.log1p(p/100))):NaN,expected:221},{title:"유한정기 전가합계",fields:[["정기수입 (원)",14641,0],["연이율 (%)",10,0],["지급 간격 (년)",2,1],["지급 횟수",2,1]],formula:"R × [1−(1+i)^(-mn)] ÷ [(1+i)^m−1]; i=0이면 R × n",unit:"원",run:([r,p,m,n])=>Number.isInteger(n)&&Number.isInteger(m)?(p===0?r*n:-r*Math.expm1(-m*n*Math.log1p(p/100))/Math.expm1(m*Math.log1p(p/100))):NaN,expected:22100},{title:"무한연년 전가합계",fields:[["연말 수입 (원)",100000,0],["연이율 (%)",5,0.000001]],formula:"r ÷ i",unit:"원",run:([r,p])=>r/(p/100),expected:2000000},{title:"무한정기 전가합계",fields:[["정기수입 (원)",210,0],["연이율 (%)",10,0.000001],["지급 간격 (년)",2,1]],formula:"R ÷ [(1+i)^m−1]",unit:"원",run:([r,p,m])=>Number.isInteger(m)?r/Math.expm1(m*Math.log1p(p/100)):NaN,expected:1000}],"mgmt-06-03":[{title:"임지비용가 (취득·즉시 개량)",fields:[["취득가 (원)",50000000,0],["즉시 개량비 (원)",2000000,0],["연이율 (%)",5,0],["기간 (년)",0,0]],formula:"(취득가 + 개량비) × (1+i)^n",unit:"원",run:([a,m,p,n])=>(a+m)*(1+p/100)**n,expected:52000000},{title:"임지기망가 (간벌수입 없음)",fields:[["주벌수입 (원/ha)",2100,0],["초년도 조림비 (원/ha)",1000,0],["연말 관리비 (원/ha)",10,0],["연이율 (%)",10,0.000001],["윤벌기 (년)",1,1]],formula:"[주벌수입 − 조림비 × q^u] ÷ (q^u−1) − 관리비/i",unit:"원/ha",run:([a,c,v,p,u])=>{const i=p/100,k=Math.expm1(u*Math.log1p(i));return (a-c-c*k)/k-v/i},expected:9900}],"mgmt-06-04":[{title:"임목비용가 (간벌수입 없음)",fields:[["초년도 조림비 (원/ha)",100,0],["임지가 (원/ha)",1000,0],["연말 관리비 (원/ha)",10,0],["연이율 (%)",10,0],["현재 임령 (년)",1,0]],formula:"c × q^m + (b × i + v) × (q^m−1)/i; i=0이면 c+v×m",unit:"원/ha",run:([c,b,v,p,m])=>{const i=p/100,k=Math.expm1(m*Math.log1p(i));return i===0?c+v*m:c*(1+k)+(b*i+v)*k/i},expected:220},{title:"임목기망가 (간벌수입 없음)",fields:[["주벌수입 (원/ha)",1210,0],["임지가 (원/ha)",1000,0],["연말 관리비 (원/ha)",10,0],["연이율 (%)",10,0],["현재 임령 (년)",8,0],["벌기령 (년)",10,1]],formula:"A/q^(u−m) − (bi+v) × [1−q^(-(u−m))]/i; i=0이면 A−v(u−m)",unit:"원/ha",run:([a,b,v,p,m,u])=>{if(u<m)return NaN;const i=p/100,n=u-m,k=-Math.expm1(-n*Math.log1p(i));return i===0?a-v*n:a*(1-k)-(b*i+v)*k/i},expected:809.0909090909091}]};
 for(const [id,specs] of Object.entries(csCalcExpansion))csCalcSpecs[id]=(csCalcSpecs[id]||[]).concat(specs);
+
+const csTrainingKey='forest_calculation_training_v1';
+let csTrainingState={};try{csTrainingState=JSON.parse(localStorage.getItem(csTrainingKey)||'{}')||{}}catch(e){}
+const csTrainingSpecs=Object.entries(csCalcSpecs).flatMap(([topic,items])=>items.map((spec,i)=>({topic,id:topic+':'+i,spec})));
+const csTrainingPrompts={"종자효율":"정선된 종자 중 발아 가능한 종자가 차지하는 비율을 전체 종자 기준으로 구하시오.","정방형 식재 본수":"묘목을 가로와 세로 간격이 같은 사각 격자로 심을 때 이론상 식재 본수를 구하시오.","정삼각형 식재 본수":"묘목을 정삼각형 꼭짓점에 배치할 때 이론상 식재 본수를 구하시오.","법정 연간 벌채면적":"매년 동일 면적을 벌채하여 윤벌기 동안 전체 산림을 갱신할 때 연간 벌채면적을 구하시오.","손익분기 판매량":"총수입과 총비용이 같아지는 판매량을 구하시오.","Huber식":"통나무의 중앙 단면적을 대표 단면적으로 이용하여 재적을 구하시오.","Smalian식":"통나무 양 끝 단면적의 산술평균을 대표 단면적으로 이용하여 재적을 구하시오.","Newton식":"통나무 양 끝 및 중앙 단면적을 이용하고 중앙 단면적에 4의 가중치를 부여하여 재적을 구하시오.","복리 생장률":"매년 일정 비율로 복리 생장했다고 가정할 때 연평균 생장률을 구하시오.","Pressler 생장률":"초기와 최종 재적의 산술평균을 기준으로 연평균 생장률을 구하시오.","복리 후가":"현재의 일시금이 주어진 기간 후 얼마가 되는지 구하시오.","복리 전가":"미래에 받을 일시금의 현재가치를 구하시오.","이산화탄소 환산량":"줄기 재적으로부터 지상부 및 지하부 바이오매스를 추정하여 이산화탄소 환산량을 구하시오.","폰 만텔법":"현실축적의 두 배를 윤벌기로 나누는 수확조절 방식에 따른 연벌량을 구하시오.","훈데스하겐법":"법정연벌량을 현실축적과 법정축적의 비율로 조정한 연벌량을 구하시오.","하이어법":"연생장량에 현실축적과 법정축적의 차이를 갱정기 동안 조정하는 양을 더한 연벌량을 구하시오.","한즈릭법":"한즈릭법에 따른 연벌량을 구하시오.","마이어법":"매년 말 동일 재적을 벌채하고 일정한 복리 생장률을 적용하여 목표 축적에 도달할 연벌량을 구하시오.","유한연년 후가합계":"매년 말 같은 금액을 유한 횟수만큼 받는다. 마지막 수입 시점의 합계액을 구하시오.","유한연년 전가합계":"매년 말 같은 금액을 유한 횟수만큼 받는다. 첫 수입 1년 전의 현재가치를 구하시오.","유한정기 후가합계":"일정한 여러 해 간격으로 같은 금액을 유한 횟수만큼 받는다. 마지막 수입 시점의 합계액을 구하시오.","유한정기 전가합계":"일정한 여러 해 간격으로 같은 금액을 유한 횟수만큼 받는다. 첫 수입 한 지급 간격 전의 현재가치를 구하시오.","무한연년 전가합계":"매년 말 같은 금액을 영구히 받을 경우 현재가치를 구하시오.","무한정기 전가합계":"일정한 여러 해 간격으로 같은 금액을 영구히 받을 경우 첫 수입 한 지급 간격 전의 현재가치를 구하시오.","임지비용가 (취득·즉시 개량)":"임지 취득과 개량이 동시에 이루어졌을 때 이후 평가 시점의 비용 누적액을 구하시오.","임지기망가 (간벌수입 없음)":"조림비는 초기에, 관리비는 매년 말에, 주벌수입은 윤벌기 말에 발생하며 동일 경영이 무한 반복된다. 임지의 수익가치를 구하시오.","임목비용가 (간벌수입 없음)":"조림비와 임지 자본이자 및 연말 관리비를 현재 임령까지 누적한 임목가치를 구하시오.","임목기망가 (간벌수입 없음)":"주벌수입의 현재 임령 시점 가치에서 남은 기간의 임지 자본이자와 연말 관리비 현재가치를 차감한 임목가치를 구하시오."};
+function csTrainingValues(spec,rng=Math.random){
+ const pick=a=>a[Math.min(a.length-1,Math.floor(rng()*a.length))];
+ for(let attempt=0;attempt<60;attempt++){
+  const values=spec.fields.map(([label,v,min,max])=>{
+   let n;
+   if(/이율|생장률/.test(label))n=pick([2,3,4,5,10]);
+   else if(/기간|횟수|간격 \(년\)|윤벌기|임령|벌기령|갱정기/.test(label))n=Math.max(1,Math.round(v*pick([0.5,1,1.5,2])));
+   else if(max===100)n=pick([60,70,75,80,85,90,95]);
+   else n=Number((v*pick([0.5,0.75,1,1.25,1.5,2])).toPrecision(5));
+   return Math.max(min,Math.min(max??Infinity,n));
+  });
+  if(spec.title==='Newton식'&&!(values[0]>=values[1]&&values[1]>=values[2]))continue;
+  if(spec.title==='Smalian식'&&values[0]<values[1])continue;
+  if(/생장률$/.test(spec.title)&&values[1]<=values[0])continue;
+  if(spec.title==='임목기망가 (간벌수입 없음)'&&values[4]>=values[5])continue;
+  const ans=spec.run(values);
+  if(Number.isFinite(ans)&&ans>0&&values.some((v,i)=>v!==spec.fields[i][1]))return {values,ans};
+ }
+ return {values:spec.fields.map(f=>f[1]),ans:spec.expected};
+}
+function csTrainingOptions(ans,places,rng=Math.random){
+ const step=10**(-places),round=n=>Number(n.toFixed(places)),opts=new Set([round(ans)]);
+ for(const m of [0.5,2,0.8,1.2,10,0.1]){if(opts.size>=4)break;opts.add(round(ans*m))}
+ for(let i=1;opts.size<4;i++)opts.add(round(ans+step*i));
+ const a=[...opts];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a
+}
+function csTrainingGrade(raw,ans,places){
+ if(!/^[+-]?(?:\\d+|\\d{1,3}(?:,\\d{3})+)(?:\\.\\d+)?$/.test(raw.trim()))return false;
+ const n=Number(raw.replace(/,/g,''));
+ return Number.isFinite(n)&&Math.abs(n-ans)<=0.5*10**(-places)+1e-9;
+}
+function csRenderTraining(t){
+ const panel=csNode('section');panel.append(csNode('h3','직접 계산 훈련'),csNode('p','공식과 정답을 숨긴 변형 연습입니다. 실제 기출이 아니며 공식 검증은 별도 진행 중입니다.','notice warn small'));
+ const mode=csNode('select');for(const [v,l] of [['topic','현재 개념'],['mixed','전 범위 혼합'],['weak','미숙달 유형'],['formula','공식 선택 훈련'],['exam','4지선다 계산 훈련']]){const o=csNode('option',l);o.value=v;mode.append(o)}panel.append(mode);
+ const area=csNode('div');panel.append(area);let item,problem,helped,finished,tries,previous='';
+ const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:8});
+ function next(){
+  let pool=csTrainingSpecs.filter(x=>mode.value==='topic'?x.topic===t.id:mode.value==='weak'?(csTrainingState[x.id]?.streak||0)<3:true);
+  area.replaceChildren();if(!pool.length){area.append(csNode('p','모든 유형을 숙달했습니다. 혼합 연습으로 계속할 수 있습니다.'));return}
+  if(pool.length>1)pool=pool.filter(x=>x.id!==previous);
+  item=pool[Math.floor(Math.random()*pool.length)];previous=item.id;problem=csTrainingValues(item.spec);helped=false;finished=false;tries=0;
+  const {spec}=item;const places=/^원/.test(spec.unit)?0:/본|단위/.test(spec.unit)?2:4;
+  const rounded=Number(problem.ans.toFixed(places));
+  const record=csTrainingState[item.id]||{};
+  area.append(csNode('p','도움 없이 연속 정답 '+(record.streak||0)+' / 3 · 전체 숙달 '+csTrainingSpecs.filter(x=>(csTrainingState[x.id]?.streak||0)>=3).length+' / '+csTrainingSpecs.length,'muted small'));
+  area.append(csNode('h3',mode.value==='topic'?spec.title:'계산 결과 구하기'));
+  const ask=csTrainingPrompts[spec.title]||spec.title+'을(를) 구하시오.';
+  area.append(csNode('p',ask));
+  for(const [i,f] of spec.fields.entries())area.append(csNode('p',f[0]+': '+fmt(problem.values[i])));
+  area.append(csNode('p','단위: '+spec.unit+' · 소수 '+places+'자리까지 반올림','muted small'));
+  if(mode.value==='formula'){const options=csNode('div');const pool=csTrainingSpecs.filter(x=>x.id!==item.id);const related=pool.filter(x=>x.topic===item.topic);const shuffled=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);const distractors=shuffled(related).concat(shuffled(pool.filter(x=>x.topic!==item.topic))).slice(0,3);const msg=csNode('p');for(const opt of shuffled([item,...distractors]))options.append(csButton(opt.spec.formula,()=>{msg.textContent=opt.id===item.id?'정답: '+spec.title:'오답. 적용 조건을 다시 확인하세요.';if(opt.id===item.id)for(const b of options.children)b.disabled=true}));area.append(csNode('h3','적용할 공식 선택'),options,msg,csButton('다음 문제',next));return}
+  const form=csNode('form');const input=csNode('input');input.placeholder='직접 계산한 답';input.inputMode='decimal';input.required=true;input.setAttribute('aria-label','계산 답안');const submit=csNode('button','채점','btn primary');submit.type='submit';const feedback=csNode('div');feedback.setAttribute('aria-live','polite');
+  function finish(correct){if(finished)return;finished=true;if(tries>0)dpLog('calc');const old=csTrainingState[item.id]||{};const clean=correct&&!helped&&tries===1;csTrainingState[item.id]={attempts:(old.attempts||0)+1,correct:(old.correct||0)+(correct?1:0),streak:clean&&mode.value!=='exam'?(old.streak||0)+1:clean?(old.streak||0):0};try{localStorage.setItem(csTrainingKey,JSON.stringify(csTrainingState))}catch(e){feedback.append(csNode('p','기록 저장 실패'))}input.disabled=true;submit.disabled=true;hint.disabled=true;reveal.disabled=true;for(const b of form.querySelectorAll('[data-calc-option]'))b.disabled=true;feedback.append(csNode('p',correct?'정답입니다.':'정답 확인'),csNode('p',spec.formula),csNode('p',spec.fields.map((f,i)=>f[0]+' = '+fmt(problem.values[i])).join(' · ')),csNode('strong',fmt(rounded)+' '+spec.unit));}
+  const hint=csButton('공식 힌트',()=>{if(!finished){helped=true;feedback.replaceChildren(csNode('p',spec.formula))}});hint.type='button';
+  const reveal=csButton('정답 및 검산',()=>{if(!finished){helped=true;feedback.replaceChildren();finish(false)}});reveal.type='button';
+  form.onsubmit=e=>{e.preventDefault();if(finished||!input.value.trim())return;tries++;feedback.replaceChildren();if(csTrainingGrade(input.value,rounded,places))finish(true);else{helped=true;feedback.append(csNode('p','오답입니다. 공식과 단위를 확인하고 다시 계산하세요.','notice warn small'))}};
+  if(mode.value==='exam'){for(const value of csTrainingOptions(rounded,places)){const b=csButton(fmt(value)+' '+spec.unit,()=>{if(finished)return;tries++;feedback.replaceChildren();finish(value===rounded)});b.type='button';b.dataset.calcOption='1';form.append(b)}}else form.append(input,submit);form.append(hint,reveal,feedback);const reasons=csNode('select');for(const label of ['오답 원인 선택 (자가 진단)','공식 기억','유형 판단','단위 변환','계산 실수','기타']){const o=csNode('option',label);o.value=label;reasons.append(o)}reasons.onchange=()=>{if(!finished||reasons.selectedIndex===0)return;const rec=csTrainingState[item.id];if(!rec)return;rec.lastReason=reasons.value;try{localStorage.setItem(csTrainingKey,JSON.stringify(csTrainingState))}catch(e){}};area.append(form,reasons,csButton('다음 문제',next));
+ }
+ mode.onchange=next;next();return panel;
+}
+
 function csRenderCalc(t){
  const specs=csCalcSpecs[t.id];if(!specs)return null;
  const panel=csNode('section');panel.style.cssText='margin:16px 0;padding:12px;border:1px solid #8885;border-radius:10px';
@@ -520,7 +588,7 @@ function csRecallPanel(t){
  const progress=csNode('p',undefined,'muted small');progress.setAttribute('aria-live','polite');const content=csNode('div');let mode='due',pos=0,queue=[],revealed=false;
  function refreshQueue(){queue=t.recall.map((_,i)=>i).filter(i=>mode==='all'||(mode==='weak'?['again','hard'].includes(csRecallState[csRecallId(t,i)]?.grade):csRecallDue(t,i)));pos=0;revealed=false;draw()}
  function draw(){content.replaceChildren();const due=t.recall.filter((_,i)=>csRecallDue(t,i)).length;progress.textContent='미연습 포함 복습 대상 '+due+' / '+t.recall.length+' · 현재 목록 '+Math.min(pos+1,queue.length)+' / '+queue.length;if(pos>=queue.length){content.append(csNode('p','이 목록의 연습을 마쳤습니다. 다른 모드로 계속할 수 있습니다.'));return}const i=queue[pos],pair=t.recall[i],key=csRecallId(t,i);content.append(csNode('h3',pair[0]));if(!revealed){content.append(csButton('정답 보기',()=>{revealed=true;draw()},'btn primary'),csButton('건너뛰기',()=>{pos++;revealed=false;draw()}));return}content.append(csNode('p',pair[1]));
- const grade=(g,days)=>{const old=csRecallState[key];csRecallState[key]={grade:g,due:Date.now()+days*86400000,count:(Number(old?.count)||0)+1};try{localStorage.setItem(csRecallKey,JSON.stringify(csRecallState))}catch(e){alert('복습 기록을 저장하지 못했습니다. 현재 화면에서만 유지됩니다.')}pos++;revealed=false;draw();csPriorityPanel()};
+ const grade=(g,days)=>{const old=csRecallState[key];csRecallState[key]={grade:g,due:Date.now()+days*86400000,count:(Number(old?.count)||0)+1};dpLog('recall',key);try{localStorage.setItem(csRecallKey,JSON.stringify(csRecallState))}catch(e){alert('복습 기록을 저장하지 못했습니다. 현재 화면에서만 유지됩니다.')}pos++;revealed=false;draw();csPriorityPanel()};
  content.append(csButton('모름 · 오늘 다시',()=>grade('again',0)),csButton('헷갈림 · 1일 후',()=>grade('hard',1)),csButton('기억함 · 3일 후',()=>grade('good',3),'btn primary'))}
  for(const [value,label] of [['due','복습 예정'],['weak','모름·헷갈림'],['all','전체 연습']])controls.append(csButton(label,()=>{mode=value;refreshQueue()}));
  panel.append(controls,progress,content);refreshQueue();return panel
@@ -539,7 +607,7 @@ function csRender(){
  body.append(csNode('p',t.subject+' · CHAPTER '+String(t.chapter).padStart(2,'0'),'muted small'),csNode('h2',t.title),csNode('p','검증 상태: 기출 기반 초안 · 기본서 및 공식 정답 독립 대조 전','notice warn small'));
  const tabs=csNode('div',undefined,'cs-study-tabs');const views={};const activeStats=csTopicStats(t);const tabLabels=[['concept','개념 정리'],['recall','인출 연습 ('+t.recall.length+')'],['practice','관련 기출 ('+t.questionIds.length+')']];if(csCalcSpecs[t.id])tabLabels.splice(1,0,['calc','계산 연습']);if(!tabLabels.some(([id])=>id===csStudyTab))csStudyTab='concept';
  for(const [id,label] of tabLabels){const b=csButton(label,()=>{csStudyTab=id;for(const [key,v] of Object.entries(views))v.hidden=key!==id;for(const button of tabs.children){const selected=button.dataset.view===id;button.classList.toggle('primary',selected);button.setAttribute('aria-pressed',String(selected))}});b.dataset.view=id;b.classList.toggle('primary',id===csStudyTab);b.setAttribute('aria-pressed',String(id===csStudyTab));tabs.append(b)}body.append(tabs);for(const [id] of tabLabels){const v=csNode('section');v.hidden=id!==csStudyTab;views[id]=v;body.append(v)}
- const concept=views.concept,practice=views.practice;const diagram=csRenderDiagram(t);if(diagram)concept.append(diagram);const calculator=csRenderCalc(t);if(calculator&&views.calc)views.calc.append(calculator);
+ const concept=views.concept,practice=views.practice;const diagram=csRenderDiagram(t);if(diagram)concept.append(diagram);const calculator=csRenderCalc(t);if(calculator&&views.calc){views.calc.append(csRenderTraining(t));const verification=csNode('details');verification.append(csNode('summary','보조 계산기 (검산용)'),calculator);views.calc.append(verification);}
  const linked=t.questionIds.map(id=>csQuestionMap.get(id)).filter(Boolean);const missing=linked.filter(q=>q.answer==null).length,law=linked.filter(q=>q.law_review).length,partial=linked.filter(q=>q.law_review&&csLawReviewed.has(q.id)).length,visual=linked.filter(q=>csVisual.has(q.id)).length;concept.append(csNode('p',(t.status==='pending'?'내용 보류 · ':'')+'연결 '+linked.length+'문항 · 미입력 '+missing+' · 법령 '+partial+'/'+law+' 부분 대조 · 이미지 확인 '+visual,'notice warn small'));const table=csNode('table');const head=table.createTHead().insertRow();for(const label of ['개념','핵심 특징']){const th=csNode('th',label);th.scope='col';head.append(th)}const tb=table.createTBody();for(const [a,b] of t.rows){const tr=tb.insertRow();tr.insertCell().textContent=a;tr.insertCell().textContent=b}concept.append(table,csNode('h3','핵심 판단 포인트'));
  const ul=csNode('ul');for(const n of t.notes)ul.append(csNode('li',n));concept.append(ul,csButton('인출 연습 시작',()=>tabs.querySelector('[data-view="recall"]').click(),'btn primary'));
  views.recall.append(csRecallPanel(t),csButton('관련 기출로 이동',()=>tabs.querySelector('[data-view="practice"]').click(),'btn primary'));
@@ -553,6 +621,56 @@ const csOriginalWrong=renderWrong;
 renderWrong=function(){csOriginalWrong();const wrong=all.filter(q=>state.wrong.includes(q.id));csEl('wrongList').querySelectorAll('.ref').forEach((el,i)=>{const t=wrong[i]&&csByQuestion.get(wrong[i].id);if(t)el.append(csButton('관련 개념 복습',()=>csOpen(t.id)))})};
 csEl('csSearch').oninput=()=>{csEl('csPicker').open=true;csRender()};csEl('csFilter').onchange=csRender;csEl('csSort').onchange=csRender;csEl('csSubject').onchange=()=>{csChapterOptions();csEl('csPicker').open=true;csRender()};csEl('csChapter').onchange=()=>{csEl('csPicker').open=true;csRender()};csChapterOptions();
 document.querySelector('[data-page="study"]').addEventListener('click',csRender);
+
+const dpKey='forest_daily_plan_v1';
+let dpState={start:'',done:{},activity:{}};try{const v=JSON.parse(localStorage.getItem(dpKey)||'null');if(v&&typeof v==='object')dpState={start:typeof v.start==='string'?v.start:'',done:v.done&&typeof v.done==='object'?v.done:{},activity:v.activity&&typeof v.activity==='object'?v.activity:{}}}catch(e){}
+const dpDate=(date=new Date())=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')};
+const dpDays=(a,b)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000);
+function dpSave(){try{localStorage.setItem(dpKey,JSON.stringify(dpState));return true}catch(e){return false}}
+function dpLog(kind,id){const today=dpDate(),a=dpState.activity[today]||(dpState.activity[today]={calc:0,recall:[]});if(kind==='calc')a.calc++;if(kind==='recall'&&!a.recall.includes(id))a.recall.push(id);if(!dpSave())console.warn('Daily activity save failed')}
+function dpCounts(){const a=dpState.activity[dpDate()];return {calc:a?.calc||0,recall:a?.recall?.length||0}}
+const dpSubjects=['조림학','임업경영학'];
+const dpTopics=dpSubjects.map(sub=>conceptStudyData.filter(t=>t.subject===sub).sort((a,b)=>a.id.localeCompare(b.id)));
+const dpQuestions=dpSubjects.map(sub=>all.filter(q=>q.subject===sub&&q.answer!=null).sort((a,b)=>a.id.localeCompare(b.id)));
+const dpActive=Array.from({length:100},(_,i)=>i+1).filter(d=>d%7!==0);
+const dpRange=(a,b)=>dpActive.filter(d=>d>=a&&d<=b);
+function dpChunk(arr,index,count){return arr.slice(Math.floor(index*arr.length/count),Math.floor((index+1)*arr.length/count))}
+function dpBalanced(arr,count){
+ const n=arr.length,w=arr.map(t=>t.questionIds.length+6),prefix=[0];for(const x of w)prefix.push(prefix.at(-1)+x);
+ const target=prefix[n]/count,dp=Array.from({length:count+1},()=>Array(n+1).fill(Infinity)),prev=Array.from({length:count+1},()=>Array(n+1).fill(-1));dp[0][0]=0;
+ for(let k=1;k<=count;k++)for(let i=k;i<=n;i++)for(let j=k-1;j<i;j++){const cost=dp[k-1][j]+(prefix[i]-prefix[j]-target)**2;if(cost<dp[k][i]){dp[k][i]=cost;prev[k][i]=j}}
+ const groups=[];let end=n;for(let k=count;k>0;k--){const start=prev[k][end];groups.unshift(arr.slice(start,end));end=start}return groups
+}
+const dpBalancedTopics=dpTopics.map(t=>dpBalanced(t,dpRange(1,30).length));
+function dpPlan(day){
+ if(day<1||day>100||day%7===0)return [];
+ const tasks=[];
+ if(day<=30){const days=dpRange(1,30),i=days.indexOf(day);for(let j=0;j<2;j++){const topics=dpBalancedTopics[j][i];tasks.push({kind:'concept',subject:dpSubjects[j],topics,ids:topics.flatMap(t=>t.questionIds)})}}
+ else if(day<=70){const start=day<=50?31:51,days=dpRange(start,start+19),i=days.indexOf(day);for(let j=0;j<2;j++)tasks.push({kind:'questions',subject:dpSubjects[j],ids:dpChunk(dpQuestions[j],i,days.length).map(q=>q.id)})}
+ else if(day<=80){for(let j=0;j<2;j++){const pool=dpQuestions[j].filter(q=>state.wrong.includes(q.id));const ordered=pool.length?pool:dpQuestions[j];const i=dpRange(71,80).indexOf(day);const n=Math.min(30,ordered.length);tasks.push({kind:'questions',subject:dpSubjects[j],ids:Array.from({length:n},(_,k)=>ordered[(i*n+k)%ordered.length].id)})}}
+ else {for(let j=0;j<2;j++){const sets=DB.sets.filter(x=>x.subject===dpSubjects[j]&&x.questions.length===20&&x.questions.every(q=>q.answer!=null));const i=dpRange(81,100).indexOf(day);const q=sets.length?sets[i%sets.length].questions:dpQuestions[j].slice(0,20);tasks.push({kind:'questions',subject:dpSubjects[j],ids:q.map(x=>x.id)})}}
+ return tasks
+}
+function dpStart(task){const items=task.ids.map(id=>csQuestionMap.get(id)).filter(Boolean);if(!items.length)return;csReviewTopic=null;rvSet={year:'오늘 학습',exam:'일일 계획',subject:task.subject,booklet:'지정 기출',questions:items};rvIdx=0;checked=new Set();csEl('setResult').replaceChildren();page('review');renderReview();window.scrollTo(0,0)}
+function dpRender(){
+ const root=csEl('dailyPlan');root.replaceChildren();const today=dpDate();
+ root.append(csNode('h2','오늘의 학습'));
+ const settings=csNode('details');settings.append(csNode('summary','학습 시작일 설정'));const input=csNode('input');input.type='date';input.value=dpState.start||today;input.setAttribute('aria-label','100일 학습 시작일');settings.append(input,csButton('시작일 저장',()=>{if(!input.value)return;if(dpState.start&&dpState.start!==input.value&&!confirm('시작일을 변경하시겠습니까? 기존 날짜별 완료 기록은 유지됩니다.'))return;dpState.start=input.value;if(!dpSave())alert('저장 실패');dpRender()}));
+ if(!dpState.start){root.append(csNode('p','100일 학습 시작일을 설정하면 매일 지정된 학습량을 표시합니다.'),settings);settings.open=true;return}
+ const day=dpDays(dpState.start,today)+1;if(!Number.isFinite(day)||day<1||day>100){root.append(csNode('p',day<1?'학습 시작 전입니다.':'100일 계획이 종료되었습니다.'),settings);return}
+ root.append(csNode('h3','DAY '+String(day).padStart(2,'0')+' · D-'+(101-day)),csNode('p',today+' · '+(day%7===0?'전공 휴식일':day<=30?'개념 집중 학습':day<=70?'기출 회독':day<=80?'취약 기출':'실전 대비'),'muted small'));
+ const tasks=dpPlan(day);const keys=tasks.map((_,i)=>dpState.start+':'+day+':'+i);const first=tasks.find((_,i)=>!dpState.done[keys[i]]);const completed=keys.filter(k=>dpState.done[k]).length;const countsToday=dpCounts();if(tasks.length){const meter=csNode('progress');meter.max=tasks.length+2;meter.value=completed+Number(countsToday.calc>=5)+Number(countsToday.recall>=5);meter.setAttribute('aria-label','오늘 학습 진행률');meter.style.width='100%';root.append(meter,csNode('p','전공 '+completed+'/'+tasks.length+' · 계산 '+Math.min(5,countsToday.calc)+'/5 · 인출 '+Math.min(5,countsToday.recall)+'/5','muted small'));if(first)root.append(csButton('오늘의 학습 시작',()=>{const next=first.topics?.find(t=>!csDone[t.id]&&t.status!=='pending');if(next)csOpen(next.id);else dpStart(first)},'btn primary'));else root.append(csNode('p','오늘의 전공 학습을 완료했습니다. 추가 복습을 확인하세요.'))}
+ tasks.forEach((task,i)=>{const div=csNode('div',undefined,'ref');const label=csNode('label');const c=csNode('input');c.type='checkbox';c.checked=!!dpState.done[keys[i]];c.onchange=()=>{dpState.done[keys[i]]=c.checked;if(!dpSave())alert('저장 실패');dpRender()};label.append(c,document.createTextNode(' '+task.subject+' · '+(task.kind==='concept'?task.topics.length+'개 개념 + ':'')+task.ids.length+'문항'));div.append(label);const detail=csNode('details');detail.append(csNode('summary','세부 학습 범위'));if(task.kind==='concept'){for(const t of task.topics)detail.append(csButton((csDone[t.id]?'✓ ':'')+t.title,()=>csOpen(t.id)))}detail.append(csButton(task.kind==='concept'?'연결 기출 풀기':'오늘 기출 풀기',()=>dpStart(task),'btn primary'));div.append(detail);root.append(div)});
+ if(tasks.length)root.append(csNode('p','과목별 학습을 마친 뒤 완료 체크하세요.','muted small'));else root.append(csNode('p','국어·영어 및 휴식에 집중하세요.'));
+ const backlog=[];for(let d=1;d<day;d++)dpPlan(d).forEach((task,i)=>{const key=dpState.start+':'+d+':'+i;if(!dpState.done[key])backlog.push({d,task,key})});
+ if(backlog.length){const details=csNode('details');details.append(csNode('summary','이월 학습 '+backlog.length+'건 · 하루 최대 1건 권장'));const item=backlog[0];details.append(csNode('p','DAY '+item.d+' · '+item.task.subject+' · '+item.task.ids.length+'문항'));if(item.task.kind==='concept')for(const t of item.task.topics)details.append(csButton(t.title,()=>csOpen(t.id)));details.append(csButton('이월 기출 시작',()=>dpStart(item.task)),csButton('이월 학습 완료',()=>{dpState.done[item.key]=true;if(!dpSave())alert('저장 실패');dpRender()}));root.append(details)}
+ if(tasks.length){const extra=csNode('details');const counts=dpCounts();extra.append(csNode('summary','추가 복습 · 계산 '+counts.calc+'/5 · 인출 '+counts.recall+'/5'));const calcTopic=conceptStudyData.find(t=>csCalcSpecs[t.id]);if(calcTopic)extra.append(csButton('계산 훈련 열기',()=>{csOpen(calcTopic.id);csEl('csBody').querySelector('[data-view="calc"]').click()}));const due=conceptStudyData.filter(t=>t.status!=='pending'&&t.recall.some((_,i)=>csRecallDue(t,i))).sort((a,b)=>csTopicStats(b).priority-csTopicStats(a).priority)[0];if(due)extra.append(csButton('인출 복습 열기',()=>{csOpen(due.id);csEl('csBody').querySelector('[data-view="recall"]').click()}));extra.append(csNode('p','계산은 답안 제출 후 종료한 문제, 인출은 오늘 평가한 서로 다른 질문을 집계합니다.','muted small'));root.append(extra)}
+ root.append(settings)
+}
+document.querySelector('[data-page="home"]').addEventListener('click',dpRender);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!csEl('home').classList.contains('hidden'))dpRender()});
+dpRender();
+
 </script>
 <script id="pwaRuntime">
 (() => {
