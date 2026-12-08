@@ -40,8 +40,8 @@ with sync_playwright() as p:
     page.locator('[data-view="calc"]').click()
     page.locator("#csBody summary").filter(has_text="보조 계산기 (검산용)").click()
     page.locator("#csBody details summary").filter(has_text="정방형 식재 본수").click()
-    page.locator("#csBody details:visible").filter(has=page.locator("summary",has_text="정방형 식재 본수")).locator("button[type=submit]").click()
-    assert "2,500" in page.locator("#csBody details:visible").filter(has=page.locator("summary",has_text="정방형 식재 본수")).inner_text()
+    page.locator("#csBody summary").filter(has_text="정방형 식재 본수").locator("..").locator("button[type=submit]").click()
+    assert "2,500" in page.locator("#csBody summary").filter(has_text="정방형 식재 본수").locator("..").inner_text()
     page.locator('[data-view="recall"]').click()
     page.get_by_role("button",name="정답 보기",exact=True).click()
     page.get_by_role("button",name="모름 · 오늘 다시",exact=True).click()
@@ -62,4 +62,13 @@ with sync_playwright() as p:
     assert "자동채점" in page.locator("#setResult").inner_text()
     assert not errors,errors
     print("PASS: 28 calculator defaults, navigation, recall persistence, wrong answer and scoring")
+
+    assert page.evaluate("""()=>{const days=dpRange(1,30);const topics=days.flatMap(d=>dpPlan(d).flatMap(t=>t.topics.map(x=>x.id)));return topics.length===95&&new Set(topics).size===95}""")
+    assert page.evaluate("""()=>[31,51].every(start=>{const ids=dpRange(start,start+19).flatMap(d=>dpPlan(d).flatMap(t=>t.ids));return ids.length===781&&new Set(ids).size===781})""")
+    assert page.evaluate("dpActive.length") == 86
+    page.evaluate("dpLog('calc');dpLog('recall','test');dpLog('recall','test')")
+    assert page.evaluate("dpCounts().calc") == 1
+    assert page.evaluate("dpCounts().recall") >= 1
+    page.reload()
+    assert page.evaluate("dpCounts().calc") == 1
     browser.close()
