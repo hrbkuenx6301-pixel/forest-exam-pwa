@@ -633,10 +633,17 @@ const dpQuestions=dpSubjects.map(sub=>all.filter(q=>q.subject===sub&&q.answer!=n
 const dpActive=Array.from({length:100},(_,i)=>i+1).filter(d=>d%7!==0);
 const dpRange=(a,b)=>dpActive.filter(d=>d>=a&&d<=b);
 function dpChunk(arr,index,count){return arr.slice(Math.floor(index*arr.length/count),Math.floor((index+1)*arr.length/count))}
+function dpBalanced(arr,count){
+ const n=arr.length,w=arr.map(t=>t.questionIds.length+6),prefix=[0];for(const x of w)prefix.push(prefix.at(-1)+x);
+ const target=prefix[n]/count,dp=Array.from({length:count+1},()=>Array(n+1).fill(Infinity)),prev=Array.from({length:count+1},()=>Array(n+1).fill(-1));dp[0][0]=0;
+ for(let k=1;k<=count;k++)for(let i=k;i<=n;i++)for(let j=k-1;j<i;j++){const cost=dp[k-1][j]+(prefix[i]-prefix[j]-target)**2;if(cost<dp[k][i]){dp[k][i]=cost;prev[k][i]=j}}
+ const groups=[];let end=n;for(let k=count;k>0;k--){const start=prev[k][end];groups.unshift(arr.slice(start,end));end=start}return groups
+}
+const dpBalancedTopics=dpTopics.map(t=>dpBalanced(t,dpRange(1,30).length));
 function dpPlan(day){
  if(day<1||day>100||day%7===0)return [];
  const tasks=[];
- if(day<=30){const days=dpRange(1,30),i=days.indexOf(day);for(let j=0;j<2;j++){const topics=dpChunk(dpTopics[j],i,days.length);tasks.push({kind:'concept',subject:dpSubjects[j],topics,ids:topics.flatMap(t=>t.questionIds)})}}
+ if(day<=30){const days=dpRange(1,30),i=days.indexOf(day);for(let j=0;j<2;j++){const topics=dpBalancedTopics[j][i];tasks.push({kind:'concept',subject:dpSubjects[j],topics,ids:topics.flatMap(t=>t.questionIds)})}}
  else if(day<=70){const start=day<=50?31:51,days=dpRange(start,start+19),i=days.indexOf(day);for(let j=0;j<2;j++)tasks.push({kind:'questions',subject:dpSubjects[j],ids:dpChunk(dpQuestions[j],i,days.length).map(q=>q.id)})}
  else if(day<=80){for(let j=0;j<2;j++){const pool=dpQuestions[j].filter(q=>state.wrong.includes(q.id));const ordered=pool.length?pool:dpQuestions[j];const i=dpRange(71,80).indexOf(day);const n=Math.min(30,ordered.length);tasks.push({kind:'questions',subject:dpSubjects[j],ids:Array.from({length:n},(_,k)=>ordered[(i*n+k)%ordered.length].id)})}}
  else {for(let j=0;j<2;j++){const sets=DB.sets.filter(x=>x.subject===dpSubjects[j]&&x.questions.length===20&&x.questions.every(q=>q.answer!=null));const i=dpRange(81,100).indexOf(day);const q=sets.length?sets[i%sets.length].questions:dpQuestions[j].slice(0,20);tasks.push({kind:'questions',subject:dpSubjects[j],ids:q.map(x=>x.id)})}}
@@ -653,6 +660,9 @@ function dpRender(){
  const tasks=dpPlan(day);const keys=tasks.map((_,i)=>dpState.start+':'+day+':'+i);
  tasks.forEach((task,i)=>{const div=csNode('div',undefined,'ref');const label=csNode('label');const c=csNode('input');c.type='checkbox';c.checked=!!dpState.done[keys[i]];c.onchange=()=>{dpState.done[keys[i]]=c.checked;if(!dpSave())alert('저장 실패');dpRender()};label.append(c,document.createTextNode(' '+task.subject+' · '+(task.kind==='concept'?task.topics.length+'개 개념 + ':'')+task.ids.length+'문항'));div.append(label);if(task.kind==='concept'){for(const t of task.topics)div.append(csButton(t.title,()=>csOpen(t.id)))}div.append(csButton(task.kind==='concept'?'연결 기출 풀기':'오늘 기출 풀기',()=>dpStart(task),'btn primary'));root.append(div)});
  if(tasks.length){root.append(csNode('p','완료 '+keys.filter(k=>dpState.done[k]).length+' / '+tasks.length+' · 완료 표시는 직접 체크','muted small'));const first=tasks.find((_,i)=>!dpState.done[keys[i]]);if(first)root.append(csButton('오늘의 학습 시작',()=>first.kind==='concept'&&first.topics.length?csOpen(first.topics.find(t=>!csDone[t.id])?.id||first.topics[0].id):dpStart(first),'btn primary'))}else root.append(csNode('p','국어·영어 및 휴식에 집중하세요.'));
+ const backlog=[];for(let d=1;d<day;d++)dpPlan(d).forEach((task,i)=>{const key=dpState.start+':'+d+':'+i;if(!dpState.done[key])backlog.push({d,task,key})});
+ if(backlog.length){const details=csNode('details');details.append(csNode('summary','이월 학습 '+backlog.length+'건 · 하루 최대 1건 권장'));const item=backlog[0];details.append(csNode('p','DAY '+item.d+' · '+item.task.subject+' · '+item.task.ids.length+'문항'));if(item.task.kind==='concept')for(const t of item.task.topics)details.append(csButton(t.title,()=>csOpen(t.id)));details.append(csButton('이월 기출 시작',()=>dpStart(item.task)),csButton('이월 학습 완료',()=>{dpState.done[item.key]=true;if(!dpSave())alert('저장 실패');dpRender()}));root.append(details)}
+ if(tasks.length){const extra=csNode('details');extra.append(csNode('summary','추가 복습 · 계산 5문제 / 인출 5개'));const calcTopic=conceptStudyData.find(t=>csCalcSpecs[t.id]);if(calcTopic)extra.append(csButton('계산 훈련 열기',()=>{csOpen(calcTopic.id);csEl('csBody').querySelector('[data-view="calc"]').click()}));const due=conceptStudyData.filter(t=>t.status!=='pending'&&t.recall.some((_,i)=>csRecallDue(t,i))).sort((a,b)=>csTopicStats(b).priority-csTopicStats(a).priority)[0];if(due)extra.append(csButton('인출 복습 열기',()=>{csOpen(due.id);csEl('csBody').querySelector('[data-view="recall"]').click()}));extra.append(csNode('p','각 5문제 목표이며 완료 수는 아직 자동 집계하지 않습니다.','muted small'));root.append(extra)}
  root.append(settings)
 }
 document.querySelector('[data-page="home"]').addEventListener('click',dpRender);
