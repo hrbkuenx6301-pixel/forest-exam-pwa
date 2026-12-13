@@ -37,11 +37,14 @@ with sync_playwright() as p:
     page.select_option("#csChapter","8")
     assert page.locator("#csList button").count()==9
     page.locator("#csList button").filter(has_text="식재밀도와 계산").click()
-    page.locator('[data-view="calc"]').click()
-    page.locator("#csBody summary").filter(has_text="보조 계산기 (검산용)").click()
-    page.locator("#csBody details summary").filter(has_text="정방형 식재 본수").click()
-    page.locator("#csBody summary").filter(has_text="정방형 식재 본수").locator("..").locator("button[type=submit]").click()
-    assert "2,500" in page.locator("#csBody summary").filter(has_text="정방형 식재 본수").locator("..").inner_text()
+    assert page.locator('[data-view="calc"]').count()==0
+    page.locator('[data-page="formulas"]').click()
+    assert page.locator("#formulaList .formula-card").count()==28
+    page.select_option("#formulaSubject","조림학")
+    assert page.locator("#formulaList .formula-card").count()==3
+    page.locator("#formulaSearch").fill("정방형")
+    assert page.locator("#formulaList .formula-card").count()==1
+    page.evaluate("csOpen('aff-08-03')")
     page.locator('[data-view="recall"]').click()
     page.get_by_role("button",name="정답 보기",exact=True).click()
     page.get_by_role("button",name="모름 · 오늘 다시",exact=True).click()
@@ -60,6 +63,9 @@ with sync_playwright() as p:
     assert page.evaluate("(id)=>state.wrong.includes(id)",q["id"])
     page.locator("#scoreSet").click()
     assert "자동채점" in page.locator("#setResult").inner_text()
+    assert page.locator("#setResult .score-wrong").count()>=1
+    page.locator("#setResult .score-wrong").first.click()
+    assert page.evaluate("state.wrong.includes(rvSet.questions[rvIdx].id)")
     assert not errors,errors
     print("PASS: 28 calculator defaults, navigation, recall persistence, wrong answer and scoring")
 
@@ -71,4 +77,13 @@ with sync_playwright() as p:
     assert page.evaluate("dpCounts().recall") >= 1
     page.reload()
     assert page.evaluate("dpCounts().calc") == 1
+    page.evaluate("dpState.start=dpDate();dpState.done={};dpSave();dpRender()")
+    page.locator('[data-page="home"]').click()
+    assert "계산" not in page.locator("#dailyPlan").inner_text()
+    assert "인출" not in page.locator("#dailyPlan").inner_text()
+    assert page.locator("#dailyPlan progress").get_attribute("max")=="2"
+    page.locator("#dailyPlan input[type=checkbox]").first.check()
+    page.locator("#dailyPlan input[type=checkbox]").nth(1).check()
+    assert page.locator("#dailyPlan progress").get_attribute("value")=="2"
+    assert not errors,errors
     browser.close()
