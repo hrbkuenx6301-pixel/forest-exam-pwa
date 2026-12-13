@@ -655,12 +655,22 @@ function dpBalanced(arr,count){
  for(let k=1;k<=count;k++)for(let i=k;i<=n;i++)for(let j=k-1;j<i;j++){const cost=dp[k-1][j]+(prefix[i]-prefix[j]-target)**2;if(cost<dp[k][i]){dp[k][i]=cost;prev[k][i]=j}}
  const groups=[];let end=n;for(let k=count;k>0;k--){const start=prev[k][end];groups.unshift(arr.slice(start,end));end=start}return groups
 }
-const dpBalancedTopics=dpTopics.map(t=>dpBalanced(t,dpRange(1,30).length));
+const dpLegacyTopics=dpTopics.map(t=>dpBalanced(t,dpRange(1,30).length));
+const dpBalancedTopics=dpLegacyTopics.map((groups,j)=>groups.slice(0,5).concat(dpBalanced(groups.slice(5).flat(),dpRange(6,25).length)));
+function dpTaskKey(day,i,start=dpState.start){return start+':'+(day<=5||day>=51?'': 'v2:')+day+':'+i}
+function dpLegacyCompletedTopics(start=dpState.start,done=dpState.done){
+ const ids=new Set();dpRange(1,30).forEach((day,k)=>{for(let j=0;j<2;j++)if(done[start+':'+day+':'+j])for(const t of dpLegacyTopics[j][k])ids.add(t.id)});return ids
+}
+function dpTaskDone(day,i,task){
+ if(Object.prototype.hasOwnProperty.call(dpState.done,dpTaskKey(day,i)))return !!dpState.done[dpTaskKey(day,i)];
+ if(day>5&&day<=25&&task.kind==='concept'){const old=dpLegacyCompletedTopics();return task.topics.length>0&&task.topics.every(t=>old.has(t.id))}
+ return false
+}
 function dpPlan(day){
  if(day<1||day>100||day%7===0)return [];
  const tasks=[];
- if(day<=30){const days=dpRange(1,30),i=days.indexOf(day);for(let j=0;j<2;j++){const topics=dpBalancedTopics[j][i];tasks.push({kind:'concept',subject:dpSubjects[j],topics,ids:topics.flatMap(t=>t.questionIds)})}}
- else if(day<=70){const start=day<=50?31:51,days=dpRange(start,start+19),i=days.indexOf(day);for(let j=0;j<2;j++)tasks.push({kind:'questions',subject:dpSubjects[j],ids:dpChunk(dpQuestions[j],i,days.length).map(q=>q.id)})}
+ if(day<=25){const days=dpRange(1,25),i=days.indexOf(day);for(let j=0;j<2;j++){const topics=dpBalancedTopics[j][i];tasks.push({kind:'concept',subject:dpSubjects[j],topics,ids:topics.flatMap(t=>t.questionIds)})}}
+ else if(day<=70){const start=day<=50?26:51,days=dpRange(start,day<=50?50:70),i=days.indexOf(day);for(let j=0;j<2;j++)tasks.push({kind:'questions',subject:dpSubjects[j],ids:dpChunk(dpQuestions[j],i,days.length).map(q=>q.id)})}
  else if(day<=80){for(let j=0;j<2;j++){const pool=dpQuestions[j].filter(q=>state.wrong.includes(q.id));const ordered=pool.length?pool:dpQuestions[j];const i=dpRange(71,80).indexOf(day);const n=Math.min(30,ordered.length);tasks.push({kind:'questions',subject:dpSubjects[j],ids:Array.from({length:n},(_,k)=>ordered[(i*n+k)%ordered.length].id)})}}
  else {for(let j=0;j<2;j++){const sets=DB.sets.filter(x=>x.subject===dpSubjects[j]&&x.questions.length===20&&x.questions.every(q=>q.answer!=null));const i=dpRange(81,100).indexOf(day);const q=sets.length?sets[i%sets.length].questions:dpQuestions[j].slice(0,20);tasks.push({kind:'questions',subject:dpSubjects[j],ids:q.map(x=>x.id)})}}
  return tasks
@@ -668,15 +678,15 @@ function dpPlan(day){
 function dpStart(task){const items=task.ids.map(id=>csQuestionMap.get(id)).filter(Boolean);if(!items.length)return;csReviewTopic=null;rvSet={year:'오늘 학습',exam:'일일 계획',subject:task.subject,booklet:'지정 기출',questions:items};rvIdx=0;checked=new Set();csEl('setResult').replaceChildren();page('review');renderReview();window.scrollTo(0,0)}
 function dpRender(){
  const root=csEl('dailyPlan');root.replaceChildren();const today=dpDate();
- root.append(csNode('h2','오늘의 학습'));
+ root.append(csNode('h2','오늘의 학습'),csNode('p','25일 개념학습 · 45일 기출 회독 · 10일 취약 기출 · 20일 실전 대비','muted small'));
  const settings=csNode('details');settings.append(csNode('summary','학습 시작일 설정'));const input=csNode('input');input.type='date';input.value=dpState.start||today;input.setAttribute('aria-label','100일 학습 시작일');settings.append(input,csButton('시작일 저장',()=>{if(!input.value)return;if(dpState.start&&dpState.start!==input.value&&!confirm('시작일을 변경하시겠습니까? 기존 날짜별 완료 기록은 유지됩니다.'))return;dpState.start=input.value;if(!dpSave())alert('저장 실패');dpRender()}));
  if(!dpState.start){root.append(csNode('p','100일 학습 시작일을 설정하면 매일 지정된 학습량을 표시합니다.'),settings);settings.open=true;return}
  const day=dpDays(dpState.start,today)+1;if(!Number.isFinite(day)||day<1||day>100){root.append(csNode('p',day<1?'학습 시작 전입니다.':'100일 계획이 종료되었습니다.'),settings);return}
- root.append(csNode('h3','DAY '+String(day).padStart(2,'0')+' · D-'+(101-day)),csNode('p',today+' · '+(day%7===0?'전공 휴식일':day<=30?'개념 집중 학습':day<=70?'기출 회독':day<=80?'취약 기출':'실전 대비'),'muted small'));
- const tasks=dpPlan(day);const keys=tasks.map((_,i)=>dpState.start+':'+day+':'+i);const first=tasks.find((_,i)=>!dpState.done[keys[i]]);const completed=keys.filter(k=>dpState.done[k]).length;if(tasks.length){const meter=csNode('progress');meter.max=tasks.length;meter.value=completed;meter.setAttribute('aria-label','오늘 학습 진행률');meter.style.width='100%';root.append(meter,csNode('p','전공 '+completed+'/'+tasks.length,'muted small'));if(first)root.append(csButton('오늘의 학습 시작',()=>{const next=first.topics?.find(t=>!csDone[t.id]&&t.status!=='pending');if(next)csOpen(next.id);else dpStart(first)},'btn primary'));else root.append(csNode('p','오늘의 전공 학습을 완료했습니다.'))}
- tasks.forEach((task,i)=>{const div=csNode('div',undefined,'ref');const label=csNode('label');const c=csNode('input');c.type='checkbox';c.checked=!!dpState.done[keys[i]];c.onchange=()=>{dpState.done[keys[i]]=c.checked;if(!dpSave())alert('저장 실패');dpRender()};label.append(c,document.createTextNode(' '+task.subject+' · '+(task.kind==='concept'?task.topics.length+'개 개념 + ':'')+task.ids.length+'문항'));div.append(label);const detail=csNode('details');detail.append(csNode('summary','세부 학습 범위'));if(task.kind==='concept'){for(const t of task.topics)detail.append(csButton((csDone[t.id]?'✓ ':'')+t.title,()=>csOpen(t.id)))}detail.append(csButton(task.kind==='concept'?'연결 기출 풀기':'오늘 기출 풀기',()=>dpStart(task),'btn primary'));div.append(detail);root.append(div)});
+ root.append(csNode('h3','DAY '+String(day).padStart(2,'0')+' · D-'+(101-day)),csNode('p',today+' · '+(day%7===0?'전공 휴식일':day<=25?'개념 집중 학습':day<=70?'기출 회독':day<=80?'취약 기출':'실전 대비'),'muted small'));
+ const tasks=dpPlan(day);const keys=tasks.map((_,i)=>dpTaskKey(day,i));const first=tasks.find((task,i)=>!dpTaskDone(day,i,task));const completed=tasks.filter((task,i)=>dpTaskDone(day,i,task)).length;if(tasks.length){const meter=csNode('progress');meter.max=tasks.length;meter.value=completed;meter.setAttribute('aria-label','오늘 학습 진행률');meter.style.width='100%';root.append(meter,csNode('p','전공 '+completed+'/'+tasks.length,'muted small'));if(first)root.append(csButton('오늘의 학습 시작',()=>{const old=dpLegacyCompletedTopics();const next=first.topics?.find(t=>!csDone[t.id]&&!old.has(t.id)&&t.status!=='pending');if(next)csOpen(next.id);else dpStart(first)},'btn primary'));else root.append(csNode('p','오늘의 전공 학습을 완료했습니다.'))}
+ tasks.forEach((task,i)=>{const div=csNode('div',undefined,'ref');const label=csNode('label');const c=csNode('input');c.type='checkbox';c.checked=dpTaskDone(day,i,task);c.onchange=()=>{dpState.done[keys[i]]=c.checked;if(!dpSave())alert('저장 실패');dpRender()};label.append(c,document.createTextNode(' '+task.subject+' · '+(task.kind==='concept'?task.topics.length+'개 개념 + ':'')+task.ids.length+'문항'));div.append(label);const detail=csNode('details');detail.append(csNode('summary','세부 학습 범위'));if(task.kind==='concept'){for(const t of task.topics)detail.append(csButton((csDone[t.id]?'✓ ':'')+t.title,()=>csOpen(t.id)))}detail.append(csButton(task.kind==='concept'?'연결 기출 풀기':'오늘 기출 풀기',()=>dpStart(task),'btn primary'));div.append(detail);root.append(div)});
  if(tasks.length)root.append(csNode('p','과목별 학습을 마친 뒤 완료 체크하세요.','muted small'));else root.append(csNode('p','국어·영어 및 휴식에 집중하세요.'));
- const backlog=[];for(let d=1;d<day;d++)dpPlan(d).forEach((task,i)=>{const key=dpState.start+':'+d+':'+i;if(!dpState.done[key])backlog.push({d,task,key})});
+ const backlog=[];for(let d=1;d<day;d++)dpPlan(d).forEach((task,i)=>{const key=dpTaskKey(d,i);if(!dpTaskDone(d,i,task))backlog.push({d,task,key})});
  if(backlog.length){const details=csNode('details');details.append(csNode('summary','이월 학습 '+backlog.length+'건 · 하루 최대 1건 권장'));const item=backlog[0];details.append(csNode('p','DAY '+item.d+' · '+item.task.subject+' · '+item.task.ids.length+'문항'));if(item.task.kind==='concept')for(const t of item.task.topics)details.append(csButton(t.title,()=>csOpen(t.id)));details.append(csButton('이월 기출 시작',()=>dpStart(item.task)),csButton('이월 학습 완료',()=>{dpState.done[item.key]=true;if(!dpSave())alert('저장 실패');dpRender()}));root.append(details)}
 
  root.append(settings)
