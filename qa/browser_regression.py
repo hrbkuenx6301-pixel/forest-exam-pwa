@@ -69,9 +69,14 @@ with sync_playwright() as p:
     assert not errors,errors
     print("PASS: 28 calculator defaults, navigation, recall persistence, wrong answer and scoring")
 
-    assert page.evaluate("""()=>{const days=dpRange(1,30);const topics=days.flatMap(d=>dpPlan(d).flatMap(t=>t.topics.map(x=>x.id)));return topics.length===95&&new Set(topics).size===95}""")
-    assert page.evaluate("""()=>[31,51].every(start=>{const ids=dpRange(start,start+19).flatMap(d=>dpPlan(d).flatMap(t=>t.ids));return ids.length===781&&new Set(ids).size===781})""")
+    assert page.evaluate("""()=>{const days=dpRange(1,25);const topics=days.flatMap(d=>dpPlan(d).flatMap(t=>t.topics.map(x=>x.id)));return topics.length===95&&new Set(topics).size===95}""")
+    assert page.evaluate("""()=>[26,51].every(start=>{const ids=dpRange(start,start===26?50:70).flatMap(d=>dpPlan(d).flatMap(t=>t.ids));return ids.length===781&&new Set(ids).size===781})""")
     assert page.evaluate("dpActive.length") == 86
+    # Preserve legacy assignments and completion keys for first five days.
+    assert page.evaluate("""()=>dpSubjects.every((_,j)=>dpBalancedTopics[j].slice(0,5).every((g,k)=>JSON.stringify(g.map(t=>t.id))===JSON.stringify(dpLegacyTopics[j][k].map(t=>t.id))))""")
+    assert page.evaluate("""()=>{const ids=dpRange(1,25).flatMap(d=>dpPlan(d).flatMap(t=>t.ids));return ids.length===800&&new Set(ids).size===800}""")
+    assert page.evaluate("""()=>{const old=dpState;try{dpState={start:'2026-12-13',done:{'2026-12-13:1:0':true,'2026-12-13:6:0':true,'2026-12-13:26:1':true},activity:{}};const legacy=JSON.stringify(dpState.done);if(!dpTaskDone(1,0,dpPlan(1)[0]))return false;if(dpTaskDone(26,1,dpPlan(26)[1]))return false;const completed=dpLegacyCompletedTopics();if(dpTaskDone(6,0,dpPlan(6)[0])!==dpPlan(6)[0].topics.every(t=>completed.has(t.id)))return false;return JSON.stringify(dpState.done)===legacy&&dpTaskKey(6,0)!=='2026-12-13:6:0'}finally{dpState=old}}""")
+
     page.evaluate("dpLog('calc');dpLog('recall','test');dpLog('recall','test')")
     assert page.evaluate("dpCounts().calc") == 1
     assert page.evaluate("dpCounts().recall") >= 1
