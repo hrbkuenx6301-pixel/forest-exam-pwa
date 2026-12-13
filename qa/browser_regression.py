@@ -37,11 +37,14 @@ with sync_playwright() as p:
     page.select_option("#csChapter","8")
     assert page.locator("#csList button").count()==9
     page.locator("#csList button").filter(has_text="식재밀도와 계산").click()
-    page.locator('[data-view="calc"]').click()
-    page.locator("#csBody summary").filter(has_text="보조 계산기 (검산용)").click()
-    page.locator("#csBody details summary").filter(has_text="정방형 식재 본수").click()
-    page.locator("#csBody summary").filter(has_text="정방형 식재 본수").locator("..").locator("button[type=submit]").click()
-    assert "2,500" in page.locator("#csBody summary").filter(has_text="정방형 식재 본수").locator("..").inner_text()
+    assert page.locator('[data-view="calc"]').count()==0
+    page.locator('[data-page="formulas"]').click()
+    assert page.locator("#formulaList .formula-card").count()==28
+    page.select_option("#formulaSubject","조림학")
+    assert page.locator("#formulaList .formula-card").count()==3
+    page.locator("#formulaSearch").fill("정방형")
+    assert page.locator("#formulaList .formula-card").count()==1
+    page.evaluate("csOpen('aff-08-03')")
     page.locator('[data-view="recall"]').click()
     page.get_by_role("button",name="정답 보기",exact=True).click()
     page.get_by_role("button",name="모름 · 오늘 다시",exact=True).click()
@@ -60,15 +63,32 @@ with sync_playwright() as p:
     assert page.evaluate("(id)=>state.wrong.includes(id)",q["id"])
     page.locator("#scoreSet").click()
     assert "자동채점" in page.locator("#setResult").inner_text()
+    assert page.locator("#setResult .score-wrong").count()>=1
+    page.locator("#setResult .score-wrong").first.click()
+    assert page.evaluate("state.wrong.includes(rvSet.questions[rvIdx].id)")
     assert not errors,errors
     print("PASS: 28 calculator defaults, navigation, recall persistence, wrong answer and scoring")
 
-    assert page.evaluate("""()=>{const days=dpRange(1,30);const topics=days.flatMap(d=>dpPlan(d).flatMap(t=>t.topics.map(x=>x.id)));return topics.length===95&&new Set(topics).size===95}""")
-    assert page.evaluate("""()=>[31,51].every(start=>{const ids=dpRange(start,start+19).flatMap(d=>dpPlan(d).flatMap(t=>t.ids));return ids.length===781&&new Set(ids).size===781})""")
+    assert page.evaluate("""()=>{const days=dpRange(1,25);const topics=days.flatMap(d=>dpPlan(d).flatMap(t=>t.topics.map(x=>x.id)));return topics.length===95&&new Set(topics).size===95}""")
+    assert page.evaluate("""()=>[26,51].every(start=>{const ids=dpRange(start,start===26?50:70).flatMap(d=>dpPlan(d).flatMap(t=>t.ids));return ids.length===781&&new Set(ids).size===781})""")
     assert page.evaluate("dpActive.length") == 86
+    # Preserve legacy assignments and completion keys for first five days.
+    assert page.evaluate("""()=>dpSubjects.every((_,j)=>dpBalancedTopics[j].slice(0,5).every((g,k)=>JSON.stringify(g.map(t=>t.id))===JSON.stringify(dpLegacyTopics[j][k].map(t=>t.id))))""")
+    assert page.evaluate("""()=>{const ids=dpRange(1,25).flatMap(d=>dpPlan(d).flatMap(t=>t.ids));return ids.length===800&&new Set(ids).size===800}""")
+    assert page.evaluate("""()=>{const old=dpState;try{dpState={start:'2026-12-13',done:{'2026-12-13:1:0':true,'2026-12-13:6:0':true,'2026-12-13:26:1':true},activity:{}};const legacy=JSON.stringify(dpState.done);if(!dpTaskDone(1,0,dpPlan(1)[0]))return false;if(dpTaskDone(26,1,dpPlan(26)[1]))return false;const completed=dpLegacyCompletedTopics();if(dpTaskDone(6,0,dpPlan(6)[0])!==dpPlan(6)[0].topics.every(t=>completed.has(t.id)))return false;return JSON.stringify(dpState.done)===legacy&&dpTaskKey(6,0)!=='2026-12-13:6:0'}finally{dpState=old}}""")
+
     page.evaluate("dpLog('calc');dpLog('recall','test');dpLog('recall','test')")
     assert page.evaluate("dpCounts().calc") == 1
     assert page.evaluate("dpCounts().recall") >= 1
     page.reload()
     assert page.evaluate("dpCounts().calc") == 1
+    page.evaluate("dpState.start=dpDate();dpState.done={};dpSave();dpRender()")
+    page.locator('[data-page="home"]').click()
+    assert "계산" not in page.locator("#dailyPlan").inner_text()
+    assert "인출" not in page.locator("#dailyPlan").inner_text()
+    assert page.locator("#dailyPlan progress").get_attribute("max")=="2"
+    page.locator("#dailyPlan input[type=checkbox]").first.check()
+    page.locator("#dailyPlan input[type=checkbox]").nth(1).check()
+    assert page.locator("#dailyPlan progress").get_attribute("value")=="2"
+    assert not errors,errors
     browser.close()
