@@ -91,4 +91,11 @@ with sync_playwright() as p:
     page.locator("#dailyPlan input[type=checkbox]").nth(1).check()
     assert page.locator("#dailyPlan progress").get_attribute("value")=="2"
     assert not errors,errors
+
+    # Missing calendar days never skip incomplete study assignments.
+    assert page.evaluate("""()=>{const old=dpState;try{dpState={start:'2026-12-01',done:{},activity:{}};if(dpCurrentDay('2026-12-16')!==1)return false;dpState.done[dpTaskKey(1,0)]=true;if(dpCurrentDay('2026-12-20')!==1)return false;dpState.done[dpTaskKey(1,1)]=true;if(dpCurrentDay('2026-12-20')!==2)return false;dpState.completedOn='2026-12-20';dpState.completedDay=1;dpState.completedStart=dpState.start;return dpCurrentDay('2026-12-20')===1&&dpCurrentDay('2026-12-21')===2}finally{dpState=old}}""")
+    assert "이월 학습" not in page.locator("#dailyPlan").inner_text()
+    page.reload()
+    assert page.locator("#dailyPlan progress").get_attribute("value")=="2"
+    assert not errors,errors
     browser.close()
