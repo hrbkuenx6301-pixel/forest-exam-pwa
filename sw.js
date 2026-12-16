@@ -1,4 +1,4 @@
-const CACHE_NAME = 'forest-exam-v1.13.0';
+const CACHE_NAME = 'forest-exam-v1.14.0';
 const IMAGE_CACHE = 'forest-exam-images-v1';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
