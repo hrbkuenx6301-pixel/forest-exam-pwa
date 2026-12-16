@@ -1,7 +1,7 @@
 name: Concept study browser regression
 on:
   push:
-    branches: [concept-study-preview, calculation-training, study-simplification]
+    branches: [concept-study-preview, calculation-training, study-simplification, sequential-daily-plan]
   workflow_dispatch:
 permissions:
   contents: read
