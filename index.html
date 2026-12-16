@@ -46,7 +46,7 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}button,select,input{f
 #study #csPriority .btn{margin:3px}
 @media(max-width:540px){#study #csList{grid-template-columns:1fr;max-height:240px}#study .cs-scope{grid-template-columns:auto minmax(0,1fr)}#study #csBody table{font-size:14px}}
  #study .cs-study-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;border-bottom:1px solid var(--line);padding-bottom:10px}#study .cs-study-tabs .btn{flex:1 1 auto;min-height:44px}#study [hidden]{display:none!important}
-</style><style>.score-group{margin:12px 0}.qnav button.score-wrong{background:#fce9e7;color:#942e29;border:1px solid #b64d46}.qnav button.score-correct{background:#e9f4ed;color:#246b49;border:1px solid #246b49}.qnav button.score-unanswered{background:#fff3dd;color:#895811;border:1px solid #d5aa6c}.qnav button.score-pending{background:#eee;color:#555}.qnav button.current{outline:2px solid #303b33;outline-offset:2px}.formula-group{margin-top:18px}.formula-card{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}.formula-expression{font-weight:650;line-height:1.7;overflow-wrap:anywhere}</style></head><body>
+</style><style>.score-group{margin:12px 0}.qnav button.score-wrong{background:#fce9e7;color:#942e29;border:1px solid #b64d46}.qnav button.score-correct{background:#e9f4ed;color:#246b49;border:1px solid #246b49}.qnav button.score-unanswered{background:#fff3dd;color:#895811;border:1px solid #d5aa6c}.qnav button.score-pending{background:#eee;color:#555}.qnav button.current{outline:2px solid #303b33;outline-offset:2px}.formula-group{margin-top:18px}.formula-card{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}.formula-expression{font-weight:650;line-height:1.7;overflow-wrap:anywhere}</style><style>.dp-progress.dp-finished,.dp-topic.dp-finished{background:#e4f3e9;color:#205c3c;border-color:#83b89a}.dp-progress.dp-partial,.dp-topic.dp-partial{background:#fff2d9;color:#79520c;border-color:#d8b96e}.dp-topic{display:block;width:100%;text-align:left;margin:5px 0;white-space:normal}.dp-progress.dp-untouched,.dp-topic.dp-untouched{border-color:var(--line)}.dp-progress>p{margin:5px 0}</style></head><body>
 <div id="pwaUpdateBar" role="status" aria-live="polite"><span><b>새 버전이 있어요.</b> 학습기록은 유지됩니다.</span><button id="pwaUpdateBtn" type="button">업데이트</button></div>
 <div class="app">
 <header><div><h1>2027 산림자원 기출회독</h1><div class="muted small">국가직·지방직 원문 텍스트 문제은행</div></div><div class="row"><span id="jsStatus" class="badge">초기화 중</span><button id="pwaInstallBtn" type="button">홈화면에 설치</button><span id="pwaOfflineBadge">오프라인</span><span class="badge">v1.13.0 학습 간소화</span></div></header>
@@ -301,6 +301,7 @@ function renderReview(){
   document.querySelectorAll('#rvOptions .option').forEach(b=>b.onclick=()=>{
     if(checked.has(q.id)) return;
     state.answers[q.id] = Number(b.dataset.a);
+    dpMarkAnswered(q.id);
     if(state.settings && state.settings.autoGrade && q.answer!=null){
       checked.add(q.id);
       if (state.answers[q.id] === q.answer) recordCorrectJudgmentAttempt(q);
@@ -637,7 +638,7 @@ csEl('csSearch').oninput=()=>{csEl('csPicker').open=true;csRender()};csEl('csFil
 document.querySelector('[data-page="study"]').addEventListener('click',csRender);
 
 const dpKey='forest_daily_plan_v1';
-let dpState={start:'',done:{},activity:{}};try{const v=JSON.parse(localStorage.getItem(dpKey)||'null');if(v&&typeof v==='object')dpState={start:typeof v.start==='string'?v.start:'',done:v.done&&typeof v.done==='object'?v.done:{},activity:v.activity&&typeof v.activity==='object'?v.activity:{},completedOn:v.completedOn,completedDay:v.completedDay,completedStart:v.completedStart}}catch(e){}
+let dpState={start:'',done:{},activity:{}};try{const v=JSON.parse(localStorage.getItem(dpKey)||'null');if(v&&typeof v==='object')dpState={start:typeof v.start==='string'?v.start:'',done:v.done&&typeof v.done==='object'?v.done:{},activity:v.activity&&typeof v.activity==='object'?v.activity:{},completedOn:v.completedOn,completedDay:v.completedDay,completedStart:v.completedStart,answersByDay:v.answersByDay&&typeof v.answersByDay==='object'?v.answersByDay:{}}}catch(e){}
 const dpDate=(date=new Date())=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')};
 const dpDays=(a,b)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000);
 function dpSave(){try{localStorage.setItem(dpKey,JSON.stringify(dpState));return true}catch(e){return false}}
@@ -684,6 +685,19 @@ function dpCurrentDay(today=dpDate()){
  if(hold&&dpActive.includes(hold)&&(!pending||hold<pending))return hold;
  return pending||101;
 }
+function dpMarkAnswered(id){
+ if(!dpState.start)return;
+ const day=dpCurrentDay();if(day<1||day>100)return;
+ if(!dpPlan(day).some(t=>t.ids.includes(id)))return;
+ const key=dpState.start+':'+day;
+ const log=dpState.answersByDay||(dpState.answersByDay={});
+ const ids=log[key]||(log[key]={});ids[id]=true;dpSave();
+}
+function dpProgress(ids,day,done=false){
+ const unique=[...new Set(ids)], log=dpState.answersByDay?.[dpState.start+':'+day]||{};
+ const count=done?unique.length:unique.filter(id=>log[id]).length;
+ return {count,total:unique.length,status:unique.length&&count===unique.length?'finished':count?'partial':'untouched'};
+}
 function dpStart(task){const items=task.ids.map(id=>csQuestionMap.get(id)).filter(Boolean);if(!items.length)return;csReviewTopic=null;rvSet={year:'오늘 학습',exam:'일일 계획',subject:task.subject,booklet:'지정 기출',questions:items};rvIdx=0;checked=new Set();csEl('setResult').replaceChildren();page('review');renderReview();window.scrollTo(0,0)}
 function dpRender(){
  const root=csEl('dailyPlan');root.replaceChildren();const today=dpDate();
@@ -693,7 +707,7 @@ function dpRender(){
  const day=dpCurrentDay(today);if(day<1||day>100){root.append(csNode('p',day<1?'학습 시작 전입니다.':'100일 계획이 종료되었습니다.'),settings);return}
  root.append(csNode('h3','DAY '+String(day).padStart(2,'0')+' / 100'),csNode('p',today+' · '+(day%7===0?'전공 휴식일':day<=25?'개념 집중 학습':day<=70?'기출 회독':day<=80?'취약 기출':'실전 대비'),'muted small'));
  const tasks=dpPlan(day);const keys=tasks.map((_,i)=>dpTaskKey(day,i));const first=tasks.find((task,i)=>!dpTaskDone(day,i,task));const completed=tasks.filter((task,i)=>dpTaskDone(day,i,task)).length;if(tasks.length){const meter=csNode('progress');meter.max=tasks.length;meter.value=completed;meter.setAttribute('aria-label','오늘 학습 진행률');meter.style.width='100%';root.append(meter,csNode('p','전공 '+completed+'/'+tasks.length,'muted small'));if(first)root.append(csButton('오늘의 학습 시작',()=>{const old=dpLegacyCompletedTopics();const next=first.topics?.find(t=>!csDone[t.id]&&!old.has(t.id)&&t.status!=='pending');if(next)csOpen(next.id);else dpStart(first)},'btn primary'));else root.append(csNode('p','오늘의 전공 학습을 완료했습니다. 다음 학습일에 새 DAY가 열립니다.'))}
- tasks.forEach((task,i)=>{const div=csNode('div',undefined,'ref');const label=csNode('label');const c=csNode('input');c.type='checkbox';c.checked=dpTaskDone(day,i,task);c.onchange=()=>{dpState.done[keys[i]]=c.checked;if(tasks.every((task,j)=>dpTaskDone(day,j,task))){dpState.completedOn=today;dpState.completedDay=day;dpState.completedStart=dpState.start}else if(dpState.completedDay===day&&dpState.completedStart===dpState.start){delete dpState.completedOn;delete dpState.completedDay;delete dpState.completedStart}if(!dpSave())alert('저장 실패');dpRender()};label.append(c,document.createTextNode(' '+task.subject+' · '+(task.kind==='concept'?task.topics.length+'개 개념 + ':'')+task.ids.length+'문항'));div.append(label);const detail=csNode('details');detail.append(csNode('summary','세부 학습 범위'));if(task.kind==='concept'){for(const t of task.topics)detail.append(csButton((csDone[t.id]?'✓ ':'')+t.title,()=>csOpen(t.id)))}detail.append(csButton(task.kind==='concept'?'연결 기출 풀기':'오늘 기출 풀기',()=>dpStart(task),'btn primary'));div.append(detail);root.append(div)});
+ tasks.forEach((task,i)=>{const progress=dpProgress(task.ids,day,dpTaskDone(day,i,task));const div=csNode('div',undefined,'ref dp-progress dp-'+progress.status);const label=csNode('label');const c=csNode('input');c.type='checkbox';c.checked=dpTaskDone(day,i,task);c.onchange=()=>{dpState.done[keys[i]]=c.checked;if(tasks.every((task,j)=>dpTaskDone(day,j,task))){dpState.completedOn=today;dpState.completedDay=day;dpState.completedStart=dpState.start}else if(dpState.completedDay===day&&dpState.completedStart===dpState.start){delete dpState.completedOn;delete dpState.completedDay;delete dpState.completedStart}if(!dpSave())alert('저장 실패');dpRender()};label.append(c,document.createTextNode(' '+task.subject+' · '+(task.kind==='concept'?task.topics.length+'개 개념 + ':'')+task.ids.length+'문항'));div.append(label,csNode('p',progress.count+'/'+progress.total+'문항 풀이 · '+(c.checked?'완료 체크됨':progress.status==='finished'?'풀이 완료':progress.status==='partial'?'풀이 중':'미시작'),'muted small'));const detail=csNode('details');detail.open=true;detail.append(csNode('summary','세부 학습 범위'));if(task.kind==='concept'){for(const t of task.topics){const p=dpProgress(t.questionIds,day,c.checked);detail.append(csButton(t.title+' · '+p.count+'/'+p.total+'문항'+(p.status==='finished'?' ✓':''),()=>csOpen(t.id),'dp-topic dp-'+p.status))}}detail.append(csButton(task.kind==='concept'?'연결 기출 풀기':'오늘 기출 풀기',()=>dpStart(task),'btn primary'));div.append(detail);root.append(div)});
  if(tasks.length)root.append(csNode('p','과목별 학습을 마친 뒤 완료 체크하세요.','muted small'));else root.append(csNode('p','국어·영어 및 휴식에 집중하세요.'));
 
  root.append(settings)

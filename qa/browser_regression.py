@@ -98,4 +98,16 @@ with sync_playwright() as p:
     page.reload()
     assert page.locator("#dailyPlan progress").get_attribute("value")=="2"
     assert not errors,errors
+
+    # Daily colors count only answers submitted for this assignment, not historic answers.
+    page.evaluate("dpState.done={};dpState.answersByDay={};delete dpState.completedOn;delete dpState.completedDay;delete dpState.completedStart;dpSave();dpRender()")
+    assert page.locator("#dailyPlan .dp-topic.dp-untouched").count()>0
+    assert page.evaluate("""()=>{const t=dpPlan(1)[0].topics.find(t=>t.questionIds.length>1);dpMarkAnswered(t.questionIds[0]);dpMarkAnswered(t.questionIds[0]);return dpProgress(t.questionIds,1).count===1&&dpProgress(t.questionIds,1).status==='partial'}""")
+    page.evaluate("dpRender()")
+    assert page.locator("#dailyPlan .dp-topic.dp-partial").count()==1
+    page.evaluate("dpPlan(1)[0].topics[0].questionIds.forEach(dpMarkAnswered);dpRender()")
+    assert page.locator("#dailyPlan .dp-topic.dp-finished").count()>=1
+    page.reload()
+    assert page.locator("#dailyPlan .dp-topic.dp-finished").count()>=1
+    assert not errors,errors
     browser.close()
