@@ -53,9 +53,9 @@
 <section id="home"><div class="card"><div class="stats"><div class="metric"><small>전체 회독 진도</small><strong id="done">0 / 3,263</strong><small id="total">전체 수록 3,319개</small></div><div class="metric"><small>누적 정답률</small><strong id="rate">—</strong></div></div><div class="progress"><i id="bar"></i></div><small id="progressText"></small></div>
 <div class="card daily-card"><div class="row"><h2>오늘의 학습</h2><span id="todayDate" class="daily-date"></span></div><small id="planDeadline" class="plan-note"></small>
 <div class="daily-task"><div><small>복습</small><strong id="reviewCount">0개</strong><p id="reviewProgress">예정일에 도달한 선지</p></div><button id="reviewStart" class="review-button" disabled>복습 세션</button></div>
-<div class="daily-task"><div><small>신규 학습</small><strong id="dailyCount">0개</strong><p id="dailyBreakdown"></p></div><button id="dailyStart" class="primary" disabled>오늘 학습</button></div>
+<div class="daily-task"><div><small>신규 학습</small><strong id="dailyCount">0개</strong><p id="dailyBreakdown"></p><small>조림학 빈출 우선 · 임업경영학 빈출 및 연계 개념</small></div><button id="dailyStart" class="primary" disabled>오늘 학습</button></div>
 <small id="dailyStatus" class="plan-note" role="status"></small><details><summary>향후 7일 학습 계획</summary><table class="forecast"><thead><tr><th>날짜</th><th>조림학 신규</th><th>임업경영학 신규</th><th>예정 복습</th></tr></thead><tbody id="forecastBody"></tbody></table><small>신규는 오늘부터 계획대로 진행한다는 가정이며, 복습은 이미 등록된 예정일 기준이라 새로 학습하면 증가합니다.</small></details>
-<details id="planSettings"><summary>학습 일정 설정</summary><div class="filters"><label>시험일<input type="date" id="examDate" class="plan-date" value="2027-03-27"></label><label>1회독 목표일<input type="date" id="targetDate" class="plan-date" value="2027-03-13"></label></div><label>과목별 하루 신규 학습 목표<input type="number" id="dailyTarget" class="plan-date" min="1" max="200" step="1" value="40"></label><small>기본 목표는 조림학 40개 + 임업경영학 40개입니다. 목표일까지 부족하면 필요 학습량에 맞춰 자동으로 늘리며, 남은 선지가 적으면 줄어듭니다. 복습은 별도이며 간격은 정답 시 1·3·7·14·30일(이전 응답일 기준), 오답 시 다음 날부터 재시작합니다.</small><p id="planError" class="warning hidden" role="status"></p><div class="buttonrow"><button id="savePlan">일정 저장</button></div></details>
+<details id="planSettings"><summary>학습 일정 설정</summary><div class="filters"><label>시험일<input type="date" id="examDate" class="plan-date" value="2027-03-27"></label><label>1회독 목표일<input type="date" id="targetDate" class="plan-date" value="2027-03-13"></label></div><label>과목별 하루 신규 학습 목표<input type="number" id="dailyTarget" class="plan-date" min="1" max="200" step="1" value="40"></label><small>기본 목표는 조림학 40개 + 임업경영학 40개입니다. 빈출도는 검증된 원본 기출 문항 수로 집계하며, 임업경영학은 빈출 60%와 관련 개념 40%를 우선 배정합니다. 관련 미풀이 선지가 부족하면 나머지 미풀이 선지로 채웁니다. 목표일까지 부족하면 필요 학습량에 맞춰 자동으로 늘리며, 남은 선지가 적으면 줄어듭니다. 복습은 별도이며 간격은 정답 시 1·3·7·14·30일(이전 응답일 기준), 오답 시 다음 날부터 재시작합니다.</small><p id="planError" class="warning hidden" role="status"></p><div class="buttonrow"><button id="savePlan">일정 저장</button></div></details>
 <details class="manual-panel"><summary>자유 학습 및 세부 필터</summary><label>과목<select id="subject"><option value="">전체</option><option>조림학</option><option>임업경영학</option></select></label>
 <div class="modebar" role="group" aria-label="학습 방식"><button data-mode="new" class="active" aria-pressed="true">미풀이</button><button data-mode="wrong" aria-pressed="false">오답 복습</button><button data-mode="all" aria-pressed="false">전체 복습</button></div><select id="mode" class="hidden" aria-label="학습 방식"><option value="new">미풀이</option><option value="wrong">오답 복습</option><option value="all">전체 복습</option></select>
 <div class="filters"><label>단원<select id="category"><option value="">전체</option></select></label><label>한 번에 풀기<select id="limit"><option value="50">50개</option><option value="30">30개</option><option value="100">100개</option><option value="0">전체</option></select></label></div>
@@ -114,7 +114,109 @@ function planState(day=koreaDay()){const days=Math.max(1,ordinal(plan.target)-or
 function updateDday(day=koreaDay()){const d=ordinal(plan.exam)-ordinal(day);$('dday').textContent=d>0?'D-'+d:d===0?'D-DAY':'D+'+(-d);shownDay=day;}
 function forecast(p){const remaining=p.subjects.map(x=>x.remaining.length),dueMap={};for(const x of bank.filter(isGradeable)){const d=record[x.id]?.due;if(validDay(d)&&d>p.day)dueMap[d]=(dueMap[d]||0)+1;}return Array.from({length:7},(_,i)=>{const day=plusDays(p.day,i),days=Math.max(1,ordinal(plan.target)-ordinal(day)+1),quota=remaining.map((n,j)=>i===0?p.subjects[j].left:Math.min(n,Math.max(plan.perSubject,Math.ceil(n/days))));for(let j=0;j<remaining.length;j++)remaining[j]-=quota[j];return {day,quota,review:i===0?p.due.length:dueMap[day]||0};});}
 function dailyUI(){const p=planState();$('forecastBody').innerHTML=forecast(p).map((r,i)=>'<tr><td>'+r.day.slice(5).replace('-','/')+(i===0?' (오늘)':'')+'</td><td>'+r.quota[0]+'</td><td>'+r.quota[1]+'</td><td>'+r.review+'</td></tr>').join('');updateDday(p.day);$('todayDate').textContent=p.day.slice(5).replace('-','월 ')+'일';$('planDeadline').textContent='1회독 목표 '+plan.target+' · '+(p.day>plan.target?'목표일 경과':p.days+'일 남음')+' · 미풀이 '+p.remaining.toLocaleString()+'개';$('reviewCount').textContent=p.due.length.toLocaleString()+'개 남음';$('reviewProgress').textContent='오늘 '+p.reviewed+'개 완료'+(p.due.length?' · 지난 복습 포함':'');$('dailyCount').textContent=p.done.toLocaleString()+' / '+Math.max(p.target,p.done).toLocaleString()+'개';$('dailyBreakdown').textContent=p.subjects.map(x=>x.subject+' '+x.left+'개 남음').join(' · ');$('dailyStatus').textContent=!p.left&&!p.due.length?'오늘 학습 완료':p.left+'개 신규 · '+p.due.length+'개 복습 남음';$('dailyStart').disabled=!p.left;$('reviewStart').disabled=!p.due.length;$('dailyStart').textContent=p.left?'오늘 학습':'학습 완료';$('reviewStart').textContent=p.due.length?'복습 세션':'복습 완료';}
-function dailyPool(kind){const p=planState();if(kind==='dailyReview')return p.due;const lists=p.subjects.map(x=>shuffle([...x.remaining]).slice(0,x.left));const out=[];for(let i=0;i<Math.max(...lists.map(x=>x.length));i++)for(const list of lists)if(list[i])out.push(list[i]);return out;}
+
+/* Daily-new allocation v2: count distinct verified original questions, not derived O/X items.
+   Keep records, ids, review intervals and manual filters unchanged. */
+const STUDY_ALIASES={"조림학":[["모수림작업","모수작업"],["산림작업종","산림 작업종"],["개벌작업","개벌"],["개벌천연하종갱신","대면적 개벌 천연하종갱신"],["맹아갱신","맹아갱신 그루터기"],["숲의 종류","임분의 종류"],["가지치기","가지치기 부후위험","생가지치기 부후"],["간벌 방법","간벌 종류","간벌방법"],["풀베기","풀베기 방법"],["택벌식 간벌","택벌식간벌"],["묘목식재","묘목 식재","묘목식재 작업","묘목식재 방법","묘목 식재방법"],["접목법","접목"],["삽목","삽목묘","삽목묘 양성","삽목 발근성"],["묘목 연령","묘목 연령 표기"],["파종상","파종상 관리"],["종자 발아","종자발아"],["종자 품질검사","종자 검사기준"],["채종원","채종원 조성·관리"],["Frankia 공생","Frankia"],["수목 내화성","수목의 내화성","내화수종"],["산불 영향","산불 생태영향"],["병징과 표징","표징과 병징"],["대기오염 피해","대기오염","아황산가스 피해"],["산림병해충","수목 병해충"],["수목의 뿌리","수목 근계"],["참나무류 식별","참나무속 식별"],["기후대별 수종","기후대별 조림수종"],["산림천이","산림천이 용어"],["식재밀도","식재밀도 계산"],["상체작업","상체작업 시기"]],"임업경영학":[["임지기망가","임지기망가 최대시점","임지기망가 인자"],["임목기망가","임목기망가 간벌수입"],["임목평가","임목가 평가","임목평가 비교방식"],["시장가역산법","시장가역산식"],["글라저식","글라저 보정식"],["무한정기이자 전가합계","무한정기 전가합계"],["지황·임황조사","지황·임황 조사"],["국유림 산림조사","국유림 산림조사 대상"],["국유림경영 목표","국유림 경영목표","국유림 목표체계"],["산림구획","소반 구획"],["계통적 표본추출","계통적 추출법","계통추출법"],["형수법","형수법 재적계산","형수법 단목재적"],["수고측정","측고기"],["프레슬러 성장률","Pressler 생장률"],["평균생장량","평균연년생장량"],["연년생장량·평균생장량","평균·연년생장량"],["산림생장모델","산림생장모델 구축"],["폰 만텔 공식","폰만텔법","폰만텔공식법"],["오스트리안 공식","Austrian 공식"],["한즈릭 공식","Hanzlik 공식"],["편익·비용비율"],["투자 경제성 분석","투자 경제성평가"],["회수기간법","투자금 회수기간"],["감응도 분석","감응도분석"],["경제분석·재무분석","재무분석·경제분석"],["공익기능 가치평가","산림 공익기능 가치"],["산림계획 변천","산림기본계획 변천"],["산림 계획 수립주기","산림계획 수립주기","산림 기본계획 수립기간"],["벌채기준","수확 벌채기준","벌채기준 수치"],["임업경영의 특성","임업경영 특성"],["임업 자본장비도","자본장비도"],["임업 경영요소","임업경영 요소"],["다자원적 산림경영","다자원·다목적 산림경영"],["산림휴양 수요"],["버퍼 분석","Buffer"],["오차행렬·전체정확도","오차행렬"],["영상강조"],["REDD＋","REDD＋ 구성요소"],["탄소흡수원 용어","탄소흡수원 정의"],["산림 탄소흡수원"],["산림탄소상쇄","산림탄소상쇄 용어"],["시범림","국유림 시범림"],["선형계획법","선형계획"],["산림 기능별 구분","산림 기능구분"]]};
+const STUDY_FAMILIES=[["생산기간","회귀년","윤벌기·회귀년·갱신기","벌기령","생산기간","조림적 벌기령","경제적 벌기령","일반기준벌기령","토지순수익 최대 벌기령","정리기","특수용도기준벌기령","기준벌기령"],["임지평가","임지기망가","임지비용가","입지법","임지평가 방식","기망가법","수익환원법"],["임목평가","임목평가","시장가역산법","글라저식","임목기망가","임목비용가","임목비용가·기망가","중령림 임목가"],["이자·시간가치","임업이율","무한정기이자 전가합계","전가합계식","현재가 계산","연금 후가","영구연금 자본가","후가합계식","미래가 합계","유한정기수입 전가합계","균등상환금"],["산림평가 비용·수익","임업 경영요소","산림평가 경비","채취비","관리자본","산림 공익기능 가치"],["법정림","법정림","법정축적","법정영급면적","법정연벌량","바그너 법정림","법정림 생장량","법정림 영계수","법정임분배치","개위면적"],["수확조절","표준연벌면적","벌기재적","표준벌채량","폰 만텔 공식","재적조절법","오스트리안 공식","평분법","국유림 수확조절","훈데스하겐 공식","한즈릭 공식","하이어 공식","Meyer 수확조절","법정축적법","법정택벌률","Hufnagl 수확조절"],["생장량·생장률","슈나이더식","생장량곡선","순생장량","평균생장량","프레슬러 성장률","연년생장량·평균생장량","단리 재적성장률","Breymann 간편식","총생장량","재적령","성장의 종류","연년생장량","정기평균생장량"],["생장모델·지위","산림생장모델","동적 임분생장모델","정적 임분생장모델","단목생장모델","임분수확표","지위지수 기준임령","지위와 임분생장","지위지수","지위지수곡선 대체수종","임분생장","임분생장 특성","임분생장·간벌"],["경쟁·임분밀도","거리독립 경쟁지수","경쟁지수","임분구조지수","상대공간지수","임분밀도 지표","임분밀도 척도","임분구조","동령림·이령림 구조","수관급"],["재적·형수","형수법","벌채목 구적식","원목 치수 측정","형수","흉고형수","입목 재적측정","실적계수","표준지 재적계산"],["수고·직경·연령 측정","본수령","수고·흉고직경 측정","수고측정","삼점평균 수고","단목 연령측정","흉고직경 계산","수간석해"],["산림표본조사","표준목법","표본점 수","계통적 표본추출","원형표준지","Urich법","Draudt법","국가산림자원조사","산림의 정의"],["산림조사·경영계획","지황조사","임황조사","지황·임황조사","국유림 산림조사","사유림 산림조사","일반현황조사","경사도 구분","토양건습도","입목도 산정"],["경영계획 작성·구획","산림구획","보조소반","국유림경영계획서","산림경영계획서","경영계획 작성요령","경영계획 기재요령","공·사유림 경영계획 기재요령","공·사유림 경영계획","경영계획작성비 우선순위","사업별 총괄계획","국유림 사업 우선순위","국유림경영계획 업무분장","노동력 수급","국유림경영계획 도면","경영계획도 기호"],["경영목표·기능 구분","산림 기능별 구분","국유림경영 목표","국유림 보호기능","자연환경보전림","국유림 임목생산","도시림 기능","국유림경영관리 기본원칙","산림 기능구분도"],["산림계획·정책","제6차 산림기본계획","제5차 산림기본계획","산림기본계획","산림계획 변천","산림기본계획·지역산림계획","국유림종합계획","산림 계획 수립주기","국유림 계획 수립주기","산림계획 체계","산림기본법"],["투자분석","투자 경제성 분석","편익·비용비율","재무분석·경제분석","재무분석","감응도 분석","순현재가치법","회수기간법","투자이익률"],["손익분기점·경영분석","손익분기점","목표이익 판매단가","공헌이익률","목표이익 매출량","임업경영 수익성 지표","임업소득 지표"],["생산요소·경영원칙","생산함수","임업 자본장비도","감가상각","임업의 경제적 특성","임업의 기술적 특성","임업경영의 특성","보속성","임업경영 지도원칙","수익성 원칙","임업생산 3요소","Mantel 보속성","공유림 경영목적","산림경영 목적","경영주체와 임업경영"],["탄소·기후변화","기후변화 취약성","A/R CDM","산림탄소상쇄","임목 탄소량","REDD＋","산림 탄소흡수원","파리협정","산림 MRV","이산화탄소 흡수량","탄소계수","탄소저장량 계산","교토메커니즘","국외산림탄소축적증진","탄소흡수원 종합계획","탄소흡수원 용어","탄소 국제협의기구","신규조림 정의"],["GIS 공간분석","GIS 벡터분석","래스터 정보","Union","벡터·래스터","버퍼 분석","GIS 자료","Reclassification","임상도","GIS 공간분석"],["원격탐사·정확도","오차행렬·전체정확도","영상강조","기하보정","분광해상도","항공사진 면적계산","원격탐사 전처리","항공사진 축척","위성영상 보정"],["지속가능·다목적 경영","산림경영인증","FSC","지속가능한 산림경영 지표","몬트리올 프로세스","다자원적 산림경영","산림경영 패러다임"],["의사결정","선형계획법","AHP","정수계획법"],["임업인·지원","임업인 기준","임업직불제","임업진흥권역","모범독림가","독림가 요건","산림 6차 산업","임업기능인 양성","산림공익직접지불제"],["산림복지·휴양","휴양수용력","산림휴양 수요","산림치유 법령","산림욕장","산림치유지도사 업무","산림교육전문가","국민의 숲"],["벌채 규정","합법벌채 증명","벌채기준","미이용 산림바이오매스"],["산림통계","산림기본통계","사유림 현황","산림통계","2016 임업통계연보"]];
+function studyNorm(t){return String(t||'').normalize('NFKC').toLowerCase().replace(/[\s·ㆍ－–—-]+/g,'');}
+const studyAliasMap=new Map();
+for(const [subject,groups] of Object.entries(STUDY_ALIASES))for(const group of groups)for(const label of group)studyAliasMap.set(subject+'|'+studyNorm(label),studyNorm(group[0]));
+function studyKey(subject,label){const n=studyNorm(label);return studyAliasMap.get(subject+'|'+n)||n;}
+const studyFamilyMap=new Map();
+for(const [name,...labels] of STUDY_FAMILIES)for(const label of labels){const k=studyKey('임업경영학',label);if(!studyFamilyMap.has(k))studyFamilyMap.set(k,name);}
+function studyItemKey(x){return studyKey(x.subject,x.concept)||'문항:'+x.qid;}
+function studyFamily(subject,key){return subject==='임업경영학'?studyFamilyMap.get(key)||'개별:'+key:'개별:'+key;}
+let studyIndexBank=null, studyIndex=null;
+function getStudyIndex(){
+ if(studyIndexBank===bank&&studyIndex)return studyIndex;
+ const maps=new Map(SUBJECTS.map(s=>[s,new Map()]));
+ for(const x of bank.filter(isGradeable)){
+  const map=maps.get(x.subject);if(!map)continue;
+  const key=studyItemKey(x);let meta=map.get(key);
+  if(!meta){meta={key,qs:new Set(),recent:0};map.set(key,meta);}
+  for(const a of [x,...(x.aliases||[])]){meta.qs.add(a.qid);meta.recent=Math.max(meta.recent,Number(a.year)||0);}
+ }
+ studyIndex=new Map([...maps].map(([s,m])=>[s,[...m.values()].sort((a,b)=>b.qs.size-a.qs.size||b.recent-a.recent||a.key.localeCompare(b.key,'ko')).map(x=>x.key)]));
+ studyIndexBank=bank;return studyIndex;
+}
+function allocateDailySubject(subject,candidates,target){
+ target=Math.min(target,candidates.length);if(!target)return [];
+ const buckets=new Map(),qCount=new Map(),keyCount=new Map(),familyCount=new Map(),selected=[],selectedIds=new Set();
+ // Stable ordering ensures reopening an unfinished daily session does not reshuffle it.
+ for(const x of [...candidates].sort((a,b)=>Number(b.year)-Number(a.year)||a.qid.localeCompare(b.qid)||a.id.localeCompare(b.id))){
+  const k=studyItemKey(x);if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(x);
+ }
+ const ranked=(getStudyIndex().get(subject)||[]).filter(k=>buckets.has(k));
+ const relatedSubject=subject==='임업경영학';
+ const coreLimit=relatedSubject?Math.ceil(target*0.6):target;
+ const conceptCap=Math.max(2,Math.ceil(target*(relatedSubject?0.10:0.15)));
+ const coreFamilyCap=Math.max(conceptCap,Math.ceil(target*0.20));
+ const relatedFamilyCap=Math.max(coreFamilyCap,Math.ceil(target*0.30));
+ const count=(m,k)=>m.get(k)||0;
+ function take(k,qCap=Infinity){
+  const x=buckets.get(k)?.find(x=>!selectedIds.has(x.id)&&count(qCount,x.qid)<qCap);
+  if(!x)return false;
+  selected.push(x);selectedIds.add(x.id);qCount.set(x.qid,count(qCount,x.qid)+1);keyCount.set(k,count(keyCount,k)+1);
+  const f=studyFamily(subject,k);familyCount.set(f,count(familyCount,f)+1);return true;
+ }
+ function priorityFill(limit,cap,famCap,qCap){
+  let changed=true;
+  while(selected.length<limit&&changed){
+   changed=false;
+   for(const k of ranked){
+    const f=studyFamily(subject,k);
+    while(selected.length<limit&&count(keyCount,k)<cap&&count(familyCount,f)<famCap&&take(k,qCap)){changed=true;}
+    if(selected.length>=limit)break;
+   }
+  }
+ }
+ // Prioritize frequency while limiting one source question and one concept per batch.
+ priorityFill(coreLimit,conceptCap,relatedSubject?coreFamilyCap:Infinity,1);
+ priorityFill(coreLimit,conceptCap,relatedSubject?coreFamilyCap:Infinity,2);
+ priorityFill(coreLimit,conceptCap,Infinity,Infinity);
+ priorityFill(coreLimit,Infinity,Infinity,Infinity);
+ if(relatedSubject&&selected.length<target){
+  const anchors=new Map();
+  for(const x of selected){const k=studyItemKey(x),f=studyFamily(subject,k);if(f.startsWith('개별:'))continue;if(!anchors.has(f))anchors.set(f,new Set());anchors.get(f).add(k);}
+  // Compare distinct but related concepts, preferring concepts not selected as anchors.
+  const linkGroups=[...anchors].map(([f,keys])=>({f,keys,related:ranked.filter(k=>studyFamily(subject,k)===f&&[...keys].some(a=>a!==k)).sort((a,b)=>Number(keys.has(a))-Number(keys.has(b))||ranked.indexOf(a)-ranked.indexOf(b))}));
+  function linkFill(qCap,groupCap){
+   let changed=true;
+   while(selected.length<target&&changed){
+    changed=false;
+    for(const g of linkGroups){
+     if(selected.length>=target)break;
+     if(count(familyCount,g.f)>=groupCap)continue;
+     // Rotate across active families; do not select more than the concept cap initially.
+     const ordered=[...g.related].sort((a,b)=>Number(g.keys.has(a))-Number(g.keys.has(b))||count(keyCount,a)-count(keyCount,b)||ranked.indexOf(a)-ranked.indexOf(b));
+     for(const k of ordered)if(count(keyCount,k)<conceptCap&&take(k,qCap)){changed=true;break;}
+    }
+   }
+  }
+  linkFill(1,relatedFamilyCap);linkFill(2,relatedFamilyCap);linkFill(Infinity,relatedFamilyCap);
+ }
+ // Late in the first pass, related unseen items may be unavailable. Complete the quota without reusing recorded items.
+ priorityFill(target,conceptCap,Infinity,1);
+ priorityFill(target,conceptCap,Infinity,2);
+ priorityFill(target,Infinity,Infinity,Infinity);
+ // Keep anchor and comparison concepts in the same family adjacent within each subject.
+ const grouped=new Map();
+ for(const x of selected){const f=studyFamily(subject,studyItemKey(x));if(!grouped.has(f))grouped.set(f,[]);grouped.get(f).push(x);}
+ return [...grouped.values()].flat();
+}
+function dailyPool(kind){
+ const p=planState();if(kind==='dailyReview')return p.due;
+ const lists=p.subjects.map(s=>{
+  const candidates=bank.filter(x=>x.subject===s.subject&&isGradeable(x)&&(!record[x.id]||record[x.id].firstDay===p.day));
+  return allocateDailySubject(s.subject,candidates,s.target);
+ });
+ const out=[],left=new Map(p.subjects.map(s=>[s.subject,s.left]));
+ for(let i=0;i<Math.max(...lists.map(x=>x.length));i++)for(const list of lists){
+  const x=list[i];if(x&&!record[x.id]&&left.get(x.subject)>0){out.push(x);left.set(x.subject,left.get(x.subject)-1);}
+ }
+ return out;
+}
 function remainingForSession(){const p=planState();return sessionKind==='dailyReview'?p.due.length:sessionKind==='dailyNew'?p.left:available().length;}
 
 function filtered(){return bank.filter(x=>(!$('subject').value||x.subject===$('subject').value)&&sourceMatches(x)&&($('quality').value==='all'||$('quality').value==='visual'&&['그림 검증 대기','제공 답안·그림 대기'].includes(x.verified)||$('quality').value==='provided'&&['정답표 대조','제공 답안·CBT 대조'].includes(x.verified)||$('quality').value==='missing'&&x.answer===null||$('quality').value==='confirmed'&&x.verified==='정답표 대조'||$('quality').value==='inferred'&&['정답표 대조','책형 추정 대조'].includes(x.verified)||$('quality').value==='flagged'&&['정답표 대조','책형 추정 대조','기존 검증 표시'].includes(x.verified))&&(!$('type').value||$('type').value==='original'&&x.original||$('type').value==='truth'&&x.kind!=='정답 후보 판단'||$('type').value==='candidate'&&x.kind==='정답 후보 판단'))}
